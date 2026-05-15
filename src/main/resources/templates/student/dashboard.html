@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Future Tech University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        * {
+            border-radius: 16px !important;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: #1e293b;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-brand i {
+            font-size: 1.5rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(79, 70, 229, 0.2);
+            color: white;
+        }
+
+        .sidebar-nav a.active {
+            border-left: 3px solid #4f46e5;
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #8b5cf6 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
+        }
+
+        .welcome-banner h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-card.border-indigo { border-left-color: #4f46e5; }
+        .metric-card.border-emerald { border-left-color: #10b981; }
+        .metric-card.border-amber { border-left-color: #f59e0b; }
+        .metric-card.border-rose { border-left-color: #f43f5e; }
+
+        .metric-card .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-card .icon-indigo { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #4f46e5; }
+        .metric-card .icon-emerald { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #10b981; }
+        .metric-card .icon-amber { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #f59e0b; }
+        .metric-card .icon-rose { background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%); color: #f43f5e; }
+
+        .metric-card .metric-label {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .content-card {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-title-custom {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .stepper-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stepper-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .stepper-step.completed {
+            background-color: #f0fdf4;
+        }
+
+        .stepper-step.current {
+            background-color: #e0e7ff;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .stepper-step.pending {
+            background-color: #f8fafc;
+            opacity: 0.6;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-number.completed {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .step-number.current {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        .step-number.pending {
+            background-color: #cbd5e1;
+            color: #64748b;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-description {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .step-action {
+            flex-shrink: 0;
+        }
+
+        .btn-pill {
+            border-radius: 50px !important;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-indigo {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border: none;
+            color: white;
+        }
+
+        .btn-indigo:hover {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .btn-indigo:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-banner {
+            height: 120px;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Future Tech</span>
+        </div>
+        <ul class="sidebar-nav">
+            <li>
+                <a th:href="@{/student/dashboard}" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/profile}">
+                    <i class="fas fa-user"></i>
+                    <span>Academic Profile</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/enrollment}">
+                    <i class="fas fa-book"></i>
+                    <span>New Enrollment</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/my-enrollments}">
+                    <i class="fas fa-list"></i>
+                    <span>My Enrollments</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/payment-submission}">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Submit Payment</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/fees}">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Fee Invoices</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/canteen/menu}">
+                    <i class="fas fa-utensils"></i>
+                    <span>Campus Canteen</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/settings}">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
+                <a th:href="@{/logout}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner" id="welcomeBanner">
+            <h1 th:text="'Welcome back, ' + (${metrics.studentName} ?: 'Student') + '!'">Welcome back!</h1>
+            <p>Your academic journey at Future Tech University</p>
+        </div>
+
+        <!-- Skeleton Loading -->
+        <div id="skeletonLoader" style="display: none;">
+            <div class="skeleton skeleton-banner"></div>
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="skeleton" style="height: 140px;"></div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skeleton" style="height: 140px;"></div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skeleton" style="height: 140px;"></div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="skeleton" style="height: 140px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="row g-4 mb-4" id="metricsSection">
+            <div class="col-lg-3 col-md-6">
+                <div class="metric-card border-indigo">
+                    <div class="icon-wrapper icon-indigo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="metric-label">GPA</div>
+                    <div class="metric-value" th:text="${metrics.gpa} ?: 0.00">0.00</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="metric-card border-emerald">
+                    <div class="icon-wrapper icon-emerald">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="metric-label">Completed Credits</div>
+                    <div class="metric-value" th:text="${metrics.credits} ?: 0">0</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="metric-card border-amber">
+                    <div class="icon-wrapper icon-amber">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="metric-label">Next Semester</div>
+                    <div class="metric-value" th:text="${metrics.currentSemester} ?: 'N/A'">N/A</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="metric-card border-rose">
+                    <div class="icon-wrapper icon-rose">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="metric-label">Fees Pending</div>
+                    <div class="metric-value" th:text="'PKR ' + (${metrics.feesPending} ?: 0)">PKR 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollment Stepper -->
+        <div class="content-card">
+            <h2 class="card-title-custom">Enrollment Progress</h2>
+            <div class="stepper-container" id="stepperContainer">
+                <!-- Steps will be rendered by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:inline="javascript">
+        const enrollmentStep = /*[[${metrics.enrollmentStep}]]*/ 1;
+        const enrollmentStatus = /*[[${metrics.enrollmentStatus}]]*/ 'NOT_STARTED';
+        
+        const steps = [
+            { 
+                number: 1, 
+                title: 'Start Enrollment', 
+                description: 'Begin your enrollment journey', 
+                action: 'Start Now', 
+                link: '/student/enrollment',
+                status: 'NOT_STARTED'
+            },
+            { 
+                number: 2, 
+                title: 'Initiate Enrollment', 
+                description: 'Fill admission type and semester', 
+                action: 'Continue', 
+                link: '/student/enrollment',
+                status: 'INITIATED'
+            },
+            { 
+                number: 3, 
+                title: 'Eligibility Verified', 
+                description: 'System verified your eligibility', 
+                action: 'View', 
+                link: '/student/enrollment',
+                status: 'ELIGIBILITY_VERIFIED'
+            },
+            { 
+                number: 4, 
+                title: 'Subjects Confirmed', 
+                description: 'Selected subjects for semester', 
+                action: 'View', 
+                link: '/student/enrollment',
+                status: 'SUBJECTS_CONFIRMED'
+            },
+            { 
+                number: 5, 
+                title: 'Invoice Generated', 
+                description: 'Fee challan created - Submit payment', 
+                action: 'Pay Now', 
+                link: '/student/my-enrollments',
+                status: 'INVOICE_GENERATED'
+            },
+            { 
+                number: 6, 
+                title: 'Payment Submitted', 
+                description: 'Payment proof uploaded - Awaiting verification', 
+                action: 'View Status', 
+                link: '/student/my-enrollments',
+                status: 'PAYMENT_SUBMITTED'
+            },
+            { 
+                number: 7, 
+                title: 'Payment Verified', 
+                description: 'Admin verified your payment', 
+                action: 'View', 
+                link: '/student/my-enrollments',
+                status: 'PAYMENT_VERIFIED'
+            },
+            { 
+                number: 8, 
+                title: 'Enrollment Active', 
+                description: 'Your enrollment is now active!', 
+                action: 'View Details', 
+                link: '/student/my-enrollments',
+                status: 'ACTIVE'
+            }
+        ];
+
+        function renderStepper() {
+            const container = document.getElementById('stepperContainer');
+            
+            // Handle rejected status
+            if (enrollmentStatus === 'REJECTED') {
+                container.innerHTML = `
+                    <div class="alert alert-danger" role="alert">
+                        <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Payment Rejected</h5>
+                        <p>Your payment was rejected by admin. Please check your enrollments page for details and resubmit.</p>
+                        <hr>
+                        <a href="/student/my-enrollments" class="btn btn-danger">View Enrollments</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = steps.map(step => {
+                let statusClass = 'pending';
+                let iconClass = step.number;
+                
+                if (step.number < enrollmentStep) {
+                    statusClass = 'completed';
+                    iconClass = '<i class="fas fa-check"></i>';
+                } else if (step.number === enrollmentStep) {
+                    statusClass = 'current';
+                    iconClass = step.number;
+                }
+
+                const isCurrent = step.number === enrollmentStep;
+                const isCompleted = step.number < enrollmentStep;
+                const buttonDisabled = !isCurrent && !isCompleted ? 'disabled' : '';
+                
+                let buttonHtml;
+                if (isCurrent) {
+                    buttonHtml = `<button class="btn btn-indigo btn-pill" onclick="window.location.href='${step.link}'">${step.action}</button>`;
+                } else if (isCompleted) {
+                    buttonHtml = `<button class="btn btn-indigo btn-pill" onclick="window.location.href='${step.link}'">View</button>`;
+                } else {
+                    buttonHtml = `<button class="btn btn-indigo btn-pill" ${buttonDisabled}>${step.action}</button>`;
+                }
+
+                return `
+                    <div class="stepper-step ${statusClass}">
+                        <div class="step-number ${statusClass}">${iconClass}</div>
+                        <div class="step-content">
+                            <div class="step-title">${step.title}</div>
+                            <div class="step-description">${step.description}</div>
+                        </div>
+                        <div class="step-action">
+                            ${buttonHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderStepper();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollment - Future Tech University</title>
+    <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css}" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css}" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        * {
+            border-radius: 16px !important;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: #312e81; /* indigo-900 */
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-brand i {
+            font-size: 1.5rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+
+        .sidebar-nav a.active {
+            border-left: 3px solid #6366f1;
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50% !important;
+            background: white;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #6366f1;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .wizard-card {
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .progress-section {
+            margin-bottom: 3rem;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .phases-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .phase {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .phase-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            margin: 0 auto 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase.active .phase-dot {
+            background: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .phase.completed .phase-dot {
+            background: #10b981;
+        }
+
+        .phase-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .phase.active .phase-label {
+            color: #6366f1;
+            font-weight: 600;
+        }
+
+        .wizard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .wizard-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .modern-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: white;
+        }
+
+        .modern-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .modern-input:disabled {
+            background-color: #f8fafc;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .modern-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: white;
+            cursor: pointer;
+        }
+
+        .modern-select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-start-enrollment {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px !important;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .btn-start-enrollment:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            transform: scale(1.02);
+            color: white;
+            box-shadow: 0 6px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .error-text {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-text.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+
+        .toast {
+            background: white;
+            border-left: 4px solid #6366f1;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.error {
+            border-left-color: #ef4444;
+        }
+
+        .toast.success {
+            border-left-color: #10b981;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .program-card:hover {
+            border-color: #6366f1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+
+        .program-card.selected {
+            border-color: #6366f1;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        }
+
+        .program-card h6 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-card p {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .subject-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .subject-card:hover {
+            border-color: #6366f1;
+        }
+
+        .subject-card.selected {
+            border-color: #6366f1;
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        }
+
+        .subject-card h6 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            font-size: 0.75rem;
+            margin-bottom: 0;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-wrapper input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            font-size: 0.8rem;
+            color: #64748b;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .loading-spinner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-spinner p {
+            margin-top: 1rem;
+            color: #64748b;
+        }
+
+        .success-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: #10b981;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .wizard-card {
+                padding: 1.5rem;
+            }
+
+            .phases-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .phase {
+                min-width: 45%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Future Tech</span>
+        </div>
+        <ul class="sidebar-nav">
+            <li>
+                <a th:href="@{/student/dashboard}">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/profile}">
+                    <i class="fas fa-user"></i>
+                    <span>Academic Profile</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/enrollment}" class="active">
+                    <i class="fas fa-book"></i>
+                    <span>New Enrollment</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/my-enrollments}">
+                    <i class="fas fa-list"></i>
+                    <span>My Enrollments</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/payment-submission}">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Submit Payment</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/fees}">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Fee Invoices</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/canteen/menu}">
+                    <i class="fas fa-utensils"></i>
+                    <span>Campus Canteen</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/student/settings}">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
+                <a th:href="@{/logout}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header-bar">
+            <a th:href="@{/student/dashboard}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div></div>
+        </div>
+
+        <!-- Wizard Card -->
+        <div class="wizard-card">
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-bar-custom">
+                    <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+                </div>
+                <div class="phases-container">
+                    <div class="phase active" data-phase="1">
+                        <div class="phase-dot"></div>
+                        <div class="phase-label">Initiation</div>
+                    </div>
+                    <div class="phase" data-phase="2">
+                        <div class="phase-dot"></div>
+                        <div class="phase-label">Academic Setup</div>
+                    </div>
+                    <div class="phase" data-phase="3">
+                        <div class="phase-dot"></div>
+                        <div class="phase-label">Financials</div>
+                    </div>
+                    <div class="phase" data-phase="4">
+                        <div class="phase-dot"></div>
+                        <div class="phase-label">Verification</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Initiate Enrollment -->
+            <div class="wizard-step" id="step1">
+                <h1 class="wizard-title">Start Your Enrollment</h1>
+                <p class="wizard-subtitle">Begin your academic journey at Future Tech University</p>
+                
+                <form id="initiateForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Student ID</label>
+                                <input type="text" class="modern-input" id="studentId" th:value="${student.id}" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Admission Type *</label>
+                                <select class="modern-select" id="admissionType" required>
+                                    <option value="">Select Admission Type</option>
+                                    <option value="FRESH">Freshman</option>
+                                    <option value="TRANSFER">Transfer</option>
+                                    <option value="LATERAL">Lateral Entry</option>
+                                    <option value="ADP">ADP</option>
+                                    <option value="REGULAR">Regular</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group fade-in" id="entrySemesterGroup" style="display: none;">
+                        <label class="form-label">Entry Semester *</label>
+                        <select class="modern-select" id="entrySemester" required>
+                            <option value="">Select Semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                    
+                    <div class="error-text" id="initiateError"></div>
+                    
+                    <div class="text-end mt-4">
+                        <button type="submit" class="btn-start-enrollment">
+                            Start Enrollment <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Select Program -->
+            <div class="wizard-step" id="step2" style="display: none;">
+                <h1 class="wizard-title">Select Your Program</h1>
+                <p class="wizard-subtitle">Choose your academic program from the available options</p>
+                
+                <div id="programsList" class="programs-grid">
+                    <!-- Programs will be loaded here -->
+                </div>
+                
+                <div id="programsError" class="error-text"></div>
+                
+                <div class="text-end mt-4">
+                    <button class="btn-start-enrollment" id="programNextBtn" disabled onclick="goToStep(3)">
+                        Continue <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Select Subjects -->
+            <div class="wizard-step" id="step3" style="display: none;">
+                <h1 class="wizard-title">Select Subjects</h1>
+                <p class="wizard-subtitle">Choose subjects for your enrollment semester</p>
+                
+                <div id="subjectsList" class="subjects-grid">
+                    <!-- Subjects will be loaded here -->
+                </div>
+                
+                <div id="subjectsError" class="error-text"></div>
+                
+                <div class="text-end mt-4">
+                    <button class="btn-start-enrollment" id="subjectsNextBtn" disabled onclick="goToStep(4)">
+                        Continue <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Loading -->
+            <div class="wizard-step" id="step4" style="display: none;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Processing your enrollment...</p>
+                </div>
+            </div>
+
+            <!-- Step 5: Success -->
+            <div class="wizard-step" id="step5" style="display: none;">
+                <div class="success-card">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h1 class="wizard-title">Enrollment Complete!</h1>
+                    <p class="wizard-subtitle">Congratulations! Your enrollment has been successfully submitted.</p>
+                    
+                    <div class="text-center mt-4">
+                        <a th:href="@{/student/dashboard}" class="btn-start-enrollment">
+                            Go to Dashboard <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js}" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentStep = 1;
+        let selectedProgram = null;
+        let selectedSubjects = new Set();
+        let enrollmentData = {};
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadPrograms();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('initiateForm').addEventListener('submit', initiateEnrollment);
+            document.getElementById('admissionType').addEventListener('change', handleAdmissionTypeChange);
+        }
+
+        function handleAdmissionTypeChange(e) {
+            const entrySemesterGroup = document.getElementById('entrySemesterGroup');
+            if (e.target.value) {
+                entrySemesterGroup.style.display = 'block';
+                entrySemesterGroup.classList.add('fade-in');
+            } else {
+                entrySemesterGroup.style.display = 'none';
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}" style="color: ${type === 'success' ? '#10b981' : '#ef4444'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function loadPrograms() {
+            fetch('/api/academics/programs/active')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        displayPrograms(data.data);
+                    } else {
+                        showError('programsError', 'Unable to load programs at this time');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading programs:', error);
+                    showError('programsError', 'Unable to load programs. Please try again later.');
+                });
+        }
+
+        function displayPrograms(programs) {
+            const container = document.getElementById('programsList');
+            container.innerHTML = programs.map(
+// language=HTML
+                program => `
+                <div class="program-card" onclick="selectProgram('${program.id}', '${program.programName}', '${program.programFee}')" data-id="${program.id}">
+                    <h6>${program.programName}</h6>
+                    <p>Code: ${program.programCode} • Duration: ${program.durationYears} years</p>
+                    <p>Credits: ${program.totalCredits} •Fee: PKR ${program.programFee}</p>
+                </div>
+            `).join('');
+        }
+
+        function selectProgram(programId, programName, programFee) {
+            selectedProgram = { id: programId, name: programName, fee: programFee };
+            
+            // Update UI
+            document.querySelectorAll('.program-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-id="${programId}"]`).classList.add('selected');
+            
+            // Enable next button
+            document.getElementById('programNextBtn').disabled = false;
+            
+            showToast(`Program selected: ${programName}`);
+        }
+
+        function loadSubjects(semester) {
+            // Get the selected program ID from enrollment data
+            const programId = selectedProgram ? selectedProgram.id : null;
+            
+            if (!programId) {
+                showError('subjectsError', 'Please select a program first');
+                return;
+            }
+            
+            console.log('Loading subjects for program:', programId, 'semester:', semester);
+            
+            // Use program-specific endpoint
+            fetch(`/api/academics/subjects/program/${programId}/semester/${semester}`)
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Subjects data:', data);
+                    if (data.success && data.data && data.data.length > 0) {
+                        displaySubjects(data.data);
+                    } else {
+                        showError('subjectsError', 'No subjects available for this program and semester. Please contact admin.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading subjects:', error);
+                    showError('subjectsError', 'Unable to load subjects. Please try again later.');
+                });
+        }
+
+        function displaySubjects(subjects) {
+            const container = document.getElementById('subjectsList');
+            container.innerHTML = subjects.map(subject => `
+                <div class="subject-card" onclick="toggleSubject('${subject.id}', '${subject.subjectName}', '${subject.creditHours}')" data-id="${subject.id}">
+                    <h6>${subject.subjectName}</h6>
+                    <p>Code: ${subject.subjectCode} • Credits: ${subject.creditHours}</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="subject-${subject.id}" onchange="event.stopPropagation()">
+                        <label for="subject-${subject.id}">Select</label>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSubject(subjectId, subjectName, creditHours) {
+            const checkbox = document.getElementById(`subject-${subjectId}`);
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                // Store as object in Set (using Map would be better but keeping it simple)
+                const subjectObj = { id: subjectId, name: subjectName, credits: parseInt(creditHours) };
+                // Remove any existing entry with same ID first
+                selectedSubjects.forEach(s => {
+                    if (s.id === subjectId) {
+                        selectedSubjects.delete(s);
+                    }
+                });
+                selectedSubjects.add(subjectObj);
+            } else {
+                // Remove from Set
+                selectedSubjects.forEach(s => {
+                    if (s.id === subjectId) {
+                        selectedSubjects.delete(s);
+                    }
+                });
+            }
+            
+            console.log('Selected subjects:', Array.from(selectedSubjects));
+            
+            // Update UI
+            const card = document.querySelector(`[data-id="${subjectId}"]`);
+            if (checkbox.checked) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+            
+            // Enable next button if subjects are selected
+            document.getElementById('subjectsNextBtn').disabled = selectedSubjects.size === 0;
+        }
+
+        function initiateEnrollment(event) {
+            event.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value;
+            const admissionType = document.getElementById('admissionType').value;
+            const entrySemester = document.getElementById('entrySemester').value;
+            
+            if (!studentId || !admissionType || !entrySemester) {
+                showError('initiateError', 'Please fill all required fields');
+                return;
+            }
+            
+            enrollmentData = { studentId, admissionType, entrySemester: parseInt(entrySemester) };
+            
+            // Move to program selection
+            goToStep(2);
+            updateProgress(50);
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('visible');
+        }
+
+        function goToStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.wizard-step').forEach(s => s.style.display = 'none');
+            
+            // Show target step
+            document.getElementById(`step${step}`).style.display = 'block';
+            
+            // Handle step-specific logic
+            if (step === 3) {
+                loadSubjects(enrollmentData.entrySemester);
+            }
+            
+            if (step === 4) {
+                // Actually submit enrollment to backend
+                submitEnrollment();
+            }
+            
+            currentStep = step;
+        }
+
+        async function submitEnrollment() {
+            try {
+                console.log('Starting enrollment submission...');
+                console.log('Enrollment data:', enrollmentData);
+                console.log('Selected program:', selectedProgram);
+                console.log('Selected subjects:', Array.from(selectedSubjects));
+                
+                // Extract subject IDs from the Set
+                const subjectIds = Array.from(selectedSubjects).map(s => s.id);
+                
+                // Validate we have subjects
+                if (subjectIds.length === 0) {
+                    throw new Error('Please select at least one subject');
+                }
+                
+                console.log('Submitting complete enrollment with subject IDs:', subjectIds);
+                
+                // Single API call to complete enrollment (all 3 steps in one transaction)
+                const response = await fetch('/api/academics/enrollments/complete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        studentId: enrollmentData.studentId,
+                        programId: selectedProgram.id,
+                        entrySemester: enrollmentData.entrySemester,
+                        subjectIds: subjectIds,
+                        admissionType: enrollmentData.admissionType
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('Complete enrollment response:', result);
+                
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Failed to complete enrollment');
+                }
+                
+                console.log('Enrollment completed successfully!');
+                console.log('Enrollment ID:', result.data.id);
+                console.log('Invoice Number:', result.data.invoiceNumber);
+                console.log('Fee Amount:', result.data.feeAmount);
+                console.log('Status:', result.data.status);
+                
+                // Show success
+                goToStep(5);
+                updateProgress(100);
+                updatePhase(4);
+                showToast('Enrollment created successfully! Fee challan generated: ' + result.data.invoiceNumber, 'success');
+                
+            } catch (error) {
+                console.error('Enrollment submission error:', error);
+                showToast(error.message || 'Failed to complete enrollment. Please try again.', 'error');
+                
+                // Go back to step 3
+                goToStep(3);
+            }
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function updatePhase(phaseNumber) {
+            document.querySelectorAll('.phase').forEach((phase, index) => {
+                phase.classList.remove('active', 'completed');
+                if (index + 1 < phaseNumber) {
+                    phase.classList.add('completed');
+                } else if (index + 1 === phaseNumber) {
+                    phase.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

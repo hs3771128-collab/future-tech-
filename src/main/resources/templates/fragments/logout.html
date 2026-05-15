@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Logout Fragment</title>
+</head>
+<body>
+
+<!-- Logout Form Fragment - Use this in your templates -->
+<div th:fragment="logout-form" id="logout-form-container">
+    <!-- Hidden form for POST logout with CSRF token -->
+    <form th:action="@{/logout}" method="post" id="logout-form" style="display: none;">
+        <!-- CSRF token is automatically added by Thymeleaf when using th:action -->
+    </form>
+</div>
+
+<!-- Logout Link Fragment - Styled as a link but submits the form -->
+<a th:fragment="logout-link" 
+   href="#" 
+   onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+   class="logout-link">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Logout</span>
+</a>
+
+<!-- Logout Button Fragment - Styled as a button -->
+<button th:fragment="logout-button" 
+        type="button"
+        onclick="document.getElementById('logout-form').submit();"
+        class="btn btn-logout">
+    <i class="fas fa-sign-out-alt"></i>
+    Logout
+</button>
+
+<!-- Sidebar Logout Item Fragment - For use in sidebar navigation -->
+<li th:fragment="logout-sidebar-item" style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
+    <a href="#" 
+       onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+       style="display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; color: #cbd5e1; text-decoration: none; border-radius: 8px; transition: all 0.2s ease;">
+        <i class="fas fa-sign-out-alt" style="width: 20px; text-align: center;"></i>
+        <span>Logout</span>
+    </a>
+</li>
+
+<!-- Complete Logout Solution - Include this once per page -->
+<div th:fragment="logout-complete">
+    <!-- Hidden form for POST logout with CSRF token -->
+    <form th:action="@{/logout}" method="post" id="logout-form" style="display: none;">
+        <!-- CSRF token is automatically added by Thymeleaf -->
+    </form>
+    
+    <!-- JavaScript to handle logout -->
+    <script th:inline="javascript">
+        // Function to perform logout
+        function performLogout() {
+            // Clear any client-side storage
+            if (typeof(Storage) !== "undefined") {
+                sessionStorage.clear();
+                localStorage.removeItem('userSession');
+            }
+            
+            // Submit the logout form
+            document.getElementById('logout-form').submit();
+        }
+        
+        // Attach to all logout links
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutLinks = document.querySelectorAll('a[href*="/logout"], a[onclick*="logout"]');
+            logoutLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    performLogout();
+                });
+            });
+        });
+        
+        // Prevent back button after logout
+        window.addEventListener('pageshow', function(event) {
+            // Check if page is loaded from cache (back button)
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                // Check if user is on login page (meaning they logged out)
+                if (window.location.pathname === '/login') {
+                    // Reload the page to ensure session is checked
+                    window.location.reload();
+                }
+            }
+        });
+        
+        // Disable browser cache for authenticated pages
+        /*[# th:if="${#authorization.expression('isAuthenticated()')}"]*/
+        window.addEventListener('load', function() {
+            // Set cache control headers via meta tags
+            const meta1 = document.createElement('meta');
+            meta1.httpEquiv = 'Cache-Control';
+            meta1.content = 'no-cache, no-store, must-revalidate';
+            document.head.appendChild(meta1);
+            
+            const meta2 = document.createElement('meta');
+            meta2.httpEquiv = 'Pragma';
+            meta2.content = 'no-cache';
+            document.head.appendChild(meta2);
+            
+            const meta3 = document.createElement('meta');
+            meta3.httpEquiv = 'Expires';
+            meta3.content = '0';
+            document.head.appendChild(meta3);
+        });
+        /*[/]*/
+    </script>
+</div>
+
+</body>
+</html>
