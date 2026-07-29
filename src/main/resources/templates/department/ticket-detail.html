@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Ticket Detail')}"></head>
+<body>
+<div th:replace="~{layout :: header('Forwarded Ticket')}"></div>
+<div class="container-fluid py-3">
+  <div class="breadcrumb-bar">
+    <a th:href="@{/}"><i class="fas fa-home"></i></a>
+    <i class="fas fa-chevron-right breadcrumb-sep"></i>
+    <a th:href="@{/department/tickets}" class="breadcrumb-link">[[${department}]] Tickets</a>
+    <i class="fas fa-chevron-right breadcrumb-sep"></i>
+    <span class="breadcrumb-current" th:text="${ticket.subject()}"></span>
+  </div>
+
+  <th:block th:if="${success}">
+    <div class="alert alert-success alert-dismissible fade show">
+      <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  </th:block>
+
+  <div class="su-container">
+    <div class="su-ticket-detail-header">
+      <div class="su-ticket-detail-title-row">
+        <h3 class="su-ticket-title" th:text="${ticket.subject()}"></h3>
+        <span class="su-badge su-badge-lg" th:classappend="'su-badge-' + ${#strings.toLowerCase(ticket.status())}" th:text="${ticket.status()}"></span>
+      </div>
+      <small class="text-muted">Reference: [[${ticket.referenceNumber()}]]</small>
+      <div class="su-ticket-meta">
+        <span><i class="fas fa-user"></i> Reported by: <strong th:text="${ticket.reportedByName()}"></strong></span>
+        <span><i class="fas fa-folder"></i> <span th:text="${ticket.category()}"></span></span>
+        <span><i class="fas fa-flag"></i> <span th:text="${ticket.priority()}"></span></span>
+        <span><i class="fas fa-user-check"></i> Assigned to: <strong th:text="${ticket.assignedToName() != null ? ticket.assignedToName() : '—'}"></strong></span>
+        <span><i class="fas fa-clock"></i> <span th:text="${#temporals.format(ticket.createdAt(), 'MMM dd, yyyy HH:mm')}"></span></span>
+      </div>
+    </div>
+
+    <!-- Fee Status Card (shown only for FINANCE) -->
+    <div class="su-card" th:if="${showFeeStatus}" style="margin-top:1rem;">
+      <div class="su-card-header" style="background: linear-gradient(135deg, #059669, #047857);color:#fff;">
+        <i class="fas fa-credit-card"></i> Student Fee Status
+      </div>
+      <div class="su-card-body">
+        <div th:if="${feeInvoices != null and #lists.size(feeInvoices) > 0}">
+          <table class="su-table" style="font-size:0.85rem;">
+            <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Description</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Outstanding</th>
+              <th>Status</th>
+              <th>Due Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="inv : ${feeInvoices}">
+              <td th:text="${inv.invoiceNumber()}"></td>
+              <td th:text="${inv.description()}"></td>
+              <td th:text="${#numbers.formatDecimal(inv.totalAmount(), 1, 2)}"></td>
+              <td th:text="${#numbers.formatDecimal(inv.paidAmount(), 1, 2)}"></td>
+              <td th:text="${#numbers.formatDecimal(inv.paidAmount() != null ? inv.totalAmount().subtract(inv.paidAmount()) : inv.totalAmount(), 1, 2)}"></td>
+              <td>
+                                    <span class="su-badge"
+                                          th:classappend="${inv.paymentStatus() == 'PAID' ? 'su-badge-resolved' :
+                                            (inv.paymentStatus() == 'PENDING' or inv.paymentStatus() == 'PAYMENT_SUBMITTED' ? 'su-badge-assigned' :
+                                            'su-badge-open')}"
+                                          th:text="${inv.paymentStatus()}">
+                                    </span>
+              </td>
+              <td th:text="${inv.dueDate() != null ? #temporals.format(inv.dueDate(), 'MMM dd, yyyy') : '—'}"></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div th:unless="${feeInvoices != null and #lists.size(feeInvoices) > 0}">
+          <p class="text-muted mb-0" style="font-size:0.9rem;">No fee records found for this student.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resolve Forwarding Button -->
+    <div th:if="${activeForward != null}" style="margin-top:1rem;">
+      <form th:action="@{/department/tickets/{id}/resolve-forward(id=${ticket.id()})}" method="post" style="display:inline;">
+        <button type="submit" class="su-btn su-btn-success" onclick="return confirm('Mark this forwarding as resolved? The ticket will return to the helpdesk.')">
+          <i class="fas fa-check-circle"></i> Mark as Resolved
+        </button>
+      </form>
+    </div>
+
+    <!-- Description -->
+    <div class="su-card su-ticket-description" style="margin-top:1rem;">
+      <div class="su-card-header"><i class="fas fa-comment-alt"></i> Description</div>
+      <div class="su-card-body">
+        <p class="su-description-text" th:text="${ticket.description()}"></p>
+      </div>
+    </div>
+
+    <!-- Forwarding History -->
+    <div class="su-card" style="margin-top:1rem;" th:if="${#lists.size(forwards) > 0}">
+      <div class="su-card-header"><i class="fas fa-share"></i> Forwarding History</div>
+      <div class="su-card-body">
+        <div th:each="f : ${forwards}" style="padding:0.5rem 0;border-bottom:1px solid var(--table-border);font-size:0.9rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <i class="fas fa-share" style="color:var(--brand-primary);"></i>
+            <strong th:text="${f.forwardedToDepartment()}"></strong>
+            <span class="su-badge"
+                  th:classappend="${f.status() == 'PENDING' ? 'su-badge-assigned' : 'su-badge-resolved'}"
+                  th:text="${f.status()}">
+                        </span>
+          </div>
+          <small class="text-muted" th:if="${f.forwardNote() != null}" th:text="${f.forwardNote()}"></small>
+          <br>
+          <small class="text-muted" th:text="${#temporals.format(f.createdAt(), 'MMM dd, yyyy HH:mm')}"></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity / Comments -->
+    <div class="su-comments-section" style="margin-top:1.5rem;">
+      <h4 class="su-section-title"><i class="fas fa-comments"></i> Activity</h4>
+      <th:block th:if="${#lists.size(comments) > 0}">
+        <div th:each="c : ${comments}" class="su-comment"
+             th:classappend="${c.isInternal() ? 'su-comment-internal' :
+                        (c.authorId().equals(ticket.reportedBy()) ? 'su-comment-reporter' : 'su-comment-support')}">
+          <div class="su-comment-avatar"><i class="fas fa-user-circle"></i></div>
+          <div class="su-comment-body">
+            <div class="su-comment-header">
+              <strong th:text="${c.authorName()}"></strong>
+              <th:block th:if="${c.isInternal()}">
+                <span class="su-badge su-badge-internal">Internal</span>
+              </th:block>
+              <small th:text="${#temporals.format(c.createdAt(), 'MMM dd, HH:mm')}"></small>
+            </div>
+            <p class="su-comment-text" th:text="${c.message()}"></p>
+          </div>
+        </div>
+      </th:block>
+      <div class="su-empty-state su-comments-empty" th:unless="${#lists.size(comments) > 0}">
+        <p>No activity yet.</p>
+      </div>
+    </div>
+
+    <!-- Add Comment -->
+    <div class="su-card su-reply-card" style="margin-top:1rem;">
+      <div class="su-card-header"><i class="fas fa-reply"></i> Add Comment</div>
+      <div class="su-card-body">
+        <form th:action="@{/department/tickets/{id}/comment(id=${ticket.id()})}" method="post">
+                    <textarea name="message" class="su-textarea" rows="3" required
+                              placeholder="Type your response here..."></textarea>
+          <div class="su-form-actions su-form-actions-right" style="margin-top:0.75rem;">
+            <button type="submit" class="su-btn su-btn-primary">
+              <i class="fas fa-paper-plane"></i> Send
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

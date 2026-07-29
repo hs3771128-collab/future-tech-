@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -21,9 +23,11 @@ import java.util.UUID;
 public class Order {
     
     @Id
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
     
     @Column(name = "student_id", nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID studentId;
     
     @ManyToMany
@@ -49,6 +53,12 @@ public class Order {
     @Column(nullable = false)
     private String status = "PENDING";
     
+    @Column(name = "order_reference")
+    private String orderReference;
+
+    @Column(name = "receipt_url")
+    private String receiptUrl;
+
     @Column(name = "payment_reference")
     private String paymentReference;
     

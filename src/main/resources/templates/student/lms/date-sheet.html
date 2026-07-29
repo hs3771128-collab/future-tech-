@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head('Date Sheet - Future Tech University')}"></head>
+<body>
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Exam Date Sheet')}"></div>
+
+        <div class="page-content">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; padding: 1.5rem;">
+                    <h4 class="mb-0 font-weight-bold"><i class="fas fa-calendar-alt me-2"></i>Your Exam Schedule</h4>
+                </div>
+                <div class="card-body p-0">
+                    <div th:if="${#lists.isEmpty(exams)}" class="text-center py-5">
+                        <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Exams Scheduled</h5>
+                        <p class="text-muted">There are no active exams scheduled for your enrolled courses.</p>
+                    </div>
+
+                    <div th:if="${not #lists.isEmpty(exams)}" class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Course</th>
+                                    <th>Exam Type</th>
+                                    <th>Title</th>
+                                    <th>Duration</th>
+                                    <th>Marks</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="entry : ${exams}" th:with="exam=${entry.exam}">
+                                    <td th:text="${exam.examDate != null ? #temporals.format(exam.examDate, 'dd-MMM-yyyy') : 'TBD'}">15-May-2026</td>
+                                    <td th:text="${exam.startTime != null ? #temporals.format(exam.startTime, 'HH:mm') : 'TBD'}">09:00</td>
+                                    <td>
+                                        <strong th:text="${entry.subjectCode}">CS101</strong>
+                                        <br><small class="text-muted" th:text="${entry.subjectName}">Intro to CS</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge" th:classappend="${exam.examType == 'MID' ? 'bg-primary' : 'bg-danger'}" th:text="${exam.examType}">MID</span>
+                                    </td>
+                                    <td th:text="${exam.title}">Midterm</td>
+                                    <td th:text="${exam.timeLimitMinutes + ' min'}">60 min</td>
+                                    <td th:text="${exam.maxMarks}">30</td>
+                                    <td th:text="${exam.location != null ? exam.location : 'TBD'}">Hall A</td>
+                                    <td>
+                                        <span th:if="${entry.attempt == null}" class="badge bg-secondary">Not Started</span>
+                                        <span th:if="${entry.attempt != null and entry.attempt.status == 'STARTED'}" class="badge bg-warning">In Progress</span>
+                                        <span th:if="${entry.attempt != null and entry.attempt.status == 'SUBMITTED'}" class="badge bg-info">Submitted</span>
+                                        <span th:if="${entry.attempt != null and entry.attempt.status == 'EVALUATED'}" class="badge bg-success">Graded</span>
+                                    </td>
+                                    <td>
+                                        <a th:if="${entry.attempt == null or entry.attempt.status == 'STARTED'}"
+                                           th:href="@{/student/lms/course/{subId}/exam/{exId}(subId=${entry.subjectId}, exId=${exam.id})}"
+                                           class="btn btn-sm btn-primary">
+                                            <i class="fas fa-file-alt me-1"></i>Sit for Exam
+                                        </a>
+                                        <a th:if="${entry.attempt != null and (entry.attempt.status == 'SUBMITTED' or entry.attempt.status == 'EVALUATED')}"
+                                           th:href="@{/student/lms/course/{subId}/exam/{exId}(subId=${entry.subjectId}, exId=${exam.id})}"
+                                           class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

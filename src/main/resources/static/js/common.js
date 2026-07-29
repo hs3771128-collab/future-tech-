@@ -305,11 +305,58 @@ function initKeyboardNavigation() {
 }
 
 // ============================================
+// ERROR / EMPTY STATE
+// ============================================
+function showErrorState(containerId, message) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '<div class="empty-state" role="alert"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i><p>' + (message || 'An error occurred while loading data.') + '</p><button class="btn btn-primary-custom" onclick="location.reload()">Retry</button></div>';
+}
+
+// ============================================
+// GLOBAL FORM VALIDATION
+// ============================================
+function initFormValidation() {
+    // Capture-phase interceptor: validates form before inline onclick fires
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.modal .btn-primary-custom, .modal .btn-primary');
+        if (!btn) return;
+        var onclick = btn.getAttribute('onclick');
+        if (!onclick || onclick.toLowerCase().indexOf('save') === -1) return;
+        var modal = btn.closest('.modal');
+        if (!modal) return;
+        var form = modal.querySelector('form');
+        if (!form || !form.id) return;
+        if (!validateForm(form.id)) {
+            e.stopImmediatePropagation();
+        }
+    }, true);
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter') return;
+        var target = e.target;
+        if (target.tagName !== 'INPUT' && target.tagName !== 'SELECT' && target.tagName !== 'TEXTAREA') return;
+        var form = target.closest('form');
+        if (!form) return;
+        var btn = form.querySelector('.btn-primary-custom, .btn-primary');
+        if (!btn) return;
+        var onclick = btn.getAttribute('onclick');
+        if (!onclick || onclick.toLowerCase().indexOf('save') === -1) return;
+        if (!form.id) return;
+        if (!validateForm(form.id)) {
+            e.preventDefault();
+        }
+    });
+}
+
+// ============================================
 // INITIALIZE ON DOM READY
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
     initMobileSidebar();
     initKeyboardNavigation();
+    initFormValidation();
+    initLogoutLinks();
     
     // Add mobile toggle button if sidebar exists and button doesn't
     const sidebar = document.querySelector('.sidebar');
@@ -332,6 +379,59 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.appendChild(overlay);
     }
 });
+
+// ============================================
+// TABLE PAGINATION
+// ============================================
+var _paginationCallbacks = {};
+function paginateTable(data, page, pageSize) {
+    var start = (page - 1) * pageSize;
+    return data.slice(start, start + pageSize);
+}
+function renderPagination(containerId, totalItems, currentPage, pageSize, onPageChange) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var totalPages = Math.ceil(totalItems / pageSize);
+    if (totalPages <= 1) { container.innerHTML = ''; return; }
+    var id = '_pg_' + containerId;
+    _paginationCallbacks[id] = onPageChange;
+    var h = '<nav aria-label="Table pagination"><ul class="pagination pagination-sm justify-content-center mb-0" style="gap:0.25rem">';
+    h += '<li class="page-item' + (currentPage === 1 ? ' disabled' : '') + '"><button class="page-link" onclick="_paginationCallbacks[\'' + id + '\'](' + (currentPage - 1) + ')"' + (currentPage === 1 ? ' disabled' : '') + ' aria-label="Previous page"><i class="fas fa-chevron-left"></i></button></li>';
+    for (var i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+        h += '<li class="page-item' + (i === currentPage ? ' active' : '') + '"><button class="page-link" onclick="_paginationCallbacks[\'' + id + '\'](' + i + ')">' + i + '</button></li>';
+    }
+    h += '<li class="page-item' + (currentPage === totalPages ? ' disabled' : '') + '"><button class="page-link" onclick="_paginationCallbacks[\'' + id + '\'](' + (currentPage + 1) + ')"' + (currentPage === totalPages ? ' disabled' : '') + ' aria-label="Next page"><i class="fas fa-chevron-right"></i></button></li>';
+    h += '</ul></nav>';
+    container.innerHTML = h;
+}
+
+// ============================================
+// TABLE SORT
+// ============================================
+function sortTableData(data, key, direction, type) {
+    return [...data].sort(function(a, b) {
+        var valA = a[key], valB = b[key];
+        if (type === 'number') {
+            valA = parseFloat(valA) || 0;
+            valB = parseFloat(valB) || 0;
+        } else {
+            valA = String(valA || '').toLowerCase();
+            valB = String(valB || '').toLowerCase();
+        }
+        if (valA < valB) return direction === 'asc' ? -1 : 1;
+        if (valA > valB) return direction === 'asc' ? 1 : -1;
+        return 0;
+    });
+}
+
+function toggleSort(column, key, type) {
+    if (!window._sortState) window._sortState = {};
+    var state = window._sortState[column] || { key: key, direction: 'asc' };
+    state.direction = state.direction === 'asc' ? 'desc' : 'asc';
+    state.key = key;
+    window._sortState[column] = state;
+    return state;
+}
 
 // ============================================
 // UUID FORMATTER
@@ -361,18 +461,23 @@ function formatUUID(uuid) {
 // EXPORT FOR USE IN OTHER SCRIPTS
 // ============================================
 window.FutureTech = {
-    showToast,
-    confirmAction,
-    setLoadingState,
-    validateForm,
-    showFieldError,
-    clearFieldError,
-    apiCall,
-    formatCurrency,
-    formatDate,
-    debounce,
-    showEmptyState,
-    formatUUID
+    showToast: showToast,
+    confirmAction: confirmAction,
+    setLoadingState: setLoadingState,
+    validateForm: validateForm,
+    showFieldError: showFieldError,
+    clearFieldError: clearFieldError,
+    apiCall: apiCall,
+    formatCurrency: formatCurrency,
+    formatDate: formatDate,
+    debounce: debounce,
+    showEmptyState: showEmptyState,
+    showErrorState: showErrorState,
+    formatUUID: formatUUID,
+    paginateTable: paginateTable,
+    renderPagination: renderPagination,
+    sortTableData: sortTableData,
+    toggleSort: toggleSort
 };
 
 
@@ -406,21 +511,8 @@ function handleLogout(event) {
     form.submit();
 }
 
-// Initialize logout links on page load
 function initLogoutLinks() {
-    const logoutLinks = document.querySelectorAll('a[href*="/logout"]');
-    logoutLinks.forEach(link => {
+    document.querySelectorAll('a[href*="/logout"]').forEach(function(link) {
         link.addEventListener('click', handleLogout);
     });
-}
-
-// Auto-initialize on DOM ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-        initMobileSidebar();
-        initLogoutLinks();
-    });
-} else {
-    initMobileSidebar();
-    initLogoutLinks();
 }

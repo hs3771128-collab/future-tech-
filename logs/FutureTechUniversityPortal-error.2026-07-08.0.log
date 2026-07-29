@@ -1,0 +1,181 @@
+2026-07-08 10:53:07.644 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14h59m30s580ms571µs400ns).
+2026-07-08 11:04:05.923 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 11:04:07.342 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 11:04:14.562 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 11:04:24.754 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 11:04:24.755 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 11:04:24.758 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 11:04:24.759 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 11:04:25.360 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 11:27:42.197 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 11:27:43.611 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 11:27:48.788 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 11:27:54.541 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 11:27:54.541 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 11:27:54.542 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 11:27:54.542 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 11:27:55.087 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 11:33:37.070 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 11:33:38.198 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 11:33:42.215 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 11:33:46.547 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 11:33:46.548 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 11:33:46.548 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 11:33:46.549 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 11:33:47.059 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 11:46:20.296 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 11:46:21.501 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 11:46:26.097 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 11:46:31.022 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 11:46:31.023 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 11:46:31.023 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 11:46:31.024 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 11:46:31.591 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 12:23:27.710 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 12:23:28.933 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 12:23:32.596 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 12:23:36.494 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 12:23:36.494 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 12:23:36.494 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 12:23:36.494 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 12:23:36.873 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 12:26:23.074 [http-nio-8080-exec-10] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL CAPTURED === To: usama@futuretech.edu | Subject: Password Reset Code
+2026-07-08 12:26:23.074 [http-nio-8080-exec-10] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL BODY ===
+Your password reset code is:
+
+2366
+
+Enter this 4-digit code on the reset password page.
+This code will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+2026-07-08 12:26:23.074 [http-nio-8080-exec-10] WARN  c.f.s.i.email.DevEmailCapture - === View all captured emails at: http://localhost:8080/dev/emails ===
+2026-07-08 12:47:26.416 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 12:47:27.224 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 12:47:30.371 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 12:47:33.643 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 12:47:33.644 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 12:47:33.644 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 12:47:33.644 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 12:47:33.965 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 12:48:04.017 [http-nio-8080-exec-4] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL CAPTURED === To: usama@futuretech.edu | Subject: Password Reset Code
+2026-07-08 12:48:04.018 [http-nio-8080-exec-4] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL BODY ===
+Your password reset code is:
+
+3919
+
+Enter this 4-digit code on the reset password page.
+This code will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+2026-07-08 12:48:04.018 [http-nio-8080-exec-4] WARN  c.f.s.i.email.DevEmailCapture - === View all captured emails at: http://localhost:8080/dev/emails ===
+2026-07-08 13:37:26.479 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m29s889ms373µs100ns).
+2026-07-08 13:46:19.091 [http-nio-8080-exec-5] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL CAPTURED === To: usama@futuretech.edu | Subject: Password Reset Code
+2026-07-08 13:46:19.092 [http-nio-8080-exec-5] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL BODY ===
+Your password reset code is:
+
+4923
+
+Enter this 4-digit code on the reset password page.
+This code will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+2026-07-08 13:46:19.092 [http-nio-8080-exec-5] WARN  c.f.s.i.email.DevEmailCapture - === View all captured emails at: http://localhost:8080/dev/emails ===
+2026-07-08 15:03:09.864 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m12s29ms808µs800ns).
+2026-07-08 16:05:17.680 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 16:05:18.591 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 16:05:21.797 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 16:05:24.906 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 16:05:24.906 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 16:05:24.906 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 16:05:24.906 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 16:05:25.231 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 16:13:53.319 [http-nio-8080-exec-6] WARN  c.f.s.i.e.GlobalExceptionHandler - Resource not found: No static resource js/sidebar-toggle.js.
+2026-07-08 16:27:09.521 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 16:27:11.375 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 16:27:17.620 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 16:27:18.406 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 16:27:19.906 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 16:27:23.774 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 16:27:23.776 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 16:27:23.777 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 16:27:23.779 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 16:27:24.366 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 16:27:25.961 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 16:27:32.085 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 16:27:32.085 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 16:27:32.086 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 16:27:32.086 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 16:27:32.535 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 16:27:34.333 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-07-08 16:27:34.677 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-07-08 16:33:58.337 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 16:33:59.736 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 16:34:05.661 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 16:34:12.535 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 16:34:12.536 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 16:34:12.536 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 16:34:12.537 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 16:34:13.259 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 17:32:34.968 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m36s82ms14µs900ns).
+2026-07-08 17:54:09.170 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 17:54:10.724 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 17:54:16.843 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 17:54:22.865 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 17:54:22.866 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 17:54:22.866 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 17:54:22.867 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 17:54:23.454 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 17:58:35.793 [http-nio-8080-exec-2] WARN  o.a.c.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [214] milliseconds.
+2026-07-08 17:59:30.583 [http-nio-8080-exec-7] WARN  c.f.a.api.controller.AuthController - [AUTH] Forgot password BLOCKED - account locked for email=usama@futuretech.edu
+2026-07-08 18:00:39.515 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-08 18:00:40.985 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-08 18:00:47.249 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-08 18:00:54.029 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-08 18:00:54.030 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-08 18:00:54.030 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-08 18:00:54.032 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-08 18:00:54.627 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-08 18:01:33.044 [http-nio-8080-exec-3] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL CAPTURED === To: usama@futuretech.edu | Subject: Password Reset Code
+2026-07-08 18:01:33.044 [http-nio-8080-exec-3] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL BODY ===
+Your password reset code is:
+
+4487
+
+Enter this 4-digit code on the reset password page.
+This code will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+2026-07-08 18:01:33.044 [http-nio-8080-exec-3] WARN  c.f.s.i.email.DevEmailCapture - === View all captured emails at: http://localhost:8080/dev/emails ===
+2026-07-08 18:01:39.875 [http-nio-8080-exec-6] WARN  c.f.a.a.PasswordResetService - [PASSWORD-RESET] PIN verification FAILED for pinCode=1272
+2026-07-08 18:01:39.880 [http-nio-8080-exec-6] WARN  c.f.a.api.controller.AuthController - [AUTH] Verify PIN FAILED for pinCode=1272
+2026-07-08 18:01:46.472 [http-nio-8080-exec-8] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL CAPTURED === To: usama@futuretech.edu | Subject: Password Reset Code
+2026-07-08 18:01:46.472 [http-nio-8080-exec-8] WARN  c.f.s.i.email.DevEmailCapture - === DEV EMAIL BODY ===
+Your password reset code is:
+
+2774
+
+Enter this 4-digit code on the reset password page.
+This code will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+2026-07-08 18:01:46.472 [http-nio-8080-exec-8] WARN  c.f.s.i.email.DevEmailCapture - === View all captured emails at: http://localhost:8080/dev/emails ===
+2026-07-08 20:30:42.289 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m31s466ms624µs900ns).

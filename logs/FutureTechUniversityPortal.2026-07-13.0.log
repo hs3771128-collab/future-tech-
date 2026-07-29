@@ -1,0 +1,3108 @@
+2026-07-13 13:06:10.304 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 13:06:10.518 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 6648 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 13:06:10.520 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 13:06:10.523 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 13:06:14.003 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 13:06:14.542 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 520 ms. Found 43 JPA repository interfaces.
+2026-07-13 13:06:16.389 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 13:06:16.429 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 13:06:16.435 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 13:06:16.436 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 13:06:16.608 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 13:06:16.609 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5883 ms
+2026-07-13 13:06:16.951 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 13:06:17.671 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@3973b6d4
+2026-07-13 13:06:17.676 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 13:06:17.910 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 13:06:17.910 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 13:06:17.910 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 13:06:17.952 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 13:06:18.710 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.277s)
+2026-07-13 13:06:18.931 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 13:06:18.931 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 13:06:18.936 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 13:06:18.946 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 13:06:19.215 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 13:06:19.436 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 13:06:19.555 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 13:06:20.260 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 13:06:20.396 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-13 13:06:25.253 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 13:06:27.532 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+2026-07-13 13:06:27.534 [main] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+2026-07-13 13:06:27.591 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 13:06:27.597 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 13:06:27.598 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 13:06:27.599 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 13:06:27.602 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 13:06:27.609 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-07-13 13:06:27.610 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 13:06:27.647 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 13:06:27.676 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 13:06:27.716 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:165)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:618)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.futuretech.FutureTechApplication.main(FutureTechApplication.java:12)
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:145)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:105)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:499)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:218)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:188)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:162)
+	... 8 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1355)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1192)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:266)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:240)
+	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4866)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:264)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:264)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:921)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:437)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:126)
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1685)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1434)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782)
+	... 56 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jpaSharedEM_entityManagerFactory': Cannot resolve reference to bean 'entityManagerFactory' while setting constructor argument
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveConstructorArguments(ConstructorResolver.java:682)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1335)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1165)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 70 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 82 common frames omitted
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	... 89 common frames omitted
+Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateColumnType(AbstractSchemaValidator.java:165)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:152)
+	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:97)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:75)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:295)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 93 common frames omitted
+2026-07-13 13:33:15.857 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 13:33:16.004 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 13544 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 13:33:16.005 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 13:33:16.008 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 13:33:19.399 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 13:33:19.865 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 449 ms. Found 43 JPA repository interfaces.
+2026-07-13 13:33:21.218 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 13:33:21.234 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 13:33:21.237 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 13:33:21.238 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 13:33:21.392 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 13:33:21.393 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5254 ms
+2026-07-13 13:33:21.675 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 13:33:22.212 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@1186374c
+2026-07-13 13:33:22.215 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 13:33:22.365 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 13:33:22.365 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 13:33:22.365 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 13:33:22.392 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 13:33:22.747 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.052s)
+2026-07-13 13:33:22.770 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 13:33:22.770 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 13:33:22.771 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 13:33:22.777 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 13:33:23.019 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 13:33:23.183 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 13:33:23.271 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 13:33:23.750 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 13:33:23.867 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-13 13:33:26.822 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 13:33:28.144 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+2026-07-13 13:33:28.145 [main] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+2026-07-13 13:33:28.179 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 13:33:28.183 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 13:33:28.184 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 13:33:28.185 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 13:33:28.186 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 13:33:28.187 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 connection adder] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.12/java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 13:33:28.191 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-07-13 13:33:28.192 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 13:33:28.224 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 13:33:28.245 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 13:33:28.274 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:165)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:618)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.futuretech.FutureTechApplication.main(FutureTechApplication.java:12)
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:145)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:105)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:499)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:218)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:188)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:162)
+	... 8 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1355)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1192)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:266)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:240)
+	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4866)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:921)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:437)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:126)
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1685)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1434)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782)
+	... 54 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jpaSharedEM_entityManagerFactory': Cannot resolve reference to bean 'entityManagerFactory' while setting constructor argument
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveConstructorArguments(ConstructorResolver.java:682)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1335)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1165)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 68 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 80 common frames omitted
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	... 87 common frames omitted
+Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [description] in table [assignments]; found [clob (Types#CLOB)], but expecting [varchar2(2000 char) (Types#VARCHAR)]
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateColumnType(AbstractSchemaValidator.java:165)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:152)
+	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:97)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:75)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:295)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 91 common frames omitted
+2026-07-13 14:03:17.647 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:03:17.774 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 22744 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:03:17.776 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:03:17.778 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:03:20.691 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:03:21.120 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 415 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:03:22.746 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:03:22.767 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:03:22.773 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:03:22.773 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:03:22.922 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:03:22.924 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5045 ms
+2026-07-13 14:03:23.378 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:03:24.027 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@5908e6d6
+2026-07-13 14:03:24.032 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:03:24.218 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:03:24.220 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:03:24.221 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:03:24.252 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:03:24.825 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.093s)
+2026-07-13 14:03:24.854 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:03:24.855 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:03:24.856 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:03:24.875 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:03:25.141 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:03:25.323 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:03:25.438 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:03:25.949 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:03:30.699 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:03:32.943 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [photo_url] in table [students]; found [clob (Types#CLOB)], but expecting [varchar2(500 char) (Types#VARCHAR)]
+2026-07-13 14:03:32.946 [main] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+2026-07-13 14:03:32.988 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 14:03:33.000 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 14:03:33.002 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 14:03:33.004 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 14:03:33.005 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.12/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 14:03:33.010 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-07-13 14:03:33.012 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 14:03:33.043 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 14:03:33.072 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 14:03:33.106 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:165)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:618)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.futuretech.FutureTechApplication.main(FutureTechApplication.java:12)
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:145)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:105)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:499)
+	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:218)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:188)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:162)
+	... 8 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'auditLoginFilter' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\shared\infrastructure\filter\AuditLoginFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1355)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1192)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153)
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:266)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:240)
+	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4866)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866)
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:921)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171)
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:437)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:126)
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userRepository' defined in com.futuretech.auth.infrastructure.persistence.UserRepository defined in @EnableJpaRepositories declared on JpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1685)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1434)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782)
+	... 54 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jpaSharedEM_entityManagerFactory': Cannot resolve reference to bean 'entityManagerFactory' while setting constructor argument
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveConstructorArguments(ConstructorResolver.java:682)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1335)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1165)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 68 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [photo_url] in table [students]; found [clob (Types#CLOB)], but expecting [varchar2(500 char) (Types#VARCHAR)]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365)
+	... 80 common frames omitted
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [photo_url] in table [students]; found [clob (Types#CLOB)], but expecting [varchar2(500 char) (Types#VARCHAR)]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	... 87 common frames omitted
+Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: wrong column type encountered in column [photo_url] in table [students]; found [clob (Types#CLOB)], but expecting [varchar2(500 char) (Types#VARCHAR)]
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateColumnType(AbstractSchemaValidator.java:165)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:152)
+	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:97)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:75)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:295)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 91 common frames omitted
+2026-07-13 14:06:16.149 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:06:16.266 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 6864 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:06:16.269 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:06:16.271 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:06:19.114 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:06:19.578 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 447 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:06:21.306 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:06:21.326 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:06:21.331 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:06:21.332 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:06:21.471 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:06:21.473 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5110 ms
+2026-07-13 14:06:21.837 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:06:22.417 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@55951fcd
+2026-07-13 14:06:22.423 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:06:22.605 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:06:22.606 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:06:22.606 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:06:22.648 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:06:23.158 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.078s)
+2026-07-13 14:06:23.184 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:06:23.185 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:06:23.186 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:06:23.201 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:06:23.534 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:06:23.711 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:06:23.794 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:06:24.332 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:06:28.651 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:06:30.598 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:06:31.383 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:06:31.431 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:06:31.770 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:06:32.919 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:06:32.920 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:06:33.928 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'academicsRestController' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\academics\api\controller\AcademicsRestController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'academicsService' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\academics\application\AcademicsService.class]: Unsatisfied dependency expressed through constructor parameter 5: Error creating bean with name 'financeService' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\finance\application\FinanceService.class]: Unsatisfied dependency expressed through constructor parameter 3: Error creating bean with name 'academicsService': Requested bean is currently in creation: Is there an unresolvable circular reference?
+2026-07-13 14:06:33.932 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:06:33.939 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 14:06:33.978 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 14:06:33.985 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 14:06:33.990 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 14:06:33.992 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 14:06:33.993 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 14:06:34.019 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 14:06:34.065 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The dependencies of some of the beans in the application context form a cycle:
+
+   academicsRestController defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\academics\api\controller\AcademicsRestController.class]
+┌─────┐
+|  academicsService defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\academics\application\AcademicsService.class]
+↑     ↓
+|  financeService defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\finance\application\FinanceService.class]
+└─────┘
+
+
+Action:
+
+Despite circular references being allowed, the dependency cycle between beans could not be broken. Update your application to remove the dependency cycle.
+
+2026-07-13 14:09:18.365 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:09:18.498 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 3424 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:09:18.501 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:09:18.503 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:09:21.193 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:09:21.657 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 448 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:09:23.183 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:09:23.223 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:09:23.228 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:09:23.229 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:09:23.367 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:09:23.369 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4772 ms
+2026-07-13 14:09:23.793 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:09:24.314 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@37a67cf
+2026-07-13 14:09:24.318 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:09:24.489 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:09:24.491 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:09:24.492 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:09:24.518 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:09:24.928 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.054s)
+2026-07-13 14:09:24.955 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:09:24.956 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:09:24.957 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:09:24.965 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:09:25.186 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:09:25.335 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:09:25.439 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:09:25.959 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:09:30.141 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:09:32.037 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:09:32.789 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:09:32.835 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:09:33.164 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:09:34.201 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:09:34.203 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:09:37.327 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'loginViewController' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\auth\api\controller\LoginViewController.class]: Unsatisfied dependency expressed through constructor parameter 2: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+2026-07-13 14:09:37.336 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:09:37.339 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 14:09:37.371 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 14:09:37.375 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 14:09:37.381 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 14:09:37.383 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 14:09:37.384 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 14:09:37.411 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 14:09:37.446 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'loginViewController' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\auth\api\controller\LoginViewController.class]: Unsatisfied dependency expressed through constructor parameter 2: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1355)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1192)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.futuretech.FutureTechApplication.main(FutureTechApplication.java:12)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:636)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1335)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1165)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782)
+	... 19 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:177)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:644)
+	... 33 common frames omitted
+Caused by: java.lang.IllegalArgumentException: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:147)
+	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:168)
+	at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:126)
+	at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:239)
+	at org.springframework.core.env.AbstractPropertyResolver.resolveRequiredPlaceholders(AbstractPropertyResolver.java:210)
+	at org.springframework.core.env.AbstractPropertyResolver.resolveNestedPlaceholders(AbstractPropertyResolver.java:230)
+	at org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.getProperty(ConfigurationPropertySourcesPropertyResolver.java:80)
+	at org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.getProperty(ConfigurationPropertySourcesPropertyResolver.java:61)
+	at org.springframework.core.env.AbstractEnvironment.getProperty(AbstractEnvironment.java:552)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.hasCredentials(OAuth2ClientRegistrationConfig.java:85)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.buildGitHub(OAuth2ClientRegistrationConfig.java:91)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.clientRegistrationRepository(OAuth2ClientRegistrationConfig.java:64)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$0.CGLIB$clientRegistrationRepository$0(<generated>)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$0.clientRegistrationRepository(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:140)
+	... 34 common frames omitted
+2026-07-13 14:13:42.707 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:13:42.831 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 17984 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:13:42.834 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:13:42.836 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:13:45.881 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:13:46.449 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 536 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:13:48.704 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:13:48.725 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:13:48.731 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:13:48.732 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:13:48.903 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:13:48.905 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5959 ms
+2026-07-13 14:13:49.369 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:13:50.050 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@b55f5b7
+2026-07-13 14:13:50.055 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:13:50.266 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:13:50.268 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:13:50.269 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:13:50.326 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:13:50.803 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.067s)
+2026-07-13 14:13:50.836 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:13:50.837 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:13:50.838 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:13:50.847 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:13:51.143 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:13:51.321 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:13:51.417 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:13:52.052 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:13:57.544 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:13:58.013 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:13:58.886 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:13:58.980 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:13:59.378 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:14:00.701 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:14:00.703 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:14:05.064 [main] INFO  c.f.s.i.c.OAuth2ClientRegistrationConfig - OAuth2 provider 'google' enabled.
+2026-07-13 14:14:06.037 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-13 14:14:06.039 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-13 14:14:06.040 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-13 14:14:06.041 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-13 14:14:06.871 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-07-13 14:14:07.928 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4a0d3295, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@254c4757, org.springframework.security.web.context.SecurityContextHolderFilter@672e3f24, org.springframework.security.web.header.HeaderWriterFilter@66837d7b, org.springframework.web.filter.CorsFilter@67cb11de, org.springframework.security.web.csrf.CsrfFilter@f7269a2, org.springframework.security.web.authentication.logout.LogoutFilter@1432a683, org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter@500eedee, org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter@3b82fb7, com.futuretech.shared.infrastructure.ratelimit.RateLimitingFilter@1945b6db, com.futuretech.shared.infrastructure.config.JwtCookieFilter@b49c85f, com.futuretech.shared.infrastructure.config.JwtAuthFilter@129df247, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@18115fdf, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5a934ef9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@42e6cd6f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@357aa5cf, org.springframework.security.web.session.SessionManagementFilter@21eaf75b, org.springframework.security.web.access.ExceptionTranslationFilter@757908d8, org.springframework.security.web.access.intercept.AuthorizationFilter@3bea06d0]
+2026-07-13 14:14:09.466 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:14:09.509 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-13 14:14:09.533 [main] INFO  c.futuretech.FutureTechApplication - Started FutureTechApplication in 27.887 seconds (process running for 32.392)
+2026-07-13 14:14:09.546 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking and correcting academic program spelling errors...
+2026-07-13 14:14:09.820 [main] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0
+2026-07-13 14:14:09.931 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking program subjects initialization...
+2026-07-13 14:14:10.083 [main] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.active=1
+2026-07-13 14:14:10.143 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:14:10.218 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program ADP  already has 24 subjects, skipping.
+2026-07-13 14:14:10.225 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:14:10.245 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BSCS already has 53 subjects, skipping.
+2026-07-13 14:14:10.249 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:14:10.253 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BBA already has 6 subjects, skipping.
+2026-07-13 14:14:10.256 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:14:10.263 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BSBio already has 12 subjects, skipping.
+2026-07-13 14:14:10.263 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program subjects initialization completed!
+2026-07-13 14:14:10.264 [main] INFO  c.f.s.config.CanteenDataInitializer - Checking canteen data initialization...
+2026-07-13 14:14:10.299 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        menu_items mi1_0
+2026-07-13 14:14:10.350 [main] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 14:14:10.381 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-13 14:14:10.403 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        canteen_orders o1_0
+2026-07-13 14:14:10.412 [main] INFO  c.f.s.config.CanteenDataInitializer - Canteen data initialization completed!
+2026-07-13 14:14:10.413 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Checking notification preferences initialization...
+2026-07-13 14:14:10.416 [main] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0
+2026-07-13 14:14:10.483 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.502 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.509 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.514 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.519 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.528 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.533 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.541 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.550 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.554 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.560 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.564 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.568 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.572 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.576 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.580 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.584 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.587 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.594 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.602 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.607 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.615 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.624 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.629 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.637 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.642 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.647 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.656 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.662 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.666 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.685 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.689 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.694 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.698 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.702 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.706 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.710 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.714 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.717 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.721 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.725 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.729 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.734 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.737 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.741 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.744 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:14:10.748 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Notification preferences initialization completed!
+2026-07-13 14:14:10.755 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        testimonials t1_0
+2026-07-13 14:14:39.061 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:14:39.265 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 7620 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:14:39.267 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:14:39.271 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:14:47.382 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:14:48.233 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 819 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:14:52.659 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:14:52.679 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:14:52.682 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:14:52.682 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:14:52.827 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:14:52.828 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 13381 ms
+2026-07-13 14:14:53.139 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:14:54.824 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@f849027
+2026-07-13 14:14:54.829 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:14:55.182 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:14:55.182 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:14:55.183 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:14:55.241 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:14:55.779 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.066s)
+2026-07-13 14:14:55.806 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:14:55.807 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:14:55.807 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:14:55.815 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:14:56.227 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:14:56.461 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:14:56.580 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:14:57.477 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:15:04.915 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:15:05.993 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:15:07.341 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:15:07.458 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:15:08.400 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:15:10.592 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:15:10.592 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:15:23.129 [main] INFO  c.f.s.i.c.OAuth2ClientRegistrationConfig - OAuth2 provider 'google' enabled.
+2026-07-13 14:15:24.928 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-13 14:15:24.928 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-13 14:15:24.929 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-13 14:15:24.929 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-13 14:15:26.334 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-07-13 14:15:27.877 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@53dd9ff6, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2159137c, org.springframework.security.web.context.SecurityContextHolderFilter@696b06a6, org.springframework.security.web.header.HeaderWriterFilter@10ea88c7, org.springframework.web.filter.CorsFilter@7073b501, org.springframework.security.web.csrf.CsrfFilter@590e0275, org.springframework.security.web.authentication.logout.LogoutFilter@53efde9f, org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter@26c9521a, org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter@48f3210f, com.futuretech.shared.infrastructure.ratelimit.RateLimitingFilter@3bafa95b, com.futuretech.shared.infrastructure.config.JwtCookieFilter@17e7df9e, com.futuretech.shared.infrastructure.config.JwtAuthFilter@15f28ef5, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@142409b4, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4236a610, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@12c539be, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@633a4a3d, org.springframework.security.web.session.SessionManagementFilter@6553527e, org.springframework.security.web.access.ExceptionTranslationFilter@3f01e7c8, org.springframework.security.web.access.intercept.AuthorizationFilter@2afee2ee]
+2026-07-13 14:15:29.638 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:15:29.647 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-07-13 14:15:29.687 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:15:29.726 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 14:15:29.773 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 14:15:29.806 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 14:15:29.882 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-07-13 14:15:42.179 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-13 14:15:42.180 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-13 14:15:42.198 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 17 ms
+2026-07-13 14:15:42.508 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.active=1
+2026-07-13 14:15:42.521 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-13 14:15:42.555 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-13 14:15:42.574 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-13 14:15:42.577 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-13 14:15:42.581 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(ap1_0.id) 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.active=1
+2026-07-13 14:15:42.588 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        students s1_0
+2026-07-13 14:15:42.594 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        lecturers l1_0
+2026-07-13 14:15:42.644 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        uf1_0.id,
+        uf1_0.active,
+        uf1_0.description,
+        uf1_0.icon,
+        uf1_0.sort_order,
+        uf1_0.title 
+    from
+        university_features uf1_0 
+    where
+        uf1_0.active=1 
+    order by
+        uf1_0.sort_order
+2026-07-13 14:15:42.686 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        t1_0.id,
+        t1_0.active,
+        t1_0.featured,
+        t1_0.initials,
+        t1_0.quote,
+        t1_0.role,
+        t1_0.sort_order,
+        t1_0.star_rating,
+        t1_0.student_id,
+        t1_0.student_name,
+        t1_0.submitted_at 
+    from
+        testimonials t1_0 
+    where
+        t1_0.active=1 
+    order by
+        t1_0.sort_order
+2026-07-13 14:16:18.478 [http-nio-8080-exec-5] WARN  o.a.c.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,551] milliseconds.
+2026-07-13 14:26:06.832 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:26:06.942 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 96 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:26:06.943 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:26:06.945 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:26:11.137 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:26:11.702 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 549 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:26:13.273 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:26:13.308 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:26:13.311 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:26:13.312 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:26:13.467 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:26:13.468 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 6365 ms
+2026-07-13 14:26:13.812 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:26:14.373 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@602298b
+2026-07-13 14:26:14.378 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:26:14.647 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:26:14.648 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:26:14.648 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:26:14.676 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:26:15.114 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.053s)
+2026-07-13 14:26:15.138 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:26:15.138 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:26:15.139 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:26:15.147 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:26:15.426 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:26:15.587 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:26:15.721 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:26:16.547 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:26:21.396 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:26:21.872 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:26:22.706 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:26:22.760 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:26:23.148 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:26:24.323 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:26:24.323 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:26:27.968 [main] INFO  c.f.s.i.c.OAuth2ClientRegistrationConfig - OAuth2 provider 'google' enabled.
+2026-07-13 14:26:28.713 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-13 14:26:28.714 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-13 14:26:28.715 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-13 14:26:28.715 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-13 14:26:29.409 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-07-13 14:26:30.180 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5a5f65b9, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@77ad33c, org.springframework.security.web.context.SecurityContextHolderFilter@1788be37, org.springframework.security.web.header.HeaderWriterFilter@627e21c9, org.springframework.web.filter.CorsFilter@35d36423, org.springframework.security.web.csrf.CsrfFilter@12c539be, org.springframework.security.web.authentication.logout.LogoutFilter@25b14faf, org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter@3706ba88, org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter@7cf9dc4c, com.futuretech.shared.infrastructure.ratelimit.RateLimitingFilter@184d73af, com.futuretech.shared.infrastructure.config.JwtCookieFilter@38c1b8d0, com.futuretech.shared.infrastructure.config.JwtAuthFilter@2aa28a01, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@b0f9c63, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1d74720f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@53222524, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@416e5cb, org.springframework.security.web.session.SessionManagementFilter@6d7453ad, org.springframework.security.web.access.ExceptionTranslationFilter@cf64a6d, org.springframework.security.web.access.intercept.AuthorizationFilter@26c9521a]
+2026-07-13 14:26:31.142 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:26:31.174 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-07-13 14:26:31.180 [main] INFO  c.futuretech.FutureTechApplication - Started FutureTechApplication in 26.36 seconds (process running for 28.186)
+2026-07-13 14:26:31.187 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking and correcting academic program spelling errors...
+2026-07-13 14:26:31.414 [main] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0
+2026-07-13 14:26:31.471 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking program subjects initialization...
+2026-07-13 14:26:31.543 [main] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.active=1
+2026-07-13 14:26:31.568 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:26:31.591 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program ADP  already has 24 subjects, skipping.
+2026-07-13 14:26:31.593 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:26:31.613 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BSCS already has 53 subjects, skipping.
+2026-07-13 14:26:31.615 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:26:31.619 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BBA already has 6 subjects, skipping.
+2026-07-13 14:26:31.621 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.active,
+        s1_0.credit_hours,
+        s1_0.program_id,
+        s1_0.semester_number,
+        s1_0.subject_code,
+        s1_0.subject_name 
+    from
+        subjects s1_0 
+    where
+        s1_0.program_id=?
+2026-07-13 14:26:31.626 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BSBio already has 12 subjects, skipping.
+2026-07-13 14:26:31.626 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program subjects initialization completed!
+2026-07-13 14:26:31.626 [main] INFO  c.f.s.config.CanteenDataInitializer - Checking canteen data initialization...
+2026-07-13 14:26:31.647 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        menu_items mi1_0
+2026-07-13 14:26:31.685 [main] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 14:26:31.701 [main] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-13 14:26:31.713 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        canteen_orders o1_0
+2026-07-13 14:26:31.717 [main] INFO  c.f.s.config.CanteenDataInitializer - Canteen data initialization completed!
+2026-07-13 14:26:31.717 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Checking notification preferences initialization...
+2026-07-13 14:26:31.721 [main] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0
+2026-07-13 14:26:31.750 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.755 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.759 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.762 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.766 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.770 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.773 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.778 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.782 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.786 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.790 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.794 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.798 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.802 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.806 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.809 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.813 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.817 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.820 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.824 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.827 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.831 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.835 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.838 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.842 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.846 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.849 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.853 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.856 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.859 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.862 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.865 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.868 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.871 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.874 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.877 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.880 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.883 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.886 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.889 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.893 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.896 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.899 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.902 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.906 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.909 [main] DEBUG org.hibernate.SQL - 
+    select
+        np1_0.id,
+        np1_0.email_enabled,
+        np1_0.in_app_enabled,
+        np1_0.sms_enabled,
+        np1_0.updated_at,
+        np1_0.user_id 
+    from
+        notification_preferences np1_0 
+    where
+        np1_0.user_id=?
+2026-07-13 14:26:31.912 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Notification preferences initialization completed!
+2026-07-13 14:26:31.914 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        testimonials t1_0
+2026-07-13 17:04:22.792 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-13 17:04:22.822 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-13 17:04:23.092 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 268 ms
+2026-07-13 17:04:24.259 [http-nio-8080-exec-2] WARN  o.a.c.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [416] milliseconds.
+2026-07-13 17:04:36.830 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 17:04:37.112 [http-nio-8080-exec-3] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-13 17:04:37.695 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 17:04:37.843 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:37.908 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-13 17:04:38.932 [http-nio-8080-exec-3] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: admin@futuretech.edu
+2026-07-13 17:04:39.525 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:39.607 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 17:04:39.645 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-13 17:04:39.688 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-13 17:04:39.958 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-13 17:04:40.053 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-13 17:04:41.096 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.096 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.104 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.116 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.413 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.507 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.516 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-13 17:04:41.560 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 17:04:41.562 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-13 17:04:41.578 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-13 17:04:41.668 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-13 17:04:41.697 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-13 17:04:41.742 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-13 17:35:33.457 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)

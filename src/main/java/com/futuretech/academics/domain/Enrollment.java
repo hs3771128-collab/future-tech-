@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -24,17 +26,20 @@ import java.util.UUID;
 public class Enrollment {
     
     @Id
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
     
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID studentId;
     
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID programId;
     
-    @Column(nullable = false)
-    private int entrySemester;
-    
+    @Column(name = "entry_semester")
+    private Integer entrySemester;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EnrollmentStatus status = EnrollmentStatus.INITIATED;
@@ -90,6 +95,7 @@ public class Enrollment {
     private LocalDateTime paymentVerifiedAt;
     
     @Column(name = "verified_by")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID verifiedBy;
     
     @Column(name = "activated_at")
@@ -168,6 +174,10 @@ public class Enrollment {
 
     public LocalDateTime getUpdatedAt() {
         return paymentVerifiedAt != null ? paymentVerifiedAt : createdAt;
+    }
+
+    public Integer getSemesterNumber() {
+        return entrySemester;
     }
 
     // Setter methods for Lombok compatibility

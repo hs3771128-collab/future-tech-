@@ -1,0 +1,33 @@
+
+Table STUDENT altered.
+
+
+Error starting at line : 9 in command -
+UPDATE student
+SET status = 'PENDING'
+WHERE status = 'DROPPED'
+  AND admitted_program_id IS NULL
+  AND program IS NULL
+Error report -
+ORA-02290: check constraint (C##PORTALE_USER.SYS_C009262) violated
+
+https://docs.oracle.com/error-help/db/ora-02290/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-02290/
+>>Query Run In:Query Result 1
+
+Commit complete.
+
+
+Table STUDENT altered.
+
+
+Table STUDENT altered.
+
+
+2 rows updated.
+
+
+Commit complete.
+

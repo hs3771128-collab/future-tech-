@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lecturer - Grade Exam')}"></head>
+<body>
+    <div th:replace="~{layout :: lecturer-sidebar('dashboard')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Grade Exam Submissions')}"></div>
+
+        <div class="page-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <a href="javascript:history.back()" class="btn btn-secondary">
+                        <i class="fas fa-chevron-left me-2"></i>Back to Classroom
+                    </a>
+                </div>
+                <div class="text-end">
+                    <h5 class="mb-0" th:text="${exam.title}">Exam Title</h5>
+                    <small class="text-muted" th:text="${exam.examType + ' - Max Marks: ' + exam.maxMarks}">MID - 30</small>
+                </div>
+            </div>
+
+            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <div th:if="${#lists.isEmpty(attempts)}" class="text-center py-5">
+                <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No submissions yet</h5>
+                <p class="text-muted">Students have not submitted this exam yet.</p>
+            </div>
+
+            <div th:each="entry : ${attempts}" class="card border-0 shadow-sm mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center"
+                     style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                    <div>
+                        <strong th:text="${entry.studentName}">Student Name</strong>
+                        <span class="badge ms-2" th:classappend="${entry.attempt.status == 'EVALUATED' ? 'bg-success' : (entry.attempt.status == 'SUBMITTED' ? 'bg-warning' : 'bg-secondary')}"
+                              th:text="${entry.attempt.status}">SUBMITTED</span>
+                    </div>
+                    <div>
+                        <small class="text-muted" th:if="${entry.attempt.score != null}">
+                            Score: <strong th:text="${entry.attempt.score}">0</strong> / <span th:text="${exam.maxMarks}">30</span>
+                        </small>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div th:each="answer : ${entry.answers}" class="p-3" style="border-bottom: 1px solid #f1f5f9;">
+                        <div th:each="q : ${entry.questions}" th:if="${q.id == answer.questionId}">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong class="text-dark">Q: <span th:text="${q.questionText}">Question text</span></strong>
+                                <span class="badge" th:classappend="${q.questionType == 'MCQ' ? 'bg-info' : 'bg-secondary'}"
+                                      th:text="${q.questionType}">MCQ</span>
+                            </div>
+
+                            <div th:if="${q.questionType == 'MCQ'}">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6" th:if="${q.optionA != null}">
+                                        <span class="badge bg-light text-dark p-2 w-100 text-start"
+                                              th:classappend="${answer.selectedOption == 'A' ? 'border border-success' : ''}">
+                                            A. <span th:text="${q.optionA}">Option A</span>
+                                            <span th:if="${answer.selectedOption == 'A'}" class="text-success ms-1">&#10003;</span>
+                                            <span th:if="${q.correctOption == 'A'}" class="text-success ms-1">(Correct)</span>
+                                        </span>
+                                    </div>
+                                    <div class="col-6" th:if="${q.optionB != null}">
+                                        <span class="badge bg-light text-dark p-2 w-100 text-start"
+                                              th:classappend="${answer.selectedOption == 'B' ? 'border border-success' : ''}">
+                                            B. <span th:text="${q.optionB}">Option B</span>
+                                            <span th:if="${answer.selectedOption == 'B'}" class="text-success ms-1">&#10003;</span>
+                                            <span th:if="${q.correctOption == 'B'}" class="text-success ms-1">(Correct)</span>
+                                        </span>
+                                    </div>
+                                    <div class="col-6" th:if="${q.optionC != null}">
+                                        <span class="badge bg-light text-dark p-2 w-100 text-start"
+                                              th:classappend="${answer.selectedOption == 'C' ? 'border border-success' : ''}">
+                                            C. <span th:text="${q.optionC}">Option C</span>
+                                            <span th:if="${answer.selectedOption == 'C'}" class="text-success ms-1">&#10003;</span>
+                                            <span th:if="${q.correctOption == 'C'}" class="text-success ms-1">(Correct)</span>
+                                        </span>
+                                    </div>
+                                    <div class="col-6" th:if="${q.optionD != null}">
+                                        <span class="badge bg-light text-dark p-2 w-100 text-start"
+                                              th:classappend="${answer.selectedOption == 'D' ? 'border border-success' : ''}">
+                                            D. <span th:text="${q.optionD}">Option D</span>
+                                            <span th:if="${answer.selectedOption == 'D'}" class="text-success ms-1">&#10003;</span>
+                                            <span th:if="${q.correctOption == 'D'}" class="text-success ms-1">(Correct)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <small class="text-muted">
+                                    Marks: <strong th:text="${answer.marksObtained != null ? answer.marksObtained : '0'}">0</strong> / <span th:text="${q.marks}">1</span>
+                                    <span th:if="${answer.graded}" class="text-success ms-2">(Auto-graded)</span>
+                                </small>
+                            </div>
+
+                            <div th:if="${q.questionType == 'DESCRIPTIVE'}">
+                                <div class="bg-light p-3 rounded mb-2">
+                                    <strong>Student's Answer:</strong>
+                                    <p class="mb-0 mt-1" th:text="${answer.descriptiveAnswer ?: 'No answer provided'}">Answer text</p>
+                                </div>
+                                <div th:if="${!answer.graded}">
+                                    <form th:action="@{/lecturer/exam/grade-question}" method="post" class="row g-2 align-items-end">
+                                        <input type="hidden" name="attemptId" th:value="${entry.attempt.id}">
+                                        <input type="hidden" name="questionId" th:value="${answer.questionId}">
+                                        <input type="hidden" name="examId" th:value="${exam.id}">
+                                        <div class="col-3">
+                                            <label class="form-label small">Marks</label>
+                                            <input type="number" step="0.5" name="marks" class="form-control form-control-sm"
+                                                   th:value="${q.marks}" min="0" th:max="${q.marks}" required>
+                                        </div>
+                                        <div class="col-3">
+                                            <label class="form-label small">Max: <span th:text="${q.marks}">5</span></label>
+                                            <button type="submit" class="btn btn-sm btn-success w-100">
+                                                <i class="fas fa-check me-1"></i>Grade
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div th:if="${answer.graded}">
+                                    <small class="text-muted">
+                                        Marks: <strong th:text="${answer.marksObtained}">0</strong> / <span th:text="${q.marks}">5</span>
+                                        <span class="text-success ms-2">(Graded)</span>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

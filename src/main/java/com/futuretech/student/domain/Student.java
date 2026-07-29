@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -20,9 +22,18 @@ import java.util.UUID;
 public class Student {
     
     @Id
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
     
+    @Column(name = "roll_number", unique = true)
+    private String rollNumber;
+
+    @Builder.Default
+    @Column(name = "current_semester")
+    private Integer currentSemester = 1;
+
     @Column(name = "user_id", unique = true, nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID userId;
     
     @Column(nullable = false)
@@ -37,8 +48,12 @@ public class Student {
     @Column(name = "prior_qualification")
     private String priorQualification;
     
-    private int age;
+    @Column(name = "prior_institution")
+    private String priorInstitution;
     
+@Builder.Default
+    private Integer age = 0;
+
     private LocalDate dateOfBirth;
     
     @Column(name = "admission_type", nullable = false)
@@ -48,10 +63,12 @@ public class Student {
     @Column(name = "entry_semester")
     private Integer entrySemester;
     
+    @Builder.Default
     @Column(name = "transfer_credits")
-    private int transferCredits = 0;
+    private Integer transferCredits = 0;
     
     @Column(name = "admitted_program_id")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID admittedProgramId;
     
     @Column(name = "profile_completed", nullable = false)
@@ -59,8 +76,9 @@ public class Student {
     
     private Double gpa;
     
+    @Builder.Default
     @Column(name = "completed_credits")
-    private int completedCredits = 0;
+    private Integer completedCredits = 0;
     
     @Column(name = "phone")
     private String phone;
@@ -84,7 +102,7 @@ public class Student {
     }
     
     public void addCompletedCredits(int credits) {
-        this.completedCredits += credits;
+        this.completedCredits = (this.completedCredits == null ? 0 : this.completedCredits) + credits;
     }
 }
 

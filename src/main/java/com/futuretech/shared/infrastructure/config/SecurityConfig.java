@@ -1,35 +1,51 @@
 package com.futuretech.shared.infrastructure.config;
 
+import com.futuretech.auth.domain.Role;
+import com.futuretech.auth.domain.User;
 import com.futuretech.auth.infrastructure.persistence.UserRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.Cookie;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
 import java.util.Collection;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private final UserRepository userRepository;
+    private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
 
-    public SecurityConfig(UserRepository userRepository) {
+    private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final AuthorityMapper authorityMapper;
+    private final ObjectMapper objectMapper;
+
+    public SecurityConfig(UserRepository userRepository, JwtTokenProvider jwtTokenProvider,
+                          AuthorityMapper authorityMapper, ObjectMapper objectMapper) {
         this.userRepository = userRepository;
+        this.jwtTokenProvider = jwtTokenProvider;
+        this.authorityMapper = authorityMapper;
+        this.objectMapper = objectMapper;
     }
 
     @Bean
@@ -38,118 +54,151 @@ public class SecurityConfig {
                 .map(user -> org.springframework.security.core.userdetails.User.builder()
                         .username(user.getEmail())
                         .password(user.getPassword())
-                        .authorities(user.getRoles().stream()
-                                .map(role -> "ROLE_" + role.getName().toUpperCase()) // Ensure ROLE_ prefix
-                                .toArray(String[]::new))
+                        .authorities(authorityMapper.getAuthorities(user.getRoles()))
                         .build())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
+    }
+
+    @Bean
+    public JwtCookieFilter jwtCookieFilter() {
+        return new JwtCookieFilter(jwtTokenProvider, userRepository, authorityMapper);
+    }
+
+    @Bean
+    public JwtAuthFilter jwtAuthFilter() {
+        return new JwtAuthFilter(jwtTokenProvider, userRepository, authorityMapper, objectMapper);
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/**")  // Disable CSRF only for API endpoints
+                        .ignoringRequestMatchers("/api/**", "/lecturer/**", "/student/**",
+                                "/generator/**", "/counselor/**", "/logout")
                 )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
-                // FIX: Ensure the security context is explicitly saved to prevent redirect loops
-                .securityContext(context -> context.requireExplicitSave(false))
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .addFilterBefore(jwtCookieFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(jwtAuthFilter(), UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        // FIX: Removed the trailing comma and space from favicon.ico path
-                        .requestMatchers("/", "/login", "/signup", "/favicon.ico", "/error").permitAll()
-                        // Allow access to static resources
+                        .requestMatchers("/", "/index", "/login", "/signup", "/favicon.ico", "/error").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
-                        // Allow Public API access for registration
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/auth/session/**", "/api/public/**").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
 
-                        // Role-based access
-                        .requestMatchers("/student/**").hasRole("STUDENT")
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        // Canteen endpoints
-                        .requestMatchers("/canteen/**").hasAnyRole("ADMIN", "CANTEEN_STAFF", "STUDENT")
-                        // API endpoints - allow method-level security to handle authorization
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/students/**").hasAnyRole("ADMIN", "STAFF", "STUDENT")
-                        .requestMatchers("/api/finance/**").hasAnyRole("ADMIN", "FINANCE", "STAFF")
-                        .requestMatchers("/api/academics/**").hasAnyRole("ADMIN", "STAFF", "STUDENT")
+                        // Web (Thymeleaf) routes
+                        .requestMatchers("/lecturer/**").hasRole("LECTURER")
+                        .requestMatchers("/student/**").hasAuthority("profile:read")
+                        .requestMatchers("/admin/**").hasAnyAuthority("student:write", "enrollment:approve", "finance:manage", "canteen:manage", "academics:write")
+                        .requestMatchers("/canteen/**").hasAuthority("canteen:read")
+                        .requestMatchers("/finance/**").hasRole("FINANCE")
+                        .requestMatchers("/generator/**").hasRole("LEAD_GENERATOR")
+                        .requestMatchers("/counselor/**").hasRole("ADMISSION_COUNSELOR")
+                        .requestMatchers("/helpdesk/**").hasRole("HELPDESK")
+
+                        // Android REST API routes (defense-in-depth)
+                        .requestMatchers("/api/generator/**").hasRole("LEAD_GENERATOR")
+                        .requestMatchers("/api/counselor/**").hasRole("ADMISSION_COUNSELOR")
+                        .requestMatchers("/api/lecturer/**").hasRole("LECTURER")
+                        .requestMatchers("/api/admin/leadmgmt/**").hasAuthority("admin:write")
+                        .requestMatchers("/api/admin/crm/**").hasAuthority("crm:read")
+                        .requestMatchers("/api/admin/testimonials/**").hasAuthority("user:write")
+                        .requestMatchers("/api/admin/features/**").hasAuthority("user:write")
+                        .requestMatchers("/api/admin/students/**").hasAuthority("admin:write")
+                        .requestMatchers("/api/finance/**").hasAuthority("finance:read")
+                        .requestMatchers("/api/academics/**").hasAuthority("academics:read")
+                        .requestMatchers("/api/canteen/**").hasAuthority("canteen:read")
+                        .requestMatchers("/api/support/**").authenticated()
+                        .requestMatchers("/api/notifications/**").authenticated()
+                        .requestMatchers("/api/students/**").hasAuthority("student:read")
+                        .requestMatchers("/api/student/**").hasAuthority("profile:read")
+                        .requestMatchers("/api/testimonials/**").authenticated()
+                        .requestMatchers("/api/uploads/**").authenticated()
+                        .requestMatchers("/api/exams/**").authenticated()
+                        .requestMatchers("/api/attendance/**").authenticated()
+                        .requestMatchers("/api/lecturers/**").hasAuthority("student:write")
+                        .requestMatchers("/api/public/**").permitAll()
+
+                        // Fallback
+                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/login")                // Yeh aapke Controller ka @GetMapping("/login") hai
-                        .loginProcessingUrl("/login")       // Yeh woh rasta hai jahan HTML form post hoga
-                        .successHandler(customAuthenticationSuccessHandler())  // Use custom success handler
-                        .failureUrl("/login?error=true")    // Agar galat password ho toh yahan bhejo
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .successHandler(jwtAuthenticationSuccessHandler())
+                        .failureUrl("/login?error=true")
                         .permitAll()
-
                 )
                 .logout(logout -> logout
-                        .logoutUrl("/logout")                           // POST endpoint for logout
-                        .logoutSuccessUrl("/login?logout=true")         // Redirect after successful logout
-                        .invalidateHttpSession(true)                    // Invalidate HTTP session
-                        .clearAuthentication(true)                      // Clear authentication
-                        .deleteCookies("JSESSIONID", "remember-me")     // Delete session cookies
+                        .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+                        .logoutSuccessUrl("/login?logout=true")
+                        .addLogoutHandler((request, response, authentication) -> {
+                            Cookie cookie = new Cookie("jwt_token", null);
+                            cookie.setPath("/");
+                            cookie.setHttpOnly(true);
+                            cookie.setMaxAge(0);
+                            response.addCookie(cookie);
+                            log.info("JWT cookie cleared on logout");
+                        })
                         .permitAll()
-                )
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-                        .maximumSessions(1)                             // Only one session per user
-                        .maxSessionsPreventsLogin(false)                // New login invalidates old session
-                        .expiredUrl("/login?expired=true")              // Redirect if session expired
                 )
                 .headers(headers -> headers
                         .frameOptions(frame -> frame.sameOrigin())
-                        .cacheControl(cache -> cache.disable())         // Prevent caching of secured pages
+                        .cacheControl(cache -> cache.disable())
                 );
 
         return http.build();
     }
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    public AuthenticationSuccessHandler jwtAuthenticationSuccessHandler() {
+        return (request, response, authentication) -> {
+            Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
+            String redirectUrl = "/";
+
+            boolean isAdmin = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+            boolean isStudent = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"));
+            boolean isLecturer = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_LECTURER"));
+            boolean isCanteen = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_CANTEEN_STAFF"));
+            boolean isFinance = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_FINANCE"));
+            boolean isLeadGenerator = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_LEAD_GENERATOR"));
+            boolean isAdmissionCounselor = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMISSION_COUNSELOR"));
+            boolean isHelpdesk = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_HELPDESK"));
+
+            if (isAdmin) redirectUrl = "/admin/dashboard";
+            else if (isStudent) redirectUrl = "/student/dashboard";
+            else if (isLecturer) redirectUrl = "/lecturer/dashboard";
+            else if (isFinance) redirectUrl = "/finance/dashboard";
+            else if (isCanteen) redirectUrl = "/canteen/dashboard";
+            else if (isLeadGenerator) redirectUrl = "/generator/dashboard";
+            else if (isAdmissionCounselor) redirectUrl = "/counselor/dashboard";
+            else if (isHelpdesk) redirectUrl = "/helpdesk/dashboard";
+
+            String email = authentication.getName();
+            userRepository.findByEmailIgnoreCase(email).ifPresent(user -> {
+                Set<String> roleNames = user.getRoles().stream().map(Role::getName).collect(Collectors.toSet());
+                String token = jwtTokenProvider.generateToken(
+                        user.getId(), user.getEmail(), roleNames.stream().toList());
+
+                Cookie jwtCookie = new Cookie("jwt_token", token);
+                jwtCookie.setPath("/");
+                jwtCookie.setHttpOnly(true);
+                jwtCookie.setMaxAge((int) (86400000 / 1000));
+                response.addCookie(jwtCookie);
+
+                log.info("JWT cookie set for user: {}", email);
+            });
+
+            if (!response.isCommitted()) {
+                response.sendRedirect(request.getContextPath() + redirectUrl);
+            }
+        };
     }
 
     @Bean
-    public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
-        return new AuthenticationSuccessHandler() {
-            @Override
-            public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
-                                                Authentication authentication) throws IOException, ServletException {
-
-                Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
-                String redirectUrl = "/";
-
-                System.out.println("=== Authentication Success Handler Called ===");
-                System.out.println("User: " + authentication.getName());
-                System.out.println("Authorities: " + authorities);
-
-                // Clear existing session flags
-                request.getSession().removeAttribute("userRole");
-
-                // Optimized Role Check
-                boolean isAdmin = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-                boolean isStudent = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"));
-                boolean isCanteen = authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_CANTEEN_STAFF"));
-
-                if (isAdmin) {
-                    redirectUrl = "/admin/dashboard";
-                    request.getSession().setAttribute("userRole", "ADMIN");
-                } else if (isStudent) {
-                    redirectUrl = "/student/dashboard";
-                    request.getSession().setAttribute("userRole", "STUDENT");
-                } else if (isCanteen) {
-                    redirectUrl = "/canteen/menu";
-                    request.getSession().setAttribute("userRole", "CANTEEN_STAFF");
-                }
-
-                System.out.println("Final redirect URL: " + redirectUrl);
-
-                // FIX: Removed Thread.sleep (not allowed in production)
-                // and used a standard redirect.
-                if (!response.isCommitted()) {
-                    response.sendRedirect(request.getContextPath() + redirectUrl);
-                }
-            }
-        };
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 }

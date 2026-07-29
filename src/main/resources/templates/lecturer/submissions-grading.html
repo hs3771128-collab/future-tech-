@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lecturer Workspace - Grading Dashboard')}"></head>
+<body>
+
+    <div th:replace="~{layout :: lecturer-sidebar('dashboard')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Assignment Evaluation Workspace')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4">
+                <a th:href="@{/lecturer/course/{id}(id=${courseAssignmentId})}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Classroom
+                </a>
+            </div>
+
+            <!-- Assignment Info Card -->
+            <div class="card mb-4 p-4 border-0 text-white" style="background: var(--sidebar-bg);">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                    <div>
+                        <span class="badge bg-primary mb-2">ASSIGNMENT PROFILE</span>
+                        <h3 class="mb-2 text-white font-weight-bold" th:text="${assignment.title}">Assignment Title</h3>
+                        <p class="mb-0 text-white-50" th:text="${assignment.description}">Description</p>
+                    </div>
+                    <div class="text-md-end">
+                        <div class="mb-2">
+                            <span class="text-white-50 small d-block">TOTAL VALUE</span>
+                            <span class="h4 text-warning font-weight-bold" th:text="${assignment.maxMarks + ' Marks'}">10 Marks</span>
+                        </div>
+                        <div>
+                            <span class="text-white-50 small d-block">DUE DATE</span>
+                            <span class="small font-weight-bold text-white" th:text="${#temporals.format(assignment.dueDate, 'dd-MMM-yyyy HH:mm')}">Date</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${successMessage}">Success message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${errorMessage}">Error message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4 bg-white">
+                <h5 class="mb-4 text-dark font-weight-bold">Submitted Student Files</h5>
+
+                <div class="table-responsive" th:if="${not #lists.isEmpty(submissions)}">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Submission Time</th>
+                                <th>Attachment File</th>
+                                <th>Comments</th>
+                                <th>Status</th>
+                                <th>Obtained Grade</th>
+                                <th>Evaluate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${submissions}">
+                                <td class="font-weight-bold" th:text="${item.studentName}">Ali Khan</td>
+                                <td th:text="${#temporals.format(item.submission.submittedAt, 'dd-MMM-yyyy HH:mm')}">Date</td>
+                                <td>
+                                    <a th:href="${item.submission.submissionUrl}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-download me-1"></i>Download Work
+                                    </a>
+                                </td>
+                                <td>
+                                    <span th:text="${item.submission.studentComments}" class="text-muted small">No comments</span>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="${item.submission.status == 'GRADED' ? 'badge-active' : 'badge-pending'}" th:text="${item.submission.status}">SUBMITTED</span>
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold text-dark" th:text="${item.submission.marksObtained != null ? item.submission.marksObtained : 'N/A'}">Marks</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" th:data-bs-target="${'#gradeModal_' + item.submission.id}">
+                                        <i class="fas fa-edit me-1"></i>Enter Marks
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-center py-5" th:if="${#lists.isEmpty(submissions)}">
+                    <i class="fas fa-user-times fa-2x text-muted mb-2"></i>
+                    <p class="text-muted">No student submissions found for this assignment yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals: Grade submissions -->
+    <div class="modal fade" th:each="item : ${submissions}" th:id="${'gradeModal_' + item.submission.id}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form th:action="@{/lecturer/submission/{id}/grade(id=${item.submission.id})}" method="post" class="modal-content">
+                <input type="hidden" name="assignmentId" th:value="${assignmentId}">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark font-weight-bold" th:text="${'Grade Submission: ' + item.studentName}">Ali Khan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Marks Obtained</label>
+                        <input type="number" step="0.1" name="marks" class="form-control" th:value="${item.submission.marksObtained != null ? item.submission.marksObtained : 0.0}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Lecturer Feedback & Guidance</label>
+                        <textarea name="feedback" class="form-control" placeholder="Provide feedback to student." rows="3" th:text="${item.submission.lecturerFeedback}"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Grades</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

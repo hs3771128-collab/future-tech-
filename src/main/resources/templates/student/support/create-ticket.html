@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Create Ticket')}"></head>
+<body>
+    <div th:replace="~{layout :: student-sidebar('helpdesk')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Create Ticket')}"></div>
+        <div class="container-fluid py-3">
+            <div class="breadcrumb-bar">
+                <a th:href="@{/student/dashboard}"><i class="fas fa-home"></i></a>
+                <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                <a th:href="@{/student/support/tickets}" class="breadcrumb-link">My Tickets</a>
+                <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                <span class="breadcrumb-current">Create Ticket</span>
+            </div>
+
+            <th:block th:if="${success}">
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </th:block>
+            <th:block th:if="${error}">
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </th:block>
+
+            <div class="su-container">
+                <div class="su-card">
+                    <div class="su-card-header"><i class="fas fa-paper-plane"></i> Submit a Support Ticket</div>
+                    <div class="su-card-body">
+                        <form th:action="@{/student/support/create-ticket}" method="post" th:object="${request}">
+                            <div class="su-form-group">
+                                <label class="su-label">Subject <span class="text-danger">*</span></label>
+                                <input type="text" name="subject" class="su-input" placeholder="Brief description of your issue" required>
+                            </div>
+                            <div class="su-form-row">
+                                <div class="su-form-group">
+                                    <label class="su-label">Category</label>
+                                    <select name="category" class="su-input">
+                                        <option value="">Select category</option>
+                                        <option value="ACADEMIC">Academic</option>
+                                        <option value="TECHNICAL">Technical</option>
+                                        <option value="FINANCIAL">Financial</option>
+                                        <option value="FACILITY">Facility</option>
+                                        <option value="GENERAL">General</option>
+                                        <option value="OTHER">Other</option>
+                                    </select>
+                                </div>
+                                <div class="su-form-group">
+                                    <label class="su-label">Priority</label>
+                                    <select name="priority" class="su-input">
+                                        <option value="LOW">Low</option>
+                                        <option value="MEDIUM" selected>Medium</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="URGENT">Urgent</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="su-form-group">
+                                <label class="su-label">Description <span class="text-danger">*</span></label>
+                                <textarea name="description" class="su-textarea" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+                            </div>
+                            <div class="su-form-group">
+                                <label class="su-label">Department</label>
+                                <input type="text" name="department" class="su-input" placeholder="e.g. IT, Facilities, Academics">
+                            </div>
+                            <div class="su-form-row">
+                                <div class="su-form-group">
+                                    <label class="su-label">Campus</label>
+                                    <input type="text" name="campus" class="su-input" placeholder="e.g. Main Campus">
+                                </div>
+                                <div class="su-form-group">
+                                    <label class="su-label">Building</label>
+                                    <input type="text" name="building" class="su-input" placeholder="e.g. Block A">
+                                </div>
+                            </div>
+                            <div class="su-form-row">
+                                <div class="su-form-group">
+                                    <label class="su-label">Room</label>
+                                    <input type="text" name="room" class="su-input" placeholder="e.g. Room 101">
+                                </div>
+                                <div class="su-form-group">
+                                    <label class="su-label">Device Type</label>
+                                    <input type="text" name="deviceType" class="su-input" placeholder="e.g. Laptop, Printer">
+                                </div>
+                            </div>
+                            <div class="su-form-actions su-form-actions-right">
+                                <a th:href="@{/student/support/tickets}" class="su-btn su-btn-outline">Cancel</a>
+                                <button type="submit" class="su-btn su-btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Submit Ticket
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

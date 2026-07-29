@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('LMS Classroom - Course Details')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('LMS Classroom')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4">
+                <a th:href="@{/student/lms/dashboard}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>My Classrooms
+                </a>
+            </div>
+
+            <!-- Subject Banner Card -->
+            <div class="card mb-4 p-4 border-0 text-white" style="background: linear-gradient(135deg, var(--sidebar-active-border) 0%, var(--header-gradient) 100%);">
+                <span class="badge bg-white text-primary mb-2" style="width: fit-content;" th:text="${subject.subjectCode}">CS-101</span>
+                <h3 class="mb-1 font-weight-bold" th:text="${subject.subjectName}">Subject Name</h3>
+                <p class="mb-0 text-white-50" th:text="${subject.creditHours + ' Credit Hours - Level ' + subject.semesterNumber}">Credits</p>
+                <p class="mt-2 mb-0" th:if="${lecturerName != null}">
+                    <i class="fas fa-chalkboard-teacher me-1"></i>Instructor: <span th:text="${lecturerName}">Dr. Name</span>
+                </p>
+            </div>
+
+            <!-- Attendance Summary Card -->
+            <div class="card mb-4 border-0 shadow-sm" th:if="${attendanceSummary != null}">
+                <div class="card-body p-3">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <i class="fas fa-clipboard-check fa-2x" th:classappend="${attendanceSummary.eligible ? 'text-success' : 'text-danger'}"></i>
+                        </div>
+                        <div class="col">
+                            <div class="d-flex align-items-center gap-2">
+                                <strong>Attendance:</strong>
+                                <span class="h5 mb-0" th:text="${attendanceSummary.percentage + '%'}" th:classappend="${attendanceSummary.eligible ? 'text-success' : 'text-danger'}">100%</span>
+                                <span class="badge" th:classappend="${attendanceSummary.eligible ? 'bg-success' : 'bg-danger'}"
+                                      th:text="${attendanceSummary.eligible ? 'Exam Eligible' : 'Exam Blocked'}">Eligible</span>
+                                <small class="text-muted" th:text="${'(' + attendanceSummary.present + '/' + attendanceSummary.total + ' lectures)'}">(5/10)</small>
+                            </div>
+                            <div class="progress mt-1" style="height: 6px;">
+                                <div class="progress-bar" th:classappend="${attendanceSummary.eligible ? 'bg-success' : 'bg-danger'}"
+                                     th:style="'width: ' + attendanceSummary.percentage + '%'" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <ul class="nav nav-tabs mb-4" id="lmsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="student-lectures-tab" data-bs-toggle="tab" data-bs-target="#student-lectures" type="button" role="tab">
+                        <i class="fas fa-play-circle me-2"></i>Handouts & Videos
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="student-assignments-tab" data-bs-toggle="tab" data-bs-target="#student-assignments" type="button" role="tab">
+                        <i class="fas fa-file-invoice me-2"></i>Assignments
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="student-quizzes-tab" data-bs-toggle="tab" data-bs-target="#student-quizzes" type="button" role="tab">
+                        <i class="fas fa-question-circle me-2"></i>Quizzes (MCQs)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="student-exams-tab" data-bs-toggle="tab" data-bs-target="#student-exams" type="button" role="tab">
+                        <i class="fas fa-file-signature me-2"></i>Mid / Final Exams
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="lmsTabsContent">
+                <!-- Lectures Tab -->
+                <div class="tab-pane fade show active" id="student-lectures" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Lectures</h5>
+                        
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(lectures)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Week</th>
+                                        <th>Lecture Details</th>
+                                        <th>Attendance</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="lec : ${lectures}">
+                                        <td class="font-weight-bold" th:text="${'Week ' + lec.weekNumber}">Week 1</td>
+                                        <td>
+                                            <div class="font-weight-bold text-dark" th:text="${lec.title}">Intro to Classes</div>
+                                            <small class="text-secondary" th:text="${lec.description}">Simple overview</small>
+                                        </td>
+                                        <td>
+                                            <span th:if="${attendanceStatusMap != null and attendanceStatusMap.containsKey(#strings.toString(lec.id))}"
+                                                  th:with="status=${attendanceStatusMap.get(#strings.toString(lec.id))}"
+                                                  class="badge"
+                                                  th:classappend="${status == 'PRESENT' ? 'bg-success' : status == 'ABSENT' ? 'bg-danger' : status == 'LATE' ? 'bg-warning text-dark' : status == 'EXCUSED' ? 'bg-info' : 'bg-secondary'}"
+                                                  th:text="${status == 'PRESENT' ? 'Present' : status == 'ABSENT' ? 'Absent' : status == 'LATE' ? 'Late' : status == 'EXCUSED' ? 'Excused' : 'Not Marked'}">Present
+                                            </span>
+                                            <span th:unless="${attendanceStatusMap != null and attendanceStatusMap.containsKey(#strings.toString(lec.id))}"
+                                                  class="badge bg-secondary">Not Marked</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/student/lms/course/{subId}/lecture/{lecId}(subId=${subject.id}, lecId=${lec.id})}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-book-reader me-1"></i>Study Lecture
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(lectures)}">
+                            <i class="fas fa-video fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No lecture resources have been published by the lecturer yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignments Tab -->
+                <div class="tab-pane fade" id="student-assignments" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Assignments</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(assignments)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Assignment Title</th>
+                                        <th>Total Marks</th>
+                                        <th>Due Date</th>
+                                        <th>Upload status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="asm : ${assignments}">
+                                        <td>
+                                            <div class="font-weight-bold text-dark" th:text="${asm.title}">Lab 1</div>
+                                            <small class="text-secondary" th:text="${asm.description}">Details</small>
+                                        </td>
+                                        <td th:text="${asm.maxMarks}">10</td>
+                                        <td th:text="${#temporals.format(asm.dueDate, 'dd-MMM-yyyy HH:mm')}">Date</td>
+                                        <td>
+                                            <a th:href="@{/student/lms/course/{subId}/assignment/{asmId}(subId=${subject.id}, asmId=${asm.id})}" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-cloud-upload-alt me-1"></i>View & Submit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(assignments)}">
+                            <i class="fas fa-tasks fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No assignments listed for this course yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quizzes Tab -->
+                <div class="tab-pane fade" id="student-quizzes" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Quizzes</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(quizzes)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Quiz Title</th>
+                                        <th>Description</th>
+                                        <th>Duration</th>
+                                        <th>Max Marks</th>
+                                        <th>Score</th>
+                                        <th>Take Quiz</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="qz : ${quizzes}">
+                                        <td class="font-weight-bold text-dark" th:text="${qz.title}">Quiz 1</td>
+                                        <td th:text="${qz.description}">MCQ</td>
+                                        <td th:text="${qz.timeLimitMinutes + ' Minutes'}">15 Mins</td>
+                                        <td th:text="${qz.maxMarks}">5</td>
+                                        <td>
+                                            <span th:if="${quizAttempts != null and quizAttempts.containsKey(qz.id)}" th:with="qzAttempt=${quizAttempts[qz.id]}">
+                                                <span th:if="${qzAttempt.status == 'COMPLETED'}" class="badge bg-success" th:text="${qzAttempt.score + ' / ' + qz.maxMarks}">5/5</span>
+                                                <span th:if="${qzAttempt.status == 'STARTED'}" class="badge bg-warning text-dark">In Progress</span>
+                                            </span>
+                                            <span th:if="${quizAttempts == null or !quizAttempts.containsKey(qz.id)}" class="text-muted">Not Attempted</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/student/lms/course/{subId}/quiz/{qzId}(subId=${subject.id}, qzId=${qz.id})}" class="btn btn-sm btn-success">
+                                                <i class="fas fa-play me-1"></i>Attempt MCQs
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(quizzes)}">
+                            <i class="fas fa-question-circle fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No active quizzes scheduled for this classroom yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Tab -->
+                <div class="tab-pane fade" id="student-exams" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Formal Online Examinations</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(exams)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Exam Type</th>
+                                        <th>Exam Title</th>
+                                        <th>Time Limit</th>
+                                        <th>Maximum Marks</th>
+                                        <th>Result</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="ex : ${exams}">
+                                        <td>
+                                            <span class="badge" th:classappend="${ex.examType == 'MID' ? 'bg-primary' : 'bg-danger'}" th:text="${ex.examType}">MID</span>
+                                        </td>
+                                        <td class="font-weight-bold text-dark" th:text="${ex.title}">Midterm Exam</td>
+                                        <td th:text="${ex.timeLimitMinutes + ' Minutes'}">60 Mins</td>
+                                        <td th:text="${ex.maxMarks}">30</td>
+                                        <td>
+                                            <span th:if="${examAttempts != null and examAttempts.containsKey(ex.id)}" th:with="exAttempt=${examAttempts[ex.id]}">
+                                                <span th:if="${exAttempt.status == 'EVALUATED'}" class="badge bg-success" th:text="${exAttempt.score + ' / ' + ex.maxMarks}">25/30</span>
+                                                <span th:if="${exAttempt.status == 'SUBMITTED'}" class="badge bg-info">Pending Grading</span>
+                                                <span th:if="${exAttempt.status == 'STARTED'}" class="badge bg-warning text-dark">In Progress</span>
+                                            </span>
+                                            <span th:if="${examAttempts == null or !examAttempts.containsKey(ex.id)}" class="text-muted">Not Attempted</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/student/lms/course/{subId}/exam/{exId}(subId=${subject.id}, exId=${ex.id})}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-file-alt me-1"></i>Sit for Exam
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(exams)}">
+                            <i class="fas fa-file-signature fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No examinations are scheduled or active at this time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

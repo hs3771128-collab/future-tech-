@@ -1,0 +1,15 @@
+-- TODO: Generate from entity DDL
+-- Run `mvn flyway:migrate` after populating this directory
+-- with CREATE TABLE statements matching the JPA entities.
+--
+-- Tables currently managed by Hibernate ddl-auto=update:
+--   academic_programs, subjects, enrollments, enrollment_subjects,
+--   program_admission_types, transfer_credit_evaluations, university_features,
+--   students, lecturers, course_assignments, fee_invoices, fees,
+--   menu_items, orders, order_items, leads, regions, follow_ups,
+--   conversions, targets, testimonials, notifications, notification_preferences,
+--   uploaded_files, support_tickets, ticket_comments, ticket_attachments,
+--   ticket_audits, ticket_feedback, sla_policies, canned_responses,
+--   lectures, assignments, assignment_submissions, quizzes, quiz_questions,
+--   quiz_attempts, exams, exam_questions, exam_attempts, course_results,
+--   semester_gpa, attendance, sessions

@@ -76,4 +76,30 @@ public class FinanceService {
     public List<FeeInvoice> getPendingInvoices() {
         return invoiceRepository.findByPaymentStatus("PENDING");
     }
+
+    public List<FeeInvoice> getInvoicesByPaymentStatus(String status) {
+        return invoiceRepository.findByPaymentStatus(status);
+    }
+
+    public FeeInvoice submitPaymentProof(UUID invoiceId, String paymentMethod, String transactionId, String receiptUrl) {
+        FeeInvoice invoice = getInvoiceById(invoiceId);
+        invoice.setPaymentMethod(paymentMethod);
+        invoice.setTransactionId(transactionId);
+        invoice.setReceiptUrl(receiptUrl);
+        invoice.setPaymentStatus("PAYMENT_SUBMITTED");
+        return invoiceRepository.save(invoice);
+    }
+
+    public FeeInvoice approveSemesterPayment(UUID invoiceId, UUID approvedBy) {
+        FeeInvoice invoice = getInvoiceById(invoiceId);
+        invoice.setPaidAmount(invoice.getTotalAmount());
+        invoice.setPaymentStatus("PAID");
+        invoice.setPaymentDate(LocalDate.now());
+        return invoiceRepository.save(invoice);
+    }
+
+    public List<FeeInvoice> getInvoiceDTOsByStudent(UUID id) {
+
+        return invoiceRepository.findByStudentId(id);
+    }
 }

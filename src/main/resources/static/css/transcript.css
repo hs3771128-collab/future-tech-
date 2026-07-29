@@ -1,0 +1,643 @@
+/* ============================================
+   TRANSCRIPT — Official academic transcript styles
+   Uses tokens from theme.css exclusively.
+   ============================================ */
+
+.tr-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==================== ACTIONS BAR ==================== */
+.tr-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.tr-actions-left {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.tr-btn-primary {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: var(--shadow-primary);
+}
+
+.tr-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-lg);
+    color: #fff;
+}
+
+.tr-btn-outline {
+    background: var(--surface-card);
+    color: var(--gray-600);
+    border: 1.5px solid var(--gray-200);
+}
+
+.tr-btn-outline:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* ==================== TRANSCRIPT DOCUMENT ==================== */
+.tr-document {
+    background: var(--surface-card);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.tr-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 10rem;
+    font-weight: 900;
+    color: rgba(79, 70, 229, 0.035);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+    letter-spacing: 8px;
+    user-select: none;
+}
+
+/* ==================== UNIVERSITY HEADER ==================== */
+.tr-uni-header {
+    text-align: center;
+    border-bottom: 3px double var(--gray-300);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tr-uni-seal {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+    color: #fff;
+    font-size: 1.75rem;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.tr-uni-name {
+    font-family: var(--font-family-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gray-800);
+    letter-spacing: 3px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.tr-uni-subtitle {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-top: 0.25rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.tr-doc-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+.tr-control-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--gray-200);
+}
+
+.tr-control-bar strong {
+    color: var(--gray-600);
+}
+
+/* ==================== STUDENT INFO ==================== */
+.tr-student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tr-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.tr-info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.tr-info-label {
+    font-weight: 700;
+    color: var(--gray-500);
+    min-width: 110px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tr-info-value {
+    color: var(--gray-800);
+    font-weight: 600;
+}
+
+.tr-info-right {
+    text-align: right;
+}
+
+.tr-info-right .tr-info-row {
+    justify-content: flex-end;
+}
+
+.tr-gpa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.875rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.tr-gpa-high {
+    background: var(--color-success-light);
+    color: var(--color-success-dark);
+}
+
+.tr-gpa-mid {
+    background: var(--color-info-light);
+    color: var(--color-info-dark);
+}
+
+.tr-gpa-low {
+    background: var(--color-warning-light);
+    color: var(--color-warning-dark);
+}
+
+.tr-gpa-fail {
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+}
+
+/* ==================== SUMMARY METRICS ==================== */
+.tr-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tr-summary-item {
+    text-align: center;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    background: var(--surface-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tr-summary-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.tr-summary-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gray-800);
+    line-height: 1.2;
+}
+
+.tr-summary-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+}
+
+.tr-summary-icon {
+    font-size: 0.875rem;
+    color: var(--brand-primary);
+    margin-bottom: 0.375rem;
+}
+
+/* ==================== SEMESTER SECTION ==================== */
+.tr-semester {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s ease;
+}
+
+.tr-semester:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.tr-semester-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 1.25rem;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.tr-semester-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.tr-semester-title i {
+    color: var(--brand-primary);
+    font-size: 0.85rem;
+}
+
+.tr-semester-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.tr-semester-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.tr-stat-gpa { background: #eef2ff; color: #3730a3; }
+.tr-stat-credits { background: #f1f5f9; color: #475569; }
+.tr-stat-status { background: #ecfdf5; color: #065f46; }
+.tr-stat-status-exempted { background: #fffbeb; color: #92400e; }
+
+/* ==================== SUBJECT TABLE ==================== */
+.tr-table-wrap {
+    overflow-x: auto;
+}
+
+.tr-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.tr-table thead th {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--table-header-bg);
+    border-bottom: 2px solid var(--gray-200);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tr-table tbody td {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+
+.tr-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tr-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.tr-table .tr-subject-code {
+    color: var(--gray-400);
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.tr-table .tr-subject-name {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.tr-table .tr-grade-cell {
+    font-weight: 700;
+    text-align: center;
+}
+
+.tr-grade-high { color: var(--color-success-dark); }
+.tr-grade-mid { color: var(--color-info-dark); }
+.tr-grade-low { color: var(--color-warning-dark); }
+.tr-grade-fail { color: var(--color-danger-dark); }
+
+.tr-gpa-cell {
+    font-weight: 600;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.tr-status-cell {
+    text-align: center;
+}
+
+.tr-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.tr-status-passed { background: var(--color-success-light); color: var(--color-success-dark); }
+.tr-status-failed { background: var(--color-danger-light); color: var(--color-danger-dark); }
+.tr-status-progress { background: #eef2ff; color: var(--brand-primary); }
+.tr-status-exempted { background: #fffbeb; color: #92400e; }
+
+.tr-percent-cell {
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.tr-center { text-align: center; }
+.tr-right { text-align: right; }
+
+/* ==================== EMPTY STATE ==================== */
+.tr-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tr-empty i {
+    font-size: 3rem;
+    color: var(--gray-300);
+    margin-bottom: 0.75rem;
+}
+
+.tr-empty h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-600);
+}
+
+.tr-empty p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+}
+
+/* ==================== SIGNATURES ==================== */
+.tr-signatures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-200);
+    position: relative;
+    z-index: 1;
+}
+
+.tr-signature {
+    text-align: center;
+}
+
+.tr-signature-line {
+    width: 160px;
+    height: 1px;
+    background: var(--gray-800);
+    margin: 0 auto 0.5rem;
+}
+
+.tr-signature-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.tr-signature-label {
+    font-size: 0.65rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.125rem;
+}
+
+/* ==================== FOOTER ==================== */
+.tr-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--gray-200);
+}
+
+.tr-footer i {
+    margin-right: 0.375rem;
+}
+
+/* ==================== ERROR ==================== */
+.tr-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.tr-error i {
+    font-size: 1rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+/* ==================== PRINT ==================== */
+@media print {
+    .sidebar, .page-header, .tr-actions, .sidebar-overlay, .sidebar-toggle {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .page-content {
+        padding: 0 !important;
+    }
+
+    .tr-document {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0.5in !important;
+    }
+
+    .tr-watermark {
+        font-size: 7rem;
+        color: rgba(79, 70, 229, 0.03);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .tr-uni-seal {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .tr-summary-item:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .tr-semester {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .tr-semester:hover {
+        box-shadow: none;
+    }
+
+    .tr-signatures {
+        break-inside: avoid;
+    }
+
+    .tr-student-info {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .tr-gpa-high, .tr-gpa-mid, .tr-gpa-low, .tr-gpa-fail,
+    .tr-status-passed, .tr-status-failed, .tr-status-progress, .tr-status-exempted,
+    .tr-stat-gpa, .tr-stat-credits, .tr-stat-status, .tr-stat-status-exempted {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .tr-table thead th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .tr-control-bar {
+        border-top-color: #ddd;
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .tr-document { padding: 1.75rem; }
+    .tr-summary { grid-template-columns: repeat(2, 1fr); }
+    .tr-signatures { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .tr-document { padding: 1.25rem; }
+    .tr-student-info { grid-template-columns: 1fr; gap: 0.75rem; }
+    .tr-info-right { text-align: left; }
+    .tr-info-right .tr-info-row { justify-content: flex-start; }
+    .tr-summary { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .tr-summary-value { font-size: 1.15rem; }
+    .tr-uni-name { font-size: 1.15rem; letter-spacing: 1px; }
+    .tr-uni-seal { width: 48px; height: 48px; font-size: 1.25rem; }
+    .tr-semester-header { flex-direction: column; align-items: flex-start; }
+    .tr-signatures { grid-template-columns: 1fr; gap: 1.25rem; }
+    .tr-control-bar { flex-direction: column; gap: 0.25rem; align-items: center; }
+    .tr-actions { flex-direction: column; align-items: stretch; }
+    .tr-actions-left { justify-content: stretch; }
+    .tr-actions .tr-btn { flex: 1; justify-content: center; }
+}
+
+@media (max-width: 576px) {
+    .tr-document { padding: 0.75rem; }
+    .tr-summary { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .tr-summary-item { padding: 0.625rem; }
+}

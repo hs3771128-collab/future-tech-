@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lead Generator - Performance')}"></head>
+<body>
+<div th:replace="~{layout :: generator-sidebar('performance')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('My Performance')}"></div>
+    <div class="page-content">
+        <div class="row g-3 mb-4">
+            <div class="col-4">
+                <div class="card border-0 shadow-sm p-3 text-center" style="border-radius:16px;">
+                    <h3 class="mb-0 fw-bold text-primary fs-4" th:text="${totalLeads}">0</h3>
+                    <small class="text-muted">Total Leads</small>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card border-0 shadow-sm p-3 text-center" style="border-radius:16px;">
+                    <h3 class="mb-0 fw-bold text-success fs-4" th:text="${convertedLeads}">0</h3>
+                    <small class="text-muted">Converted</small>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card border-0 shadow-sm p-3 text-center" style="border-radius:16px;">
+                    <h3 class="mb-0 fw-bold text-danger fs-4" th:text="${lostLeads}">0</h3>
+                    <small class="text-muted">Lost</small>
+                </div>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm" style="border-radius:16px;">
+            <div class="card-body p-4 text-center text-muted">
+                <i class="fas fa-chart-line fa-3x mb-3"></i>
+                <p>Detailed performance charts will appear here (target vs achievement, monthly trend).</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

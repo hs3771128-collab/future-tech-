@@ -1,0 +1,3697 @@
+2026-07-16 09:26:56.798 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14h47m1s373ms45µs500ns).
+2026-07-16 09:27:29.899 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:29.938 [http-nio-8080-exec-10] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-16 09:27:29.949 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:29.953 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:29.957 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:30.193 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.201 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.193 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.194 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.337 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.348 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.456 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.467 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:30.483 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:30.486 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:30.500 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:30.500 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        aat1_0.program_id,
+        aat1_0.admission_type,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    left join
+        program_admission_types aat1_0 
+            on ap1_0.id=aat1_0.program_id
+2026-07-16 09:27:30.507 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:30.508 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:35.361 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:35.363 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:27:35.365 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:35.369 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:35.604 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:35.618 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:35.637 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:35.641 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:41.082 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:41.104 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:41.107 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:41.111 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:41.173 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-16 09:27:41.184 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:27:41.418 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:41.470 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:41.473 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:41.504 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:41.507 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:41.508 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:41.517 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:27:41.519 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:41.525 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-16 09:27:47.974 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:47.999 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:48.008 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:48.019 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:48.266 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:48.270 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:48.279 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:48.282 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:48.282 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:48.286 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:27:48.288 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:48.296 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        aat1_0.program_id,
+        aat1_0.admission_type,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    left join
+        program_admission_types aat1_0 
+            on ap1_0.id=aat1_0.program_id
+2026-07-16 09:27:48.302 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:48.306 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:48.315 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:48.318 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:27:48.456 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:48.471 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:48.483 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:48.490 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:52.682 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:52.703 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:52.710 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:52.713 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:27:52.744 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-16 09:27:52.750 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:27:52.984 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:53.012 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:27:53.020 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:53.029 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:27:53.030 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:53.034 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-16 09:27:53.052 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:27:53.062 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:28:26.763 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:26.775 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:26.779 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:26.781 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:28:27.105 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:27.109 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:27.111 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:27.112 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:27.115 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:28:27.128 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:27.132 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:27.141 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        aat1_0.program_id,
+        aat1_0.admission_type,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    left join
+        program_admission_types aat1_0 
+            on ap1_0.id=aat1_0.program_id
+2026-07-16 09:28:27.144 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:28:27.148 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:28:27.151 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:28:27.156 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 09:28:27.250 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:27.263 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:27.266 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:27.270 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:28:56.799 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:56.811 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:56.811 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:56.817 [http-nio-8080-exec-9] INFO  c.f.s.application.StudentService - Deleting student 30209cb4-c1ee-4c25-8af5-91411da74233
+2026-07-16 09:28:56.819 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-07-16 09:28:56.850 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    delete 
+    from
+        students 
+    where
+        id=?
+2026-07-16 09:28:56.885 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:28:56.888 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:28:56.890 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:28:56.890 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:29:09.758 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:09.767 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:09.767 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:09.767 [http-nio-8080-exec-2] INFO  c.f.s.application.StudentService - Deleting student d865caac-c7e3-4cdd-ad58-9b9f112fda2d
+2026-07-16 09:29:09.767 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-07-16 09:29:09.767 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    delete 
+    from
+        students 
+    where
+        id=?
+2026-07-16 09:29:09.789 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:09.795 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:09.798 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:09.801 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:29:21.114 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:21.114 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:21.114 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:21.128 [http-nio-8080-exec-1] INFO  c.f.s.application.StudentService - Deleting student f094cfcc-a2d1-4802-9447-0fd2d2c79372
+2026-07-16 09:29:21.128 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-07-16 09:29:21.130 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    delete 
+    from
+        students 
+    where
+        id=?
+2026-07-16 09:29:21.142 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:21.147 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:21.150 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:21.150 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:29:32.347 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:32.347 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:32.361 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:32.362 [http-nio-8080-exec-5] INFO  c.f.s.application.StudentService - Deleting student e6ce0e66-12ce-480a-867e-63227c5be8d3
+2026-07-16 09:29:32.362 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.id=?
+2026-07-16 09:29:32.362 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    delete 
+    from
+        students 
+    where
+        id=?
+2026-07-16 09:29:32.382 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:29:32.389 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:29:32.393 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:29:32.397 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:30:13.208 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:30:13.214 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:30:13.217 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:30:13.221 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 09:30:13.241 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-16 09:30:13.245 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 09:30:13.437 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:30:13.440 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 09:30:13.449 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:30:13.458 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 09:30:13.463 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:30:13.465 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 09:30:13.465 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-16 09:30:13.476 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 10:01:08.152 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-16 10:33:00.062 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m21s204ms698µs900ns).
+2026-07-16 11:19:56.870 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 11:19:56.901 [http-nio-8080-exec-1] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-16 11:19:56.933 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 11:19:56.952 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 11:19:56.974 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 11:19:57.319 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 11:19:57.326 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 11:19:57.334 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 11:19:57.375 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 11:19:57.382 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        s1_0.enrollment_id,
+        s1_1.id,
+        s1_1.active,
+        s1_1.credit_hours,
+        s1_1.program_id,
+        s1_1.semester_number,
+        s1_1.subject_code,
+        s1_1.subject_name,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    left join
+        enrollment_subjects s1_0 
+            on e1_0.id=s1_0.enrollment_id 
+    left join
+        subjects s1_1 
+            on s1_1.id=s1_0.subject_id 
+    where
+        e1_0.status=?
+2026-07-16 11:19:57.406 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 11:19:57.420 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 11:19:57.432 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        aat1_0.program_id,
+        aat1_0.admission_type,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    left join
+        program_admission_types aat1_0 
+            on ap1_0.id=aat1_0.program_id
+2026-07-16 11:19:57.441 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:19:57.450 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:19:57.466 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:19:57.484 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:19:57.659 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 11:19:57.671 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 11:19:57.674 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 11:19:57.686 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-16 11:27:08.212 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-16 11:27:08.220 [http-nio-8080-exec-9] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-16 11:27:08.222 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-16 11:27:08.231 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-16 11:27:10.839 [http-nio-8080-exec-8] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-16 11:27:28.845 [http-nio-8080-exec-10] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 4413 ms
+2026-07-16 11:27:39.813 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        aat1_0.program_id,
+        aat1_0.admission_type,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    left join
+        program_admission_types aat1_0 
+            on ap1_0.id=aat1_0.program_id 
+    where
+        ap1_0.active=1
+2026-07-16 11:27:39.821 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:27:39.823 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:27:39.823 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:27:39.823 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(e1_0.id) 
+    from
+        enrollments e1_0 
+    where
+        e1_0.programId=? 
+        and e1_0.status=?
+2026-07-16 11:27:39.836 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(ap1_0.id) 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.active=1
+2026-07-16 11:27:39.864 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        students s1_0
+2026-07-16 11:27:39.873 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        lecturers l1_0
+2026-07-16 11:27:39.883 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        uf1_0.id,
+        uf1_0.active,
+        uf1_0.description,
+        uf1_0.icon,
+        uf1_0.sort_order,
+        uf1_0.title 
+    from
+        university_features uf1_0 
+    where
+        uf1_0.active=1 
+    order by
+        uf1_0.sort_order
+2026-07-16 11:27:39.906 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        t1_0.id,
+        t1_0.active,
+        t1_0.featured,
+        t1_0.initials,
+        t1_0.quote,
+        t1_0.role,
+        t1_0.sort_order,
+        t1_0.star_rating,
+        t1_0.student_id,
+        t1_0.student_name,
+        t1_0.submitted_at 
+    from
+        testimonials t1_0 
+    where
+        t1_0.active=1 
+    order by
+        t1_0.sort_order
+2026-07-16 11:53:31.457 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m30s79ms153µs300ns).
+2026-07-16 11:58:00.343 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-16 13:58:22.387 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=47m6s102ms816µs500ns).
+2026-07-16 16:56:18.308 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m53s275ms337µs600ns).
+2026-07-16 17:29:45.900 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m27s297ms963µs500ns).
+2026-07-16 18:48:48.770 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m2s196ms477µs300ns).
+2026-07-16 21:34:08.412 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h43m7s187ms286µs400ns).

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Admission Counselor - All Leads')}"></head>
+<body>
+    <div th:replace="~{layout :: counselor-sidebar('all-leads')}"></div>
+    <div class="main-content">
+        <div th:replace="~{layout :: header('All Leads')}"></div>
+        <div class="page-content">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;" th:with="totalLeads=${#lists.size(leads)}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="fas fa-users me-2 text-primary"></i>All Leads <span class="badge bg-primary ms-2" th:text="${totalLeads}">0</span></h5>
+                        <div>
+                            <select id="statusFilter" class="form-select form-select-sm" style="width: auto;" onchange="filterByStatus(this.value)">
+                                <option value="">All Statuses</option>
+                                <option th:each="s : ${statuses}" th:value="${s.name()}" th:text="${s.name()}">Status</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div th:if="${#lists.isEmpty(leads)}" class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No leads in the system yet.</p>
+                    </div>
+                    <div th:unless="${#lists.isEmpty(leads)}" class="table-responsive">
+                        <table class="table table-hover mb-0" id="leadsTable">
+                            <thead class="table-light">
+                                <tr><th>Name</th><th>Email</th><th>Inquiry</th><th>Status</th><th>Assigned To</th><th>Generator</th><th>Date</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="lead : ${leads}" th:attr="data-status=${lead.status.name()}">
+                                    <td th:text="${lead.firstName + ' ' + lead.lastName}">Name</td>
+                                    <td th:text="${lead.email}">Email</td>
+                                    <td><span class="badge bg-info" th:text="${lead.inquiryType.name()}">Type</span></td>
+                                    <td><span class="badge" th:classappend="${lead.status.name() == 'NEW' ? 'bg-primary' : lead.status.name() == 'CONTACTED' ? 'bg-warning' : lead.status.name() == 'QUALIFIED' ? 'bg-info' : lead.status.name() == 'CONVERTED' ? 'bg-success' : 'bg-secondary'}" th:text="${lead.status.name()}">Status</span></td>
+                                    <td th:text="${lead.assignedTo?.username ?: 'Unassigned'}">Assignee</td>
+                                    <td th:text="${lead.generatedBy?.username ?: 'Public'}">Generator</td>
+                                    <td th:text="${#temporals.format(lead.createdAt, 'MMM dd, yyyy')}">Date</td>
+                                    <td><a th:href="@{/counselor/leads/{id}(id=${lead.id})}" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+    <script>
+        function filterByStatus(val) {
+            document.querySelectorAll('#leadsTable tbody tr').forEach(function(row) {
+                row.style.display = (!val || row.getAttribute('data-status') === val) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

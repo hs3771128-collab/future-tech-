@@ -1,557 +1,625 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Enrollments - Future Tech University</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-    <link th:href="@{/css/common-styles.css}" rel="stylesheet">
-    <style>
-        .enrollment-card {
-            background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s ease;
-        }
-        
-        .enrollment-card:hover {
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-            transform: translateY(-2px);
-        }
-        
-        .status-badge {
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-        
-        .status-invoice-generated {
-            background: #fef3c7;
-            color: #92400e;
-        }
-        
-        .status-payment-submitted {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-        
-        .status-active {
-            background: #d1fae5;
-            color: #065f46;
-        }
-        
-        .status-rejected {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-        
-        .upload-area {
-            border: 2px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        
-        .upload-area:hover {
-            border-color: #6366f1;
-            background: #f5f3ff;
-        }
-        
-        .upload-area.dragover {
-            border-color: #6366f1;
-            background: #ede9fe;
-        }
-        
-        .preview-image {
-            max-width: 100%;
-            max-height: 300px;
-            border-radius: 8px;
-            margin-top: 1rem;
-        }
-    </style>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('My Enrollments - Future Tech University')}"></head>
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-graduation-cap"></i>
-            <span>Future Tech</span>
-        </div>
-        <ul class="sidebar-nav">
-            <li>
-                <a th:href="@{/student/dashboard}">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/profile}">
-                    <i class="fas fa-user"></i>
-                    <span>Academic Profile</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/enrollment}">
-                    <i class="fas fa-book"></i>
-                    <span>New Enrollment</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/my-enrollments}" class="active">
-                    <i class="fas fa-list"></i>
-                    <span>My Enrollments</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/payment-submission}">
-                    <i class="fas fa-file-upload"></i>
-                    <span>Submit Payment</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/fees}">
-                    <i class="fas fa-file-invoice-dollar"></i>
-                    <span>Fee Invoices</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/canteen/menu}">
-                    <i class="fas fa-utensils"></i>
-                    <span>Campus Canteen</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/student/settings}">
-                    <i class="fas fa-cog"></i>
-                    <span>Settings</span>
-                </a>
-            </li>
-            <li style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
-                <a th:href="@{/logout}">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
-                </a>
-            </li>
-        </ul>
-    </div>
+<style>
+:root {
+    --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #a5b4fc;
+    --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+    --surface: #fff; --text: #0f172a; --text-secondary: #64748b; --text-muted: #94a3b8;
+    --radius: 16px; --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06); --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+    --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+.enrollment-hub { max-width: 1100px; margin: 0 auto; }
+.next-sem-card {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 2px solid #c7d2fe; border-radius: var(--radius);
+    padding: 2rem; margin-bottom: 2rem; position: relative; overflow: hidden;
+}
+.next-sem-card::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(99,102,241,0.08); pointer-events: none;
+}
+.next-sem-title { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem; }
+.next-sem-title i { margin-right: 0.5rem; }
+.next-sem-subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.next-sem-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.enrollment-card {
+    background: var(--surface); border: 1px solid #e2e8f0; border-radius: var(--radius);
+    padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+}
+.enrollment-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.enrollment-card.active-border { border-left: 4px solid var(--success); }
+.enrollment-card.pending-border { border-left: 4px solid var(--warning); }
+.enrollment-card.past-border { border-left: 4px solid #cbd5e1; }
+.enrollment-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; }
+.enrollment-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 0; }
+.enrollment-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+.enrollment-meta-item { font-size: 0.85rem; color: var(--text-secondary); }
+.enrollment-meta-item i { width: 16px; margin-right: 0.35rem; color: var(--primary); }
+.status-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;
+}
+.status-badge.active { background: #d1fae5; color: #065f46; }
+.status-badge.payment-pending { background: #fef3c7; color: #92400e; }
+.status-badge.under-review { background: #dbeafe; color: #1e40af; }
+.status-badge.payment-verified { background: #d1fae5; color: #065f46; }
+.status-badge.rejected { background: #fee2e2; color: #991b1b; }
+.status-badge.initiated { background: #f3e8ff; color: #6d28d9; }
+.status-badge.subjects-confirmed { background: #e0e7ff; color: #3730a3; }
+.action-btn {
+    padding: 0.5rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600;
+    font-size: 0.85rem; border: none; cursor: pointer; display: inline-flex;
+    align-items: center; gap: 0.5rem; transition: all var(--transition);
+}
+.action-btn.primary { background: var(--primary); color: #fff; }
+.action-btn.primary:hover { background: var(--primary-dark); }
+.action-btn.success { background: var(--success); color: #fff; }
+.action-btn.outline { background: transparent; border: 2px solid #e2e8f0; color: var(--text-secondary); }
+.action-btn.outline:hover { border-color: var(--primary); color: var(--primary); }
+.action-btn.danger { background: var(--danger); color: #fff; }
+.section-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--text);
+    margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.section-title i { color: var(--primary); }
+.section-title .count-badge {
+    background: #e2e8f0; color: var(--text-secondary); font-size: 0.75rem;
+    padding: 0.15rem 0.5rem; border-radius: 9999px; font-weight: 600;
+}
+/* Subject selection */
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.subject-card {
+    border: 2px solid #e2e8f0; border-radius: var(--radius-sm); padding: 1rem;
+    cursor: pointer; transition: all var(--transition); background: #fafafa;
+}
+.subject-card:hover { border-color: var(--primary-light); }
+.subject-card.selected { border-color: var(--primary); background: #eef2ff; }
+.subject-code { font-size: 0.7rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+.subject-name { font-size: 0.9rem; font-weight: 600; color: var(--text); margin: 0.2rem 0; }
+.subject-credits { font-size: 0.8rem; color: var(--text-secondary); }
+.credit-counter {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem; background: #f8fafc; border-radius: var(--radius-sm);
+    margin: 1rem 0; font-size: 0.9rem;
+}
+.credit-counter .valid { color: var(--success); font-weight: 600; }
+.credit-counter .invalid { color: var(--danger); font-weight: 600; }
+/* Payment upload */
+.upload-area {
+    border: 2px dashed #cbd5e1; border-radius: var(--radius-sm);
+    padding: 2rem; text-align: center; cursor: pointer; transition: all var(--transition);
+    background: #f8fafc;
+}
+.upload-area:hover, .upload-area.dragover { border-color: var(--primary); background: #eef2ff; }
+.preview-image { max-height: 200px; border-radius: var(--radius-sm); margin-top: 0.5rem; }
+.rejection-box {
+    background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm);
+    padding: 1rem; margin-top: 1rem; font-size: 0.9rem;
+}
+.rejection-box strong { color: var(--danger); }
+/* Empty */
+.empty-state { text-align: center; padding: 4rem 2rem; }
+.empty-state i { font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem; }
+.empty-state h5 { color: var(--text-secondary); }
+.empty-state p { color: var(--text-muted); font-size: 0.9rem; }
+</style>
+<div th:replace="~{layout :: student-sidebar('my-enrollments')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('My Enrollments')}"></div>
+    <div class="container-fluid py-3">
+        <div class="enrollment-hub">
+            <!-- ===== NEXT SEMESTER REGISTRATION CARD ===== -->
+            <div id="nextSemesterCard" style="display:none;"></div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="header-bar">
-            <div>
-                <h1 class="page-title">My Enrollments</h1>
-                <p class="page-subtitle">View and manage your enrollment applications</p>
-            </div>
-            <a th:href="@{/student/enrollment}" class="btn-primary">
-                <i class="fas fa-plus me-2"></i>New Enrollment
-            </a>
-        </div>
-
-        <!-- Enrollments List -->
-        <div id="enrollmentsList">
-            <div class="text-center py-5">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-                <p class="mt-3 text-muted">Loading your enrollments...</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Payment Submission Modal -->
-    <div class="modal fade" id="paymentModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="border-radius: 20px;">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title">Submit Payment Proof</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="paymentForm">
-                        <input type="hidden" id="enrollmentId">
-                        
-                        <div class="mb-4">
-                            <label class="form-label" for="paymentMethod">Payment Method *</label>
-                            <select class="form-select" id="paymentMethod" required>
-                                <option value="">Select Payment Method</option>
-                                <option value="BANK_TRANSFER">Bank Transfer</option>
-                                <option value="ONLINE">Online Payment</option>
-                                <option value="CASH">Cash Deposit</option>
-                                <option value="CHEQUE">Cheque</option>
-                            </select>
-                        </div>
-                        
-                        <div class="mb-4">
-                            <label class="form-label" for="transactionId">Transaction ID / Reference Number *</label>
-                            <input type="text" class="form-control" id="transactionId" 
-                                   placeholder="Enter transaction ID or reference number" required>
-                        </div>
-                        
-                        <div class="mb-4">
-                            <label class="form-label" for="receiptFile">Upload Receipt *</label>
-                            <div class="upload-area" id="uploadArea">
-                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
-                                <p class="mb-2">Click to upload or drag and drop</p>
-                                <p class="text-muted small">PNG, JPG, PDF up to 5MB</p>
-                                <input type="file" id="receiptFile" accept="image/*,.pdf" style="display: none;" aria-label="Upload receipt file">
-                            </div>
-                            <div id="previewContainer" style="display: none;">
-                                <img id="previewImage" class="preview-image" src="" alt="Receipt preview">
-                                <button type="button" class="btn btn-sm btn-danger mt-2" id="removeFile">
-                                    <i class="fas fa-times"></i> Remove
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle me-2"></i>
-                            <strong>Note:</strong> Your payment will be verified by admin within 24-48 hours. 
-                            You will be notified once verified.
-                        </div>
-                        
-                        <div class="text-end">
-                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn-primary" id="submitPaymentBtn">
-                                <i class="fas fa-check me-2"></i>Submit Payment
-                            </button>
-                        </div>
-                    </form>
+            <!-- ===== ENROLLMENTS LIST ===== -->
+            <div id="enrollmentsContainer">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    <p class="mt-3 text-muted">Loading your enrollments...</p>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Toast Container -->
-    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+<!-- ===== SEMESTER REGISTRATION MODAL ===== -->
+<div class="modal fade" id="semesterRegModal" tabindex="-1" aria-labelledby="semesterRegLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius:20px;">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="semesterRegLabel"><i class="fas fa-book-open me-2" style="color:var(--primary);"></i> Register Next Semester</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Select subjects for the upcoming semester. You must select between 12 and 21 credits.</p>
+                <div id="semesterSubjectsContainer">
+                    <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 text-muted">Loading subjects...</p></div>
+                </div>
+                <div class="credit-counter" id="creditCounter">
+                    <span><strong>Selected Credits:</strong> <span id="creditCount">0</span> of 12–21</span>
+                    <span id="creditValidation" class="invalid"><i class="fas fa-exclamation-triangle me-1"></i>Select subjects</span>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="action-btn outline" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="action-btn success" id="confirmSemesterBtn" disabled onclick="confirmSemesterRegistration()">
+                    <i class="fas fa-check me-1"></i>Confirm &amp; Generate Invoice
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script th:src="@{/js/common.js}"></script>
-    <script th:inline="javascript">
-        let studentId = /*[[${student.id}]]*/ null;
-        let uploadedFile = null;
+<!-- ===== PAYMENT SUBMISSION MODAL ===== -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border-radius:20px;">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="paymentModalLabel"><i class="fas fa-upload me-2" style="color:var(--primary);"></i> Submit Payment Proof</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentForm">
+                    <input type="hidden" id="paymentEnrollmentId">
+                    <div class="mb-3">
+                        <label class="form-label" for="paymentMethod">Payment Method *</label>
+                        <select class="form-select" id="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                            <option value="ONLINE">Online Payment</option>
+                            <option value="CASH">Cash Deposit</option>
+                            <option value="CHEQUE">Cheque</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="transactionId">Transaction ID / Reference *</label>
+                        <input type="text" class="form-control" id="transactionId" placeholder="Enter transaction ID" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload Receipt *</label>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2"></i>
+                            <p class="mb-1">Click to upload or drag and drop</p>
+                            <p class="text-muted small">PNG, JPG, PDF up to 5MB</p>
+                            <input type="file" id="receiptFile" accept="image/*,.pdf" style="display:none;" aria-label="Upload receipt">
+                        </div>
+                        <div id="previewContainer" style="display:none;">
+                            <img id="previewImage" class="preview-image" src="" alt="Receipt preview">
+                            <button type="button" class="action-btn danger btn-sm mt-2" id="removeFile"><i class="fas fa-times me-1"></i>Remove</button>
+                        </div>
+                    </div>
+                    <div class="alert alert-info"><i class="fas fa-info-circle me-2"></i>Payment will be verified by admin within 24-48 hours.</div>
+                </form>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="action-btn outline" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="action-btn primary" id="submitPaymentBtn" onclick="submitPayment()">
+                    <i class="fas fa-check me-1"></i>Submit Payment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
-        document.addEventListener('DOMContentLoaded', function() {
-            // Get student ID from Thymeleaf template
-            if (!studentId) {
-                showError('Student ID not found. Please login again.');
-                return;
+<!-- ===== TOAST ===== -->
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+
+<div th:replace="~{layout :: footer-scripts}"></div>
+<script>
+let allEnrollments = [];
+let semSubjects = [];
+let semSelectedSubjects = new Set();
+let uploadedFile = null;
+let semEnrollmentId = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadEnrollments();
+    setupPaymentUpload();
+});
+
+// ===== LOAD ENROLLMENTS =====
+async function loadEnrollments() {
+    try {
+        const [enrollRes, semRes] = await Promise.all([
+            fetch('/api/academics/my-enrollments'),
+            fetch('/api/academics/next-semester/status')
+        ]);
+        const enrollData = await enrollRes.json();
+        const semData = await semRes.json();
+
+        if (enrollData.success) allEnrollments = enrollData.data || [];
+        else allEnrollments = [];
+
+        if (semData.success && semData.data && semData.data.available) {
+            semEnrollmentId = null;
+            const semStatus = semData.data;
+            // Find the pending enrollment ID
+            allEnrollments.forEach(function(e) {
+                if (e.entrySemester === semStatus.currentSemester && e.status === 'INITIATED') {
+                    semEnrollmentId = e.id;
+                }
+            });
+            showNextSemesterCard(semStatus);
+        }
+
+        renderEnrollments();
+    } catch (e) {
+        console.error('Failed to load enrollments:', e);
+        document.getElementById('enrollmentsContainer').innerHTML =
+            '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><h5>Failed to Load</h5><p class="text-muted">Could not load enrollment data. <br><button class="action-btn outline mt-2" onclick="location.reload()"><i class="fas fa-refresh me-1"></i>Retry</button></p></div>';
+    }
+}
+
+// ===== NEXT SEMESTER CARD =====
+function showNextSemesterCard(status) {
+    var card = document.getElementById('nextSemesterCard');
+    card.style.display = 'block';
+    card.innerHTML =
+        '<div class="next-sem-card">' +
+        '<div class="next-sem-title"><i class="fas fa-graduation-cap"></i> Semester ' + status.currentSemester + ' Registration is Open!</div>' +
+        '<div class="next-sem-subtitle">You have been promoted to the next semester. Select your subjects and complete registration to continue your studies.</div>' +
+        '<div class="next-sem-actions">' +
+        '<button class="action-btn primary" onclick="openSemesterReg()"><i class="fas fa-book me-1"></i>Select Subjects &amp; Register</button>' +
+        '<button class="action-btn outline" onclick="document.getElementById(\'nextSemesterCard\').scrollIntoView({behavior:\'smooth\'})"><i class="fas fa-info-circle me-1"></i>Learn More</button>' +
+        '</div>' +
+        '</div>';
+}
+
+// ===== RENDER ENROLLMENTS =====
+function renderEnrollments() {
+    var container = document.getElementById('enrollmentsContainer');
+
+    if (!allEnrollments || allEnrollments.length === 0) {
+        container.innerHTML =
+            '<div class="empty-state">' +
+            '<i class="fas fa-inbox"></i>' +
+            '<h5>No Enrollments Yet</h5>' +
+            '<p>Start your academic journey by creating a new enrollment.</p>' +
+            '<a href="/student/enrollment" class="action-btn primary mt-3"><i class="fas fa-plus me-1"></i>New Enrollment</a>' +
+            '</div>';
+        return;
+    }
+
+    var active = allEnrollments.filter(function(e) { return e.status === 'ACTIVE'; });
+    var pending = allEnrollments.filter(function(e) {
+        return e.status !== 'ACTIVE' && e.status !== 'REJECTED';
+    });
+    var past = allEnrollments.filter(function(e) {
+        return e.status === 'REJECTED';
+    });
+
+    var html = '';
+
+    // Active
+    if (active.length > 0) {
+        html += '<div class="section-title"><i class="fas fa-check-circle" style="color:var(--success);"></i> Current Enrollment <span class="count-badge">' + active.length + '</span></div>';
+        active.forEach(function(e) { html += renderEnrollmentCard(e, 'active-border'); });
+    }
+
+    // Pending
+    if (pending.length > 0) {
+        html += '<div class="section-title"><i class="fas fa-clock"></i> In Progress <span class="count-badge">' + pending.length + '</span></div>';
+        pending.forEach(function(e) { html += renderEnrollmentCard(e, 'pending-border'); });
+    }
+
+    // Past
+    if (past.length > 0) {
+        html += '<div class="section-title"><i class="fas fa-archive"></i> Previous <span class="count-badge">' + past.length + '</span></div>';
+        past.forEach(function(e) { html += renderEnrollmentCard(e, 'past-border'); });
+    }
+
+    container.innerHTML = html;
+}
+
+function renderEnrollmentCard(e, borderClass) {
+    var statusLabel = formatStatus(e.status);
+    var statusClass = getStatusClass(e.status);
+    var programName = e.programName || 'Program';
+    var semester = e.entrySemester ? 'Semester ' + e.entrySemester : '—';
+    var fee = e.feeAmount ? 'PKR ' + Number(e.feeAmount).toLocaleString() : '';
+    var paid = e.paidAmount && e.paidAmount > 0 ? 'PKR ' + Number(e.paidAmount).toLocaleString() : '';
+    var invoice = e.invoiceNumber || '';
+
+    var actions = getActions(e);
+
+    return '<div class="enrollment-card ' + borderClass + '">' +
+        '<div class="enrollment-header">' +
+        '<div>' +
+        '<div class="enrollment-title">' + programName + '</div>' +
+        '<div class="enrollment-meta">' +
+        '<span class="enrollment-meta-item"><i class="fas fa-layer-group"></i>' + semester + '</span>' +
+        (invoice ? '<span class="enrollment-meta-item"><i class="fas fa-file-invoice"></i>' + invoice + '</span>' : '') +
+        (fee ? '<span class="enrollment-meta-item"><i class="fas fa-money-bill"></i>' + fee + '</span>' : '') +
+        (paid ? '<span class="enrollment-meta-item"><i class="fas fa-check-circle" style="color:var(--success);"></i>Paid: ' + paid + '</span>' : '') +
+        '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">' +
+        '<span class="status-badge ' + statusClass + '"><i class="fas ' + getStatusIcon(e.status) + '"></i>' + statusLabel + '</span>' +
+        actions +
+        '</div>' +
+        '</div>' +
+        (e.rejectionReason ? '<div class="rejection-box"><strong><i class="fas fa-exclamation-circle me-1"></i>Rejected:</strong> ' + e.rejectionReason + '</div>' : '') +
+        '</div>';
+}
+
+function formatStatus(s) {
+    var map = {
+        'INITIATED': 'Initiated',
+        'ELIGIBILITY_VERIFIED': 'Eligible',
+        'SUBJECTS_CONFIRMED': 'Subjects Confirmed',
+        'INVOICE_GENERATED': 'Payment Pending',
+        'PAYMENT_SUBMITTED': 'Under Review',
+        'PAYMENT_VERIFIED': 'Payment Verified',
+        'ACTIVE': 'Active',
+        'REJECTED': 'Rejected'
+    };
+    return map[s] || s;
+}
+
+function getStatusClass(s) {
+    if (s === 'ACTIVE') return 'active';
+    if (s === 'INVOICE_GENERATED') return 'payment-pending';
+    if (s === 'PAYMENT_SUBMITTED') return 'under-review';
+    if (s === 'PAYMENT_VERIFIED') return 'payment-verified';
+    if (s === 'REJECTED') return 'rejected';
+    if (s === 'INITIATED') return 'initiated';
+    if (s === 'SUBJECTS_CONFIRMED' || s === 'ELIGIBILITY_VERIFIED') return 'subjects-confirmed';
+    return 'initiated';
+}
+
+function getStatusIcon(s) {
+    if (s === 'ACTIVE') return 'fa-check-circle';
+    if (s === 'INVOICE_GENERATED') return 'fa-clock';
+    if (s === 'PAYMENT_SUBMITTED') return 'fa-hourglass-half';
+    if (s === 'PAYMENT_VERIFIED') return 'fa-check-circle';
+    if (s === 'REJECTED') return 'fa-times-circle';
+    return 'fa-circle';
+}
+
+function getActions(e) {
+    if (e.status === 'INVOICE_GENERATED') {
+        return '<button class="action-btn success" onclick="openPaymentModal(\'' + e.id + '\')"><i class="fas fa-upload me-1"></i>Submit Payment</button>';
+    }
+    if (e.status === 'PAYMENT_SUBMITTED') {
+        return '<span class="text-muted" style="font-size:0.85rem;"><i class="fas fa-clock me-1"></i>Awaiting Verification</span>';
+    }
+    if (e.status === 'ACTIVE') {
+        return '<button class="action-btn outline" onclick="window.location.href=\'/student/lms/dashboard\'"><i class="fas fa-chalkboard me-1"></i>LMS Portal</button>';
+    }
+    if (e.status === 'INITIATED') {
+        return '<button class="action-btn outline" disabled><i class="fas fa-spinner fa-spin me-1"></i>Processing</button>';
+    }
+    if (e.status === 'REJECTED') {
+        return '<button class="action-btn outline" onclick="window.location.href=\'/student/enrollment\'"><i class="fas fa-redo me-1"></i>Re-apply</button>';
+    }
+    return '';
+}
+
+// ===== SEMESTER REGISTRATION =====
+function openSemesterReg() {
+    document.getElementById('semesterSubjectsContainer').innerHTML =
+        '<div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div><p class="mt-2 text-muted">Loading subjects...</p></div>';
+    document.getElementById('confirmSemesterBtn').disabled = true;
+    semSelectedSubjects = new Set();
+    updateCreditCounter();
+
+    var modal = new bootstrap.Modal(document.getElementById('semesterRegModal'));
+    modal.show();
+
+    fetch('/api/academics/next-semester/subjects')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.success && data.data && data.data.length > 0) {
+                semSubjects = data.data;
+                renderSubjectSelection();
+            } else {
+                document.getElementById('semesterSubjectsContainer').innerHTML =
+                    '<div class="text-center py-5"><i class="fas fa-book fa-4x text-muted mb-3"></i><h5>No Subjects Available</h5><p class="text-muted">There are no subjects configured for this semester yet.</p></div>';
             }
-            
-            loadEnrollments();
-            setupUploadArea();
+        })
+        .catch(function() {
+            document.getElementById('semesterSubjectsContainer').innerHTML =
+                '<div class="text-center py-4 text-danger"><i class="fas fa-exclamation-circle fa-2x mb-2"></i><p>Failed to load subjects. Please try again.</p></div>';
         });
+}
 
-        function loadEnrollments() {
-            fetch(`/api/academics/enrollments/student/${studentId}`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    if (data.success && data.data) {
-                        displayEnrollments(data.data);
-                    } else {
-                        showErrorState('Failed to load enrollments: ' + (data.message || 'Unknown error'));
-                    }
-                })
-                .catch(error => {
-                    console.error('Error loading enrollments:', error);
-                    showErrorState('Failed to load enrollments. Please try refreshing the page.');
-                });
+function renderSubjectSelection() {
+    var container = document.getElementById('semesterSubjectsContainer');
+    var html = '<div class="subject-grid">';
+    semSubjects.forEach(function(s) {
+        var isSelected = semSelectedSubjects.has(s.id);
+        html += '<div class="subject-card' + (isSelected ? ' selected' : '') + '" onclick="toggleSemSubject(\'' + s.id + '\')">' +
+            '<div class="subject-code">' + (s.subjectCode || s.code || 'SUB') + '</div>' +
+            '<div class="subject-name">' + (s.subjectName || s.name || 'Subject') + '</div>' +
+            '<div class="subject-credits"><i class="fas fa-clock me-1"></i>' + (s.creditHours || s.credits || 0) + ' Credits</div>' +
+            (isSelected ? '<div style="margin-top:0.5rem;font-size:0.75rem;color:var(--primary);font-weight:600;"><i class="fas fa-check-circle me-1"></i>Selected</div>' : '') +
+            '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+    updateCreditCounter();
+}
+
+function toggleSemSubject(subjectId) {
+    if (semSelectedSubjects.has(subjectId)) semSelectedSubjects.delete(subjectId);
+    else semSelectedSubjects.add(subjectId);
+    renderSubjectSelection();
+}
+
+function updateCreditCounter() {
+    var total = 0;
+    semSubjects.forEach(function(s) {
+        if (semSelectedSubjects.has(s.id)) {
+            total += (s.creditHours || s.credits || 0);
         }
+    });
+    document.getElementById('creditCount').textContent = total;
+    var validation = document.getElementById('creditValidation');
+    var btn = document.getElementById('confirmSemesterBtn');
+    if (total < 12) {
+        validation.innerHTML = '<span class="invalid"><i class="fas fa-exclamation-triangle me-1"></i>Need at least 12 credits</span>';
+        btn.disabled = true;
+    } else if (total > 21) {
+        validation.innerHTML = '<span class="invalid"><i class="fas fa-times-circle me-1"></i>Maximum 21 credits allowed</span>';
+        btn.disabled = true;
+    } else {
+        validation.innerHTML = '<span class="valid"><i class="fas fa-check-circle me-1"></i>Credit range satisfied</span>';
+        btn.disabled = false;
+    }
+}
 
-        function showErrorState(message) {
-            const container = document.getElementById('enrollmentsList');
-            container.innerHTML = `
-                <div class="alert alert-danger" role="alert">
-                    <i class="fas fa-exclamation-circle me-2"></i>
-                    <strong>Error:</strong> ${message}
-                    <button class="btn btn-sm btn-outline-danger ms-3" onclick="location.reload()">
-                        <i class="fas fa-refresh me-1"></i>Retry
-                    </button>
-                </div>
-            `;
+async function confirmSemesterRegistration() {
+    if (semSelectedSubjects.size === 0) { showToast('Please select at least one subject', 'error'); return; }
+    var btn = document.getElementById('confirmSemesterBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Processing...';
+
+    // Try to find enrollmentId: use semEnrollmentId, or find the next pending INITIATED enrollment
+    var eid = semEnrollmentId;
+    if (!eid) {
+        allEnrollments.forEach(function(e) {
+            if (e.status === 'INITIATED' && !eid) eid = e.id;
+        });
+    }
+    if (!eid) {
+        showToast('No pending enrollment found for registration. Please contact admin.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Confirm &amp; Generate Invoice';
+        return;
+    }
+
+    try {
+        var r = await fetch('/api/academics/next-semester/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                enrollmentId: eid,
+                subjectIds: Array.from(semSelectedSubjects)
+            })
+        });
+        var data = await r.json();
+        if (data.success) {
+            showToast('Registration confirmed! Invoice: ' + (data.data ? data.data.invoiceNumber : ''), 'success');
+            bootstrap.Modal.getInstance(document.getElementById('semesterRegModal')).hide();
+            loadEnrollments();
+        } else {
+            showToast(data.message || 'Registration failed', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-check me-1"></i>Confirm &amp; Generate Invoice';
         }
+    } catch (e) {
+        showToast('Registration failed. Please try again.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Confirm &amp; Generate Invoice';
+    }
+}
 
-        function displayEnrollments(enrollments) {
-            const container = document.getElementById('enrollmentsList');
-            
-            if (enrollments.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-5">
-                        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
-                        <h5>No Enrollments Yet</h5>
-                        <p class="text-muted">Start your academic journey by creating a new enrollment</p>
-                        <a href="/student/enrollment" class="btn-primary mt-3">
-                            <i class="fas fa-plus me-2"></i>Create Enrollment
-                        </a>
-                    </div>
-                `;
-                return;
-            }
-            
-            container.innerHTML = enrollments.map(enrollment => `
-                <div class="enrollment-card">
-                    <div class="row align-items-center">
-                        <div class="col-md-8">
-                            <div class="d-flex align-items-center mb-2">
-                                <h5 class="mb-0 me-3">Program ID: ${enrollment.programId}</h5>
-                                <span class="status-badge status-${enrollment.status.toLowerCase().replace('_', '-')}">
-                                    ${formatStatus(enrollment.status)}
-                                </span>
-                            </div>
-                            <p class="text-muted mb-2">
-                                <i class="fas fa-calendar me-2"></i>Semester ${enrollment.entrySemester} • 
-                                ${enrollment.admissionType}
-                            </p>
-                            ${enrollment.invoiceNumber ? `
-                                <p class="text-muted mb-2">
-                                    <i class="fas fa-file-invoice me-2"></i>Invoice: ${enrollment.invoiceNumber}
-                                </p>
-                            ` : ''}
-                            ${enrollment.feeAmount ? `
-                                <p class="text-muted mb-0">
-                                    <i class="fas fa-money-bill me-2"></i>Fee: PKR ${enrollment.feeAmount.toLocaleString()}
-                                </p>
-                            ` : ''}
-                        </div>
-                        <div class="col-md-4 text-end">
-                            ${getActionButton(enrollment)}
-                        </div>
-                    </div>
-                    ${enrollment.rejectionReason ? `
-                        <div class="alert alert-danger mt-3 mb-0">
-                            <strong>Rejection Reason:</strong> ${enrollment.rejectionReason}
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
+// ===== PAYMENT MODAL =====
+function openPaymentModal(enrollmentId) {
+    document.getElementById('paymentEnrollmentId').value = enrollmentId;
+    document.getElementById('paymentForm').reset();
+    document.getElementById('previewContainer').style.display = 'none';
+    document.getElementById('uploadArea').style.display = 'block';
+    uploadedFile = null;
+    new bootstrap.Modal(document.getElementById('paymentModal')).show();
+}
+
+function setupPaymentUpload() {
+    var uploadArea = document.getElementById('uploadArea');
+    var fileInput = document.getElementById('receiptFile');
+    var previewContainer = document.getElementById('previewContainer');
+    var previewImage = document.getElementById('previewImage');
+    var removeBtn = document.getElementById('removeFile');
+
+    uploadArea.addEventListener('click', function() { fileInput.click(); });
+    uploadArea.addEventListener('dragover', function(e) { e.preventDefault(); uploadArea.classList.add('dragover'); });
+    uploadArea.addEventListener('dragleave', function() { uploadArea.classList.remove('dragover'); });
+    uploadArea.addEventListener('drop', function(e) { e.preventDefault(); uploadArea.classList.remove('dragover'); handlePaymentFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener('change', function(e) { handlePaymentFile(e.target.files[0]); });
+    removeBtn.addEventListener('click', function() { uploadedFile = null; fileInput.value = ''; previewContainer.style.display = 'none'; uploadArea.style.display = 'block'; });
+}
+
+function handlePaymentFile(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { showToast('File must be less than 5MB', 'error'); return; }
+    var valid = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
+    if (!valid.includes(file.type)) { showToast('Only JPG, PNG, and PDF files are allowed', 'error'); return; }
+    uploadedFile = file;
+    if (file.type.startsWith('image/')) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('previewImage').src = e.target.result;
+            document.getElementById('uploadArea').style.display = 'none';
+            document.getElementById('previewContainer').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else {
+        document.getElementById('uploadArea').style.display = 'none';
+        document.getElementById('previewContainer').style.display = 'block';
+        document.getElementById('previewImage').style.display = 'none';
+    }
+}
+
+async function submitPayment() {
+    if (!uploadedFile) { showToast('Please upload a receipt', 'error'); return; }
+    var enrollmentId = document.getElementById('paymentEnrollmentId').value;
+    var paymentMethod = document.getElementById('paymentMethod').value;
+    var transactionId = document.getElementById('transactionId').value;
+    if (!paymentMethod) { showToast('Please select a payment method', 'error'); return; }
+    if (!transactionId) { showToast('Please enter a transaction ID', 'error'); return; }
+
+    var btn = document.getElementById('submitPaymentBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Uploading...';
+
+    try {
+        var formData = new FormData();
+        formData.append('file', uploadedFile);
+        var uploadRes = await fetch('/api/uploads/receipt', { method: 'POST', body: formData });
+        var uploadResult = await uploadRes.json();
+        if (!uploadResult.success || !uploadResult.data || !uploadResult.data.receiptUrl) {
+            throw new Error(uploadResult.message || 'Upload failed');
         }
+        var receiptUrl = uploadResult.data.receiptUrl;
 
-        function formatStatus(status) {
-            const statusMap = {
-                'INVOICE_GENERATED': 'Payment Pending',
-                'PAYMENT_SUBMITTED': 'Under Review',
-                'PAYMENT_VERIFIED': 'Payment Verified',
-                'ACTIVE': 'Active',
-                'REJECTED': 'Rejected'
-            };
-            return statusMap[status] || status;
+        var r = await fetch('/api/academics/enrollments/' + enrollmentId + '/submit-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ paymentMethod: paymentMethod, transactionId: transactionId, receiptUrl: receiptUrl })
+        });
+        var data = await r.json();
+        if (data.success) {
+            showToast('Payment proof submitted successfully!', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+            loadEnrollments();
+        } else {
+            showToast(data.message || 'Payment submission failed', 'error');
         }
+    } catch (e) {
+        showToast(e.message || 'Payment submission failed. Try again.', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Submit Payment';
+    }
+}
 
-        function getActionButton(enrollment) {
-            if (enrollment.status === 'INVOICE_GENERATED') {
-                return `
-                    <button class="btn-primary" onclick="openPaymentModal('${enrollment.id}')">
-                        <i class="fas fa-upload me-2"></i>Submit Payment
-                    </button>
-                `;
-            } else if (enrollment.status === 'PAYMENT_SUBMITTED') {
-                return `
-                    <span class="text-muted">
-                        <i class="fas fa-clock me-2"></i>Awaiting Verification
-                    </span>
-                `;
-            } else if (enrollment.status === 'ACTIVE') {
-                return `
-                    <span class="text-success">
-                        <i class="fas fa-check-circle me-2"></i>Enrollment Active
-                    </span>
-                `;
-            }
-            return '';
-        }
-
-        function openPaymentModal(enrollmentId) {
-            document.getElementById('enrollmentId').value = enrollmentId;
-            document.getElementById('paymentForm').reset();
-            document.getElementById('previewContainer').style.display = 'none';
-            uploadedFile = null;
-            
-            const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
-            modal.show();
-        }
-
-        function setupUploadArea() {
-            const uploadArea = document.getElementById('uploadArea');
-            const fileInput = document.getElementById('receiptFile');
-            const previewContainer = document.getElementById('previewContainer');
-            const previewImage = document.getElementById('previewImage');
-            const removeBtn = document.getElementById('removeFile');
-
-            uploadArea.addEventListener('click', () => fileInput.click());
-
-            uploadArea.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                uploadArea.classList.add('dragover');
-            });
-
-            uploadArea.addEventListener('dragleave', () => {
-                uploadArea.classList.remove('dragover');
-            });
-
-            uploadArea.addEventListener('drop', (e) => {
-                e.preventDefault();
-                uploadArea.classList.remove('dragover');
-                const file = e.dataTransfer.files[0];
-                handleFile(file);
-            });
-
-            fileInput.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                handleFile(file);
-            });
-
-            removeBtn.addEventListener('click', () => {
-                uploadedFile = null;
-                fileInput.value = '';
-                previewContainer.style.display = 'none';
-                uploadArea.style.display = 'block';
-            });
-
-            document.getElementById('paymentForm').addEventListener('submit', submitPayment);
-        }
-
-        function handleFile(file) {
-            if (!file) return;
-
-            // Validate file size (5MB)
-            if (file.size > 5 * 1024 * 1024) {
-                showError('File size must be less than 5MB');
-                return;
-            }
-
-            // Validate file type
-            const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
-            if (!validTypes.includes(file.type)) {
-                showError('Only JPG, PNG, and PDF files are allowed');
-                return;
-            }
-
-            uploadedFile = file;
-
-            // Show preview for images
-            if (file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    document.getElementById('previewImage').src = e.target.result;
-                    document.getElementById('uploadArea').style.display = 'none';
-                    document.getElementById('previewContainer').style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            // For PDF, just show filename
-            if (file.type === 'application/pdf') {
-                document.getElementById('uploadArea').style.display = 'none';
-                document.getElementById('previewContainer').style.display = 'block';
-                const previewImg = document.getElementById('previewImage');
-                previewImg.style.display = 'none';
-            }
-        }
-
-        async function submitPayment(e) {
-            e.preventDefault();
-
-            if (!uploadedFile) {
-                showError('Please upload a receipt');
-                return;
-            }
-
-            const enrollmentId = document.getElementById('enrollmentId').value;
-            const paymentMethod = document.getElementById('paymentMethod').value;
-            const transactionId = document.getElementById('transactionId').value;
-
-            const submitBtn = document.getElementById('submitPaymentBtn');
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Uploading...';
-
-            try {
-                // Step 1: Upload receipt file to backend
-                const formData = new FormData();
-                formData.append('file', uploadedFile);
-
-                const uploadResponse = await fetch('/api/uploads/receipt', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!uploadResponse.ok) {
-                    throw new Error(`Upload failed with status ${uploadResponse.status}`);
-                }
-
-                const uploadResult = await uploadResponse.json();
-                
-                if (!uploadResult.success || !uploadResult.data || !uploadResult.data.receiptUrl) {
-                    throw new Error(uploadResult.message || 'Failed to upload receipt');
-                }
-
-                const receiptUrl = uploadResult.data.receiptUrl;
-
-                // Step 2: Submit payment with receipt URL
-                const response = await fetch(`/api/academics/enrollments/${enrollmentId}/submit-payment`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        paymentMethod,
-                        transactionId,
-                        receiptUrl
-                    })
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    showSuccess('Payment proof submitted successfully!');
-                    bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
-                    loadEnrollments();
-                } else {
-                    showError(result.message || 'Failed to submit payment');
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                showError(error.message || 'Failed to submit payment. Please try again.');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Submit Payment';
-            }
-        }
-
-        function showSuccess(message) {
-            showToast(message, 'success');
-        }
-
-        function showError(message) {
-            showToast(message, 'error');
-        }
-
-        function showToast(message, type) {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0`;
-            toast.setAttribute('role', 'alert');
-            toast.innerHTML = `
-                <div class="d-flex">
-                    <div class="toast-body">
-                        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
-                        ${message}
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                </div>
-            `;
-            container.appendChild(toast);
-            const bsToast = new bootstrap.Toast(toast);
-            bsToast.show();
-            setTimeout(() => toast.remove(), 5000);
-        } }
-    </script>
+// ===== TOAST =====
+function showToast(message, type) {
+    var container = document.getElementById('toastContainer');
+    var toast = document.createElement('div');
+    toast.className = 'toast align-items-center text-white border-0 bg-' + (type === 'success' ? 'success' : 'danger');
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = '<div class="d-flex"><div class="toast-body"><i class="fas fa-' + (type === 'success' ? 'check-circle' : 'exclamation-circle') + ' me-2"></i>' + message + '</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>';
+    container.appendChild(toast);
+    var bs = new bootstrap.Toast(toast);
+    bs.show();
+    setTimeout(function() { toast.remove(); }, 5000);
+}
+</script>
 </body>
 </html>

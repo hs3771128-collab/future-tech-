@@ -1,11 +1,14 @@
 package com.futuretech.auth.domain;
 
+import com.futuretech.shared.infrastructure.persistence.LenientUuidConverter;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -21,8 +24,10 @@ import java.util.UUID;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID) // Modern way for Spring Boot 3
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", updatable = false, nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Convert(converter = LenientUuidConverter.class)
     private UUID id;
 
     @Column(name = "username", unique = true, nullable = false) // Fixed syntax here
@@ -36,6 +41,21 @@ public class User {
 
     @Column(nullable = false)
     private boolean enabled = true;
+
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = false;
+
+    @Column(name = "account_locked")
+    private Boolean accountLocked = false;
+
+    @Column(name = "locked_until")
+    private LocalDateTime lockedUntil;
+
+    @Column(name = "lock_reason")
+    private String lockReason;
+
+    @Column(name = "failed_login_attempts")
+    private Integer failedLoginAttempts = 0;
 
     @CreationTimestamp // Automatically handles current timestamp on insert
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -105,5 +125,25 @@ public class User {
     
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public boolean isAccountLocked() {
+        return Boolean.TRUE.equals(accountLocked) || (lockedUntil != null && lockedUntil.isAfter(LocalDateTime.now()));
+    }
+
+    public void setEmailVerified(boolean verified) {
+        this.emailVerified = verified;
+    }
+
+    public void setLockedUntil(LocalDateTime lockedUntil) {
+        this.lockedUntil = lockedUntil;
+    }
+
+    public void setLockReason(String lockReason) {
+        this.lockReason = lockReason;
+    }
+
+    public void setFailedLoginAttempts(int failedLoginAttempts) {
+        this.failedLoginAttempts = failedLoginAttempts;
     }
 }

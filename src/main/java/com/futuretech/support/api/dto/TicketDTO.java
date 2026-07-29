@@ -1,0 +1,32 @@
+package com.futuretech.support.api.dto;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record TicketDTO(
+        UUID id,
+        UUID reportedBy,
+        String reportedByName,
+        UUID studentId,
+        String studentRollNumber,
+        String subject,
+        String description,
+        String status,
+        String priority,
+        String category,
+        UUID assignedTo,
+        String assignedToName,
+        UUID assignedBy,
+        LocalDateTime assignedAt,
+        LocalDateTime closedAt,
+        int reopenedCount,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt,
+        int commentCount,
+        int attachmentCount,
+        String department,
+        String campus,
+        String building,
+        String room,
+        String deviceType,
+        String referenceNumber
+) {}

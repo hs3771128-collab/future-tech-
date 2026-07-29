@@ -28,6 +28,10 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    public User registerUser(String username, String email, String password) {
+        return registerUser(username, email, password, Set.of("STUDENT"));
+    }
+
     public User registerUser(String username, String email, String password, Set<String> roleNames) {
         // Trim input values to avoid whitespace issues
         String trimmedUsername = username != null ? username.trim() : null;
@@ -93,6 +97,26 @@ public class AuthService {
     public void deleteUser(UUID id) {
         User user = getUserById(id);
         userRepository.delete(user);
+    }
+
+    public User registerAdminUser(String email, String password, String roleName) {
+        String trimmedEmail = email != null ? email.trim() : null;
+
+        if (userRepository.existsByEmailIgnoreCase(trimmedEmail)) {
+            throw new IllegalArgumentException("Email already exists");
+        }
+
+        Role role = roleRepository.findByNameIgnoreCase(roleName)
+                .orElseThrow(() -> new IllegalArgumentException("Role not found: " + roleName));
+
+        User user = new User();
+        user.setUsername(trimmedEmail);
+        user.setEmail(trimmedEmail);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setEnabled(true);
+        user.setRoles(Set.of(role));
+
+        return userRepository.save(user);
     }
 
     public Role createRole(String name) {

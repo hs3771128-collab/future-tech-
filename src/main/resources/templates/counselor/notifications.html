@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Admission Counselor - Notifications')}"></head>
+<body>
+    <div th:replace="~{layout :: counselor-sidebar('notifications')}"></div>
+    <div class="main-content">
+        <div th:replace="~{layout :: header('Notifications')}"></div>
+        <div class="page-content">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                <div class="card-header bg-white p-4" style="border-radius: 16px 16px 0 0; border-bottom: 1px solid #f1f5f9;">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-bell me-2 text-primary"></i>All Notifications</h5>
+                </div>
+                <div class="card-body p-0" id="notificationsContainer">
+                    <div class="text-center py-5" id="loadingSpinner">
+                        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                        <p class="mt-2 text-muted">Loading notifications...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            var container = document.getElementById('notificationsContainer');
+            fetch('/api/notifications', { credentials: 'same-origin' })
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    if (result.success && result.data) {
+                        if (result.data.length === 0) {
+                            container.innerHTML = '<div class="text-center py-5 text-muted"><i class="fas fa-bell-slash fa-3x mb-3"></i><p>No notifications</p></div>';
+                            return;
+                        }
+                        var html = '';
+                        result.data.forEach(function(n) {
+                            var date = new Date(n.createdAt);
+                            var timeStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                            html += '<div class="p-3" style="border-bottom: 1px solid #f1f5f9;"><div class="d-flex justify-content-between"><strong>' + escapeHtml(n.title) + '</strong><small class="text-muted">' + timeStr + '</small></div><p class="mb-0 text-muted small">' + escapeHtml(n.message) + '</p></div>';
+                        });
+                        container.innerHTML = html;
+                    }
+                })
+                .catch(function() {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    container.innerHTML = '<div class="text-center py-5 text-danger">Failed to load notifications</div>';
+                });
+            function escapeHtml(str) { if (!str) return ''; return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        });
+    </script>
+</body>
+</html>

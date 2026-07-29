@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('LMS Classroom - Lecture Viewer')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Handouts & Classroom Player')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4">
+                <a th:href="@{/student/lms/course/{id}(id=${subject.id})}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Classroom
+                </a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Video Player Column -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm overflow-hidden bg-white mb-4">
+                        <!-- Simulated player or embedded iframe -->
+                        <div class="ratio ratio-16x9 bg-dark d-flex align-items-center justify-content-center text-white text-center">
+                            <div th:if="${lecture.embedUrl != null}">
+                                <!-- Standard iframe -->
+                                <iframe class="w-100 h-100" th:src="${lecture.embedUrl}" title="Lecture Video" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div th:unless="${lecture.embedUrl != null}" class="p-5">
+                                <i class="fas fa-video-slash fa-3x mb-3 text-muted"></i>
+                                <h5>No Class Video Available</h5>
+                                <p class="text-white-50">The lecturer has not posted a video link for this week. Please read the slides instead.</p>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="text-dark font-weight-bold mb-0" th:text="${lecture.title}">Lecture Title</h4>
+                                <span class="badge bg-secondary" th:text="${'Week ' + lecture.weekNumber}">Week 1</span>
+                            </div>
+                            <p class="text-secondary" th:text="${lecture.description}">Lecture description notes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Material Handout Files Sidebar Column -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Handout Material</h5>
+                        
+                        <div class="p-3 rounded mb-4" style="background-color: var(--body-bg); border: 1px solid var(--table-border);">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary text-white p-2 rounded" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-file-pdf fa-lg"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 text-dark font-weight-bold">Lecture Handouts</h6>
+                                    <small class="text-muted">PDF Slides Format</small>
+                                </div>
+                            </div>
+                            <div class="mt-3" th:if="${lecture.attachmentUrl != null and !#strings.isEmpty(lecture.attachmentUrl)}">
+                                <a th:href="${lecture.attachmentUrl}" target="_blank" class="btn btn-primary w-100">
+                                    <i class="fas fa-download me-2"></i>Download Handout PDF
+                                </a>
+                            </div>
+                            <div class="mt-3 text-center text-muted small" th:unless="${lecture.attachmentUrl != null and !#strings.isEmpty(lecture.attachmentUrl)}">
+                                No downloadable file available for this lecture.
+                            </div>
+                        </div>
+
+                        <!-- Attendance Status -->
+                        <div id="attendanceStatus" class="p-3 rounded mb-3 text-center" style="background-color: var(--body-bg); border: 1px solid var(--table-border);">
+                            <div id="attendanceIdle">
+                                <i class="fas fa-clock text-muted fa-lg mb-2"></i>
+                                <p class="small text-muted mb-0">Spend at least 5 minutes on this page to auto-register attendance.</p>
+                                <button class="btn btn-sm btn-outline-info mt-2" data-bs-toggle="modal" data-bs-target="#excuseModal">
+                                    <i class="fas fa-paper-plane me-1"></i>Can't attend? Submit Excuse
+                                </button>
+                            </div>
+                            <div id="attendanceWatching" style="display: none;">
+                                <i class="fas fa-spinner fa-spin text-primary fa-lg mb-2"></i>
+                                <p class="small text-primary mb-0">Watching... <span id="heartbeatCount">0</span>s tracked</p>
+                            </div>
+                            <div id="attendanceRecorded" style="display: none;">
+                                <i class="fas fa-check-circle text-success fa-lg mb-2"></i>
+                                <p class="small text-success mb-0 fw-bold">Attendance recorded for this lecture.</p>
+                            </div>
+                            <div id="excuseBtn" style="display: none;">
+                                <i class="fas fa-file-medical text-info fa-lg mb-2"></i>
+                                <p class="small text-info mb-0 fw-bold">Can't attend? Submit an excuse.</p>
+                                <button class="btn btn-sm btn-outline-info mt-2" data-bs-toggle="modal" data-bs-target="#excuseModal">
+                                    <i class="fas fa-paper-plane me-1"></i>Excuse Absence
+                                </button>
+                            </div>
+                            <div id="excuseSubmitted" style="display: none;">
+                                <i class="fas fa-hourglass-half text-warning fa-lg mb-2"></i>
+                                <p class="small text-warning mb-0 fw-bold">Excuse submitted. Waiting for lecturer review.</p>
+                            </div>
+                        </div>
+
+                        <h6 class="text-dark font-weight-bold mb-3">Self-Study Tips</h6>
+                        <ul class="text-secondary small ps-3">
+                            <li class="mb-2">Download the slides and solve the textbook exercise problems.</li>
+                            <li class="mb-2">Take the week quiz inside the main classroom as soon as you finish studying.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+
+    <!-- Excuse Modal -->
+    <div class="modal fade" id="excuseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-file-medical me-2"></i>Submit Excuse</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Explain why you couldn't attend this lecture:</p>
+                    <textarea id="excuseReason" class="form-control" rows="4" placeholder="Enter your reason..."></textarea>
+                    <div id="excuseError" class="text-danger small mt-2" style="display:none;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-info text-white" onclick="submitExcuse()">
+                        <i class="fas fa-paper-plane me-1"></i>Submit Excuse
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Excuse submission
+        function submitExcuse() {
+            var reason = document.getElementById('excuseReason').value.trim();
+            if (!reason) {
+                document.getElementById('excuseError').textContent = 'Please enter a reason.';
+                document.getElementById('excuseError').style.display = 'block';
+                return;
+            }
+            document.getElementById('excuseError').style.display = 'none';
+            var lectureId = '[[${lecture.id}]]';
+            fetch('/api/attendance/excuse?lectureId=' + lectureId + '&reason=' + encodeURIComponent(reason), { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        document.getElementById('excuseBtn').style.display = 'none';
+                        document.getElementById('excuseSubmitted').style.display = 'block';
+                        bootstrap.Modal.getInstance(document.getElementById('excuseModal')).hide();
+                    } else {
+                        document.getElementById('excuseError').textContent = data.error || 'Failed to submit excuse.';
+                        document.getElementById('excuseError').style.display = 'block';
+                    }
+                });
+        }
+
+        // Attendance heartbeat — auto-marks PRESENT after 5 minutes of active page time
+        (function() {
+            var lectureId = '[[${lecture.id}]]';
+            var studentId = '[[${student.id}]]';
+            var INTERVAL_MS = 30000; // 30 seconds
+            var THRESHOLD = 10;       // 10 heartbeats = 5 minutes
+            var count = 0;
+            var isActive = true;
+            var stateEl = document.getElementById('attendanceIdle');
+            var watchingEl = document.getElementById('attendanceWatching');
+            var recordedEl = document.getElementById('attendanceRecorded');
+            var countEl = document.getElementById('heartbeatCount');
+
+            // Check initial attendance status
+            fetch('/api/attendance/status/' + lectureId)
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.recorded) {
+                        stateEl.style.display = 'none';
+                        recordedEl.style.display = '';
+                        return;
+                    }
+                    if (data.status === 'EXCUSED') {
+                        stateEl.style.display = 'none';
+                        document.getElementById('excuseSubmitted').style.display = 'block';
+                        return;
+                    }
+                    stateEl.style.display = 'none';
+                    watchingEl.style.display = '';
+                    startHeartbeat();
+                })
+                .catch(function() {
+                    stateEl.style.display = 'none';
+                    document.getElementById('excuseBtn').style.display = 'block';
+                });
+
+            function sendHeartbeat() {
+                if (!isActive) return;
+                fetch('/api/attendance/heartbeat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'lectureId=' + lectureId
+                }).then(function(r) { return r.json(); })
+                  .then(function(data) {
+                      count++;
+                      countEl.textContent = count * 30;
+                      if (data.recorded) {
+                          watchingEl.style.display = 'none';
+                          recordedEl.style.display = '';
+                      }
+                  });
+            }
+
+            function startHeartbeat() {
+                setInterval(sendHeartbeat, INTERVAL_MS);
+            }
+
+            // Pause when tab is hidden
+            document.addEventListener('visibilitychange', function() {
+                isActive = !document.hidden;
+            });
+        })();
+    </script>
+</body>
+</html>

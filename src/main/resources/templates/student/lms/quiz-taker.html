@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('LMS Classroom - Quiz Portal')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Quiz Arena')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4">
+                <a th:href="@{/student/lms/course/{id}(id=${subject.id})}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Classroom
+                </a>
+            </div>
+
+            <!-- Messages Section -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${successMessage}">Success message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Quiz Score Screen (If Already Completed) -->
+                    <div class="card border-0 shadow-sm p-5 bg-white text-center" th:if="${completed}">
+                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px;">
+                            <i class="fas fa-check fa-2x"></i>
+                        </div>
+                        <h3 class="text-dark font-weight-bold mb-2">Quiz Completed!</h3>
+                        <p class="text-secondary mb-4">Your quiz answers have been evaluated automatically in real-time by the LMS grading engine.</p>
+                        
+                        <div class="p-4 rounded mx-auto mb-4" style="background-color: var(--body-bg); max-width: 300px; border: 1px solid var(--table-border);">
+                            <span class="text-secondary small d-block">Your Obtained Score</span>
+                            <span class="font-weight-bold text-success h2" th:text="${score != null ? score : '0.0'}">5.0</span>
+                        </div>
+
+                        <!-- Per-Question Breakdown -->
+                        <div class="mt-4 text-start" th:if="${#lists.isEmpty(quizBreakdown) == false}">
+                            <h5 class="fw-bold mb-3">Per-Question Breakdown</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Question</th>
+                                            <th>Your Answer</th>
+                                            <th>Correct Answer</th>
+                                            <th>Marks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="row, stat : ${quizBreakdown}" th:classappend="${row.isCorrect} ? 'table-success' : 'table-danger'">
+                                            <td th:text="${stat.index + 1}">1</td>
+                                            <td th:text="${row.question}">Question text</td>
+                                            <td th:text="${row.selectedOption ?: 'No Answer'}">A</td>
+                                            <td th:text="${row.correctOption}">A</td>
+                                            <td th:text="${row.marksObtained}">1.0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <a th:href="@{/student/lms/course/{id}(id=${subject.id})}" class="btn btn-primary px-4">
+                            Return to Classroom
+                        </a>
+                    </div>
+
+                    <!-- Active Test Taker Form (If Started) -->
+                    <div class="card border-0 shadow-sm p-4 bg-white" th:unless="${completed}">
+                        <div class="p-3 rounded mb-4 text-white" style="background: var(--student-welcome-gradient);">
+                            <h5 class="mb-1 font-weight-bold">Quiz Active Session</h5>
+                            <small class="text-white-50">Answer all questions carefully. There is no backtrack lock; take your time before clicking Submit.</small>
+                        </div>
+
+                        <form th:action="@{/student/lms/course/{subId}/quiz/{qzId}/submit(subId=${subject.id}, qzId=${quizId})}" method="post">
+                            <!-- Question Cards -->
+                            <div class="card border mb-4 p-4" th:each="q, stat : ${questions}">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h6 class="text-dark font-weight-bold mb-0" th:text="${'Question ' + (stat.index + 1) + ': ' + q.questionText}">Is Java object oriented?</h6>
+                                    <span class="badge bg-secondary" th:text="${q.marks + ' Marks'}">1.0 Marks</span>
+                                </div>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" th:name="${'question_' + q.id}" th:id="${'q_' + q.id + '_A'}" value="A" required>
+                                    <label class="form-check-label text-secondary" th:for="${'q_' + q.id + '_A'}" th:text="${'A) ' + q.optionA}">Option A</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" th:name="${'question_' + q.id}" th:id="${'q_' + q.id + '_B'}" value="B">
+                                    <label class="form-check-label text-secondary" th:for="${'q_' + q.id + '_B'}" th:text="${'B) ' + q.optionB}">Option B</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" th:name="${'question_' + q.id}" th:id="${'q_' + q.id + '_C'}" value="C">
+                                    <label class="form-check-label text-secondary" th:for="${'q_' + q.id + '_C'}" th:text="${'C) ' + q.optionC}">Option C</label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" th:name="${'question_' + q.id}" th:id="${'q_' + q.id + '_D'}" value="D">
+                                    <label class="form-check-label text-secondary" th:for="${'q_' + q.id + '_D'}" th:text="${'D) ' + q.optionD}">Option D</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 font-weight-bold">
+                                <i class="fas fa-check me-2"></i>Submit Quiz Answers
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

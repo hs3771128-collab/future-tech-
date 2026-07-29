@@ -65,6 +65,11 @@ public class CanteenViewController {
         }
     }
 
+    @GetMapping("/dashboard")
+    public String canteenDashboard() {
+        return "canteen/dashboard";
+    }
+
     @GetMapping("/orders")
     public String canteenOrders(Model model, Authentication authentication) {
         try {

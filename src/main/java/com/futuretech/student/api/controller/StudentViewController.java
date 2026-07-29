@@ -94,6 +94,13 @@ public class StudentViewController {
         metrics.put("credits", student.getCompletedCredits());
         metrics.put("currentSemester", student.getEntrySemester() != null ? student.getEntrySemester() : "N/A");
 
+        int hour = java.time.LocalTime.now().getHour();
+        String greeting;
+        if (hour < 12) greeting = "morning";
+        else if (hour < 17) greeting = "afternoon";
+        else greeting = "evening";
+        metrics.put("greeting", greeting);
+
         // Fetch Real Enrollment Data
         List<Enrollment> enrollments = academicsService.getEnrollmentsByStudent(student.getId());
         Enrollment latestEnrollment = enrollments.stream()
@@ -113,6 +120,16 @@ public class StudentViewController {
                 .map(i -> i.getTotalAmount().subtract(i.getPaidAmount()))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         metrics.put("feesPending", pending);
+
+        // Check if next semester registration is available
+        Integer currentSem = student.getCurrentSemester();
+        boolean hasNextSemPending = false;
+        if (currentSem != null && currentSem > 0) {
+            hasNextSemPending = enrollments.stream()
+                .anyMatch(e -> e.getEntrySemester() != null && e.getEntrySemester().equals(currentSem)
+                    && e.getStatus() == com.futuretech.academics.domain.enums.EnrollmentStatus.INITIATED);
+        }
+        metrics.put("nextSemesterAvailable", hasNextSemPending);
 
         model.addAttribute("student", student);
         model.addAttribute("metrics", metrics);
@@ -259,14 +276,8 @@ public class StudentViewController {
 
     @GetMapping("/payment-submission")
     @PreAuthorize("hasRole('STUDENT')")
-    public String studentPaymentSubmission(Model model, Authentication authentication) {
-        Optional<Student> studentOpt = resolveCurrentStudent(authentication);
-        if (studentOpt.isEmpty()) {
-            return "redirect:/student/profile?new=true";
-        }
-
-        model.addAttribute("student", studentOpt.get());
-        return "student/payment-submission";
+    public String studentPaymentSubmission() {
+        return "redirect:/student/my-enrollments";
     }
 
     @GetMapping("/fees")

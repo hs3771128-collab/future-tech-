@@ -1,28 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orders - Future Tech University</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <div class="container mt-5">
-        <div class="card shadow">
-            <div class="card-header bg-warning d-flex justify-content-between align-items-center">
-                <h4>My Orders</h4>
+<head th:replace="~{layout :: head('My Orders')}">
+<body>
+<div th:replace="~{layout :: student-sidebar('canteen')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('My Orders')}"></div>
+    <div class="container-fluid py-3">
+        <div class="breadcrumb-bar">
+            <a th:href="@{/student/dashboard}"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right breadcrumb-sep"></i>
+            <span class="breadcrumb-current">My Orders</span>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <div>
-                    <a th:href="@{/canteen/menu}" class="btn btn-success btn-sm">View Menu</a>
-                    <a th:href="@{/}" class="btn btn-secondary btn-sm">Back to Home</a>
-                </div>
-            </div>
-            <div class="card-body">
-                <div id="alertMessage" class="alert" style="display: none;"></div>
-                
-                <!-- Status Filter -->
-                <div class="mb-4">
-                    <label class="form-label fw-bold">Filter by Status:</label>
-                    <select id="statusFilter" class="form-select w-auto d-inline-block">
+                    <label class="fw-bold mb-0">Filter by Status:</label>
+                    <select id="statusFilter" class="form-select w-auto d-inline-block ms-2" aria-label="Filter orders by status">
                         <option value="">All Orders</option>
                         <option value="PENDING">Pending</option>
                         <option value="PAID">Paid</option>
@@ -32,252 +26,227 @@
                         <option value="CANCELLED">Cancelled</option>
                     </select>
                 </div>
-
+                <a th:href="@{/canteen/menu}" class="btn btn-primary-custom btn-sm"><i class="fas fa-utensils" aria-hidden="true"></i> View Menu</a>
+            </div>
+            <div class="card-body">
+                <!-- Empty state -->
+                <div id="emptyState" class="text-center py-5" style="display:none;">
+                    <i class="fas fa-shopping-bag fa-4x text-muted mb-3" aria-hidden="true"></i>
+                    <h5 class="text-muted">No orders found</h5>
+                    <p class="text-muted">Place your first order from the canteen menu.</p>
+                    <a th:href="@{/canteen/menu}" class="btn btn-primary-custom"><i class="fas fa-utensils" aria-hidden="true"></i> Browse Menu</a>
+                </div>
                 <!-- Orders List -->
                 <div id="ordersList">
-                    <!-- Orders will be loaded here -->
-                </div>
-
-                <!-- Order Details Modal -->
-                <div class="modal fade" id="orderModal" tabindex="-1">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header bg-warning">
-                                <h5 class="modal-title">Order Details</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body" id="orderDetails">
-                                <!-- Order details will be loaded here -->
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                <button type="button" id="markPaidBtn" class="btn btn-success" style="display: none;">Mark as Paid</button>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-2x text-muted" aria-hidden="true"></i><p class="mt-2 text-muted">Loading orders...</p></div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script th:inline="javascript">
-        let orders = [];
-        let selectedOrder = null;
-        const studentId = /*[[${studentId}]]*/ null;
+<!-- Order Details Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderModalLabel">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="orderDetails">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="markPaidBtn" class="btn btn-primary-custom" style="display:none;">Mark as Paid</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-        // Fetch orders on load
-        document.addEventListener('DOMContentLoaded', async function() {
-            if (!studentId) {
-                showAlert('warning', 'No student profile linked with this account yet.');
-                renderOrders([]);
-                return;
-            }
-            await loadOrders();
-        });
-
-        async function loadOrders(status = '') {
-            try {
-                const url = `/api/canteen/orders/student/${studentId}`;
-                const response = await fetch(url);
-                const result = await response.json();
-                
-                if (response.ok) {
-                    orders = result.data || [];
-                    const filtered = status ? orders.filter(order => order.status === status) : orders;
-                    renderOrders(filtered);
-                } else {
-                    showAlert('error', result.message || 'Failed to load orders');
-                }
-            } catch (error) {
-                showAlert('error', 'An error occurred while loading orders');
-            }
-        }
-
-        function renderOrders(ordersData) {
-            const list = document.getElementById('ordersList');
-            
-            if (ordersData.length === 0) {
-                list.innerHTML = '<div class="text-center text-muted py-5"><h5>No orders found.</h5></div>';
-                return;
-            }
-
-            let html = '';
-            ordersData.forEach(order => {
-                const statusClass = getStatusClass(order.status);
-                const formattedDate = new Date(order.createdAt).toLocaleString();
-                
-                html += `
-                    <div class="card mb-3">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <h5 class="card-title">Order #${order.id.toString().substring(0, 8)}</h5>
-                                    <p class="card-text mb-1"><strong>Date:</strong> ${formattedDate}</p>
-                                    <p class="card-text mb-1"><strong>Type:</strong> ${formatOrderType(order.orderType)}</p>
-                                    <p class="card-text mb-1"><strong>Payment Mode:</strong> ${formatPaymentMode(order.paymentMode)}</p>
-                                    <p class="card-text mb-1"><strong>Total:</strong> $${parseFloat(order.totalAmount).toFixed(2)}</p>
-                                    ${order.deliveryAddress ? `<p class="card-text mb-1"><strong>Delivery Address:</strong> ${order.deliveryAddress}</p>` : ''}
-                                </div>
-                                <div class="col-md-4 text-end">
-                                    <span class="badge ${statusClass} fs-6">${order.status}</span>
-                                    <br><br>
-                                    <button class="btn btn-info btn-sm view-order-btn" data-id="${order.id}">View Details</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            list.innerHTML = html;
-
-            // Add event listeners to view buttons
-            document.querySelectorAll('.view-order-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const orderId = this.getAttribute('data-id');
-                    viewOrderDetails(orderId);
-                });
-            });
-        }
-
-        function getStatusClass(status) {
-            switch(status) {
-                case 'PENDING': return 'bg-warning';
-                case 'PAID': return 'bg-success';
-                case 'PREPARING': return 'bg-info';
-                case 'READY': return 'bg-primary';
-                case 'COMPLETED': return 'bg-secondary';
-                case 'CANCELLED': return 'bg-danger';
-                default: return 'bg-secondary';
-            }
-        }
-
-        function formatOrderType(type) {
-            switch(type) {
-                case 'DINE_IN': return 'Dine In';
-                case 'TAKEAWAY': return 'Takeaway';
-                case 'DELIVERY': return 'Delivery';
-                default: return type;
-            }
-        }
-
-        function formatPaymentMode(mode) {
-            switch(mode) {
-                case 'CASH': return 'Cash';
-                case 'CARD': return 'Card';
-                case 'DIGITAL_WALLET': return 'Digital Wallet';
-                default: return mode;
-            }
-        }
-
-        async function viewOrderDetails(orderId) {
-            try {
-                const response = await fetch(`/api/canteen/orders/${orderId}`);
-                const result = await response.json();
-                
-                if (response.ok) {
-                    selectedOrder = result.data;
-                    renderOrderDetails(selectedOrder);
-                    const modal = new bootstrap.Modal(document.getElementById('orderModal'));
-                    modal.show();
-                } else {
-                    showAlert('error', result.message || 'Failed to load order details');
-                }
-            } catch (error) {
-                showAlert('error', 'An error occurred while loading order details');
-            }
-        }
-
-        function renderOrderDetails(order) {
-            const detailsDiv = document.getElementById('orderDetails');
-            const formattedDate = new Date(order.createdAt).toLocaleString();
-            const formattedUpdateDate = order.updatedAt ? new Date(order.updatedAt).toLocaleString() : 'N/A';
-            
-            let html = `
-                <div class="row">
-                    <div class="col-md-6">
-                        <p><strong>Order ID:</strong> ${order.id}</p>
-                        <p><strong>Student ID:</strong> ${order.studentId}</p>
-                        <p><strong>Created At:</strong> ${formattedDate}</p>
-                        <p><strong>Updated At:</strong> ${formattedUpdateDate}</p>
-                    </div>
-                    <div class="col-md-6">
-                        <p><strong>Order Type:</strong> ${formatOrderType(order.orderType)}</p>
-                        <p><strong>Payment Mode:</strong> ${formatPaymentMode(order.paymentMode)}</p>
-                        <p><strong>Total Amount:</strong> $${parseFloat(order.totalAmount).toFixed(2)}</p>
-                        <p><strong>Status:</strong> <span class="badge ${getStatusClass(order.status)}">${order.status}</span></p>
-                    </div>
+<!-- Payment Reference Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <form id="paymentForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalLabel">Payment Reference</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                ${order.deliveryAddress ? `<p><strong>Delivery Address:</strong> ${order.deliveryAddress}</p>` : ''}
-                ${order.paymentReference ? `<p><strong>Payment Reference:</strong> ${order.paymentReference}</p>` : ''}
-                <hr>
-                <h6>Menu Items (${order.menuItemIds.length}):</h6>
-                <ul class="list-group">
-            `;
-            
-            order.menuItemIds.forEach(itemId => {
-                html += `<li class="list-group-item">Item ID: ${itemId}</li>`;
-            });
-            
-            html += `</ul>`;
-            
-            detailsDiv.innerHTML = html;
+                <div class="modal-body">
+                    <label for="paymentRef" class="form-label">Enter payment reference:</label>
+                    <input type="text" id="paymentRef" class="form-control" required placeholder="e.g. TRANS-001">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="submitPayment()">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
-            // Show/hide mark as paid button based on status
-            const markPaidBtn = document.getElementById('markPaidBtn');
-            if (order.status === 'PENDING') {
-                markPaidBtn.style.display = 'inline-block';
-            } else {
-                markPaidBtn.style.display = 'none';
-            }
+<div th:replace="~{layout :: footer-scripts}"></div>
+<script th:inline="javascript">
+    var orders = [];
+    var selectedOrder = null;
+    var studentId = /*[[${studentId}]]*/ null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!studentId) {
+            document.getElementById('emptyState').querySelector('h5').textContent = 'No student profile linked';
+            document.getElementById('emptyState').querySelector('p').textContent = 'Link a student profile to your account first.';
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('ordersList').innerHTML = '';
+            return;
         }
-
-        // Status filter handler
         document.getElementById('statusFilter').addEventListener('change', function() {
             loadOrders(this.value);
         });
+        loadOrders();
+    });
 
-        // Mark as paid button handler
-        document.getElementById('markPaidBtn').addEventListener('click', async function() {
-            if (!selectedOrder) return;
-
-            const paymentReference = prompt('Enter payment reference:');
-            if (!paymentReference) return;
-
-            try {
-                const response = await fetch(`/api/canteen/orders/${selectedOrder.id}/payment`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ paymentReference: paymentReference })
-                });
-                
-                const result = await response.json();
-                
-                if (response.ok) {
-                    showAlert('success', 'Payment marked successfully!');
-                    bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
-                    loadOrders(document.getElementById('statusFilter').value);
-                } else {
-                    showAlert('error', result.message || 'Failed to mark payment');
-                }
-            } catch (error) {
-                showAlert('error', 'An error occurred while marking payment');
+    async function loadOrders(status) {
+        try {
+            var url = '/api/canteen/orders/student/' + studentId;
+            var resp = await fetch(url);
+            var result = await resp.json();
+            if (resp.ok) {
+                orders = result.data || [];
+                var filtered = status ? orders.filter(function(o) { return o.status === status; }) : orders;
+                renderOrders(filtered);
+            } else {
+                showToast(result.message || 'Failed to load orders', 'error');
             }
-        });
-
-        function showAlert(type, message) {
-            const alertDiv = document.getElementById('alertMessage');
-            alertDiv.textContent = message;
-            alertDiv.className = `alert alert-${type}`;
-            alertDiv.style.display = 'block';
-            
-            setTimeout(() => {
-                alertDiv.style.display = 'none';
-            }, 5000);
+        } catch (e) {
+            showToast('An error occurred while loading orders', 'error');
         }
-    </script>
+    }
+
+    function renderOrders(data) {
+        var list = document.getElementById('ordersList');
+        var empty = document.getElementById('emptyState');
+        if (!data || data.length === 0) {
+            list.innerHTML = '';
+            empty.style.display = 'block';
+            return;
+        }
+        empty.style.display = 'none';
+        var h = '';
+        data.forEach(function(order) {
+            var sc = getStatusClass(order.status);
+            var fd = new Date(order.createdAt).toLocaleString();
+            h += '<div class="card mb-3"><div class="card-body"><div class="row"><div class="col-md-8">' +
+                '<h5 class="card-title">Order #' + (order.id || '').toString().substring(0, 8) + '</h5>' +
+                '<p class="card-text mb-1"><strong>Date:</strong> ' + fd + '</p>' +
+                '<p class="card-text mb-1"><strong>Type:</strong> ' + formatOrderType(order.orderType) + '</p>' +
+                '<p class="card-text mb-1"><strong>Payment:</strong> ' + formatPaymentMode(order.paymentMode) + '</p>' +
+                '<p class="card-text mb-1"><strong>Total:</strong> PKR ' + parseFloat(order.totalAmount || 0).toLocaleString() + '</p>' +
+                (order.deliveryAddress ? '<p class="card-text mb-1"><strong>Delivery:</strong> ' + order.deliveryAddress + '</p>' : '') +
+                '</div><div class="col-md-4 text-end"><span class="badge ' + sc + ' fs-6">' + (order.status || '') + '</span><br><br>' +
+                '<button class="btn btn-primary-custom btn-sm" onclick="viewOrderDetails(\'' + order.id + '\')"><i class="fas fa-eye" aria-hidden="true"></i> View Details</button>' +
+                '</div></div></div></div>';
+        });
+        list.innerHTML = h;
+    }
+
+    function getStatusClass(status) {
+        switch(status) {
+            case 'PENDING': return 'badge badge-pending';
+            case 'PAID': case 'COMPLETED': return 'badge badge-paid';
+            case 'PREPARING': case 'READY': return 'badge badge-active';
+            case 'CANCELLED': return 'badge badge-inactive';
+            default: return 'badge badge-secondary';
+        }
+    }
+
+    function formatOrderType(type) {
+        switch(type) {
+            case 'DINE_IN': return 'Dine In';
+            case 'TAKEAWAY': return 'Takeaway';
+            case 'DELIVERY': return 'Delivery';
+            default: return type || 'N/A';
+        }
+    }
+
+    function formatPaymentMode(mode) {
+        switch(mode) {
+            case 'CASH': return 'Cash';
+            case 'CARD': return 'Card';
+            case 'DIGITAL_WALLET': return 'Digital Wallet';
+            default: return mode || 'N/A';
+        }
+    }
+
+    async function viewOrderDetails(orderId) {
+        try {
+            var resp = await fetch('/api/canteen/orders/' + orderId);
+            var result = await resp.json();
+            if (resp.ok) {
+                selectedOrder = result.data;
+                renderOrderDetails(selectedOrder);
+                new bootstrap.Modal(document.getElementById('orderModal')).show();
+            } else {
+                showToast(result.message || 'Failed to load order details', 'error');
+            }
+        } catch (e) {
+            showToast('An error occurred while loading order details', 'error');
+        }
+    }
+
+    function renderOrderDetails(order) {
+        var d = document.getElementById('orderDetails');
+        var fd = new Date(order.createdAt).toLocaleString();
+        var ud = order.updatedAt ? new Date(order.updatedAt).toLocaleString() : 'N/A';
+        var h = '<div class="row"><div class="col-md-6">' +
+            '<p><strong>Order ID:</strong> ' + (order.id || '') + '</p>' +
+            '<p><strong>Created:</strong> ' + fd + '</p>' +
+            '<p><strong>Updated:</strong> ' + ud + '</p>' +
+            '</div><div class="col-md-6">' +
+            '<p><strong>Type:</strong> ' + formatOrderType(order.orderType) + '</p>' +
+            '<p><strong>Payment:</strong> ' + formatPaymentMode(order.paymentMode) + '</p>' +
+            '<p><strong>Total:</strong> PKR ' + parseFloat(order.totalAmount || 0).toLocaleString() + '</p>' +
+            '<p><strong>Status:</strong> <span class="badge ' + getStatusClass(order.status) + '">' + (order.status || '') + '</span></p>' +
+            '</div></div>' +
+            (order.deliveryAddress ? '<p><strong>Delivery Address:</strong> ' + order.deliveryAddress + '</p>' : '') +
+            (order.paymentReference ? '<p><strong>Payment Reference:</strong> ' + order.paymentReference + '</p>' : '') +
+            '<hr><h6>Menu Items (' + (order.menuItemIds || []).length + '):</h6><ul class="list-group">';
+        (order.menuItemIds || []).forEach(function(id) {
+            h += '<li class="list-group-item">Item ID: ' + id + '</li>';
+        });
+        h += '</ul>';
+        d.innerHTML = h;
+        var btn = document.getElementById('markPaidBtn');
+        btn.style.display = (order.status === 'PENDING') ? 'inline-block' : 'none';
+    }
+
+    // Mark as paid - opens reference modal instead of prompt
+    document.getElementById('markPaidBtn').addEventListener('click', function() {
+        new bootstrap.Modal(document.getElementById('paymentModal')).show();
+    });
+
+    async function submitPayment() {
+        var ref = document.getElementById('paymentRef').value.trim();
+        if (!ref) { showToast('Please enter a payment reference', 'error'); return; }
+        if (!selectedOrder) return;
+        try {
+            var resp = await fetch('/api/canteen/orders/' + selectedOrder.id + '/payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ paymentReference: ref })
+            });
+            var result = await resp.json();
+            if (resp.ok) {
+                showToast('Payment marked successfully!', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
+                loadOrders(document.getElementById('statusFilter').value);
+            } else {
+                showToast(result.message || 'Failed to mark payment', 'error');
+            }
+        } catch (e) {
+            showToast('An error occurred', 'error');
+        }
+    }
+</script>
 </body>
 </html>

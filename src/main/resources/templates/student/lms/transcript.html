@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Academic Transcript')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Academic Transcript')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+                <a th:href="@{/student/lms/dashboard}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Dashboard
+                </a>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>Print / PDF
+                </button>
+            </div>
+
+            <!-- Student Info Header -->
+            <div class="card border-0 shadow-sm p-4 bg-white mb-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-dark font-weight-bold mb-3" th:text="${student.fullName}">Student Name</h5>
+                        <p class="mb-1 text-muted small">
+                            <span class="fw-bold">Roll No:</span> <span th:text="${student.rollNumber}">CS-001</span>
+                        </p>
+                        <p class="mb-1 text-muted small">
+                            <span class="fw-bold">Email:</span> <span th:text="${student.email}">student@example.com</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-1 text-muted small">
+                            <span class="fw-bold">Current Semester:</span>
+                            <span class="badge bg-primary" th:text="${student.entrySemester != null ? student.entrySemester : 'N/A'}">3</span>
+                        </p>
+                        <p class="mb-1 text-muted small">
+                            <span class="fw-bold">Cumulative GPA:</span>
+                            <span class="badge bg-success fs-6" th:text="${transcript.cumulativeGpa}">3.50</span>
+                        </p>
+                        <p class="mb-1 text-muted small">
+                            <span class="fw-bold">Total Credits Earned:</span>
+                            <span th:text="${transcript.totalCreditsEarned + ' / ' + transcript.totalCreditsAttempted}">45/50</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Per-Semester Breakdowns -->
+            <div th:if="${#maps.isEmpty(transcript.semesterSubjects)}" class="text-center py-5">
+                <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                <p class="text-muted">No transcript records available yet. Complete a semester to generate your transcript.</p>
+            </div>
+
+            <div th:each="semEntry : ${transcript.semesterSubjects.entrySet()}" th:with="semNum=${semEntry.key}, subjects=${semEntry.value}">
+                <div class="card border-0 shadow-sm p-4 bg-white mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-book-open me-2 text-primary"></i>Semester <span th:text="${semNum}">1</span>
+                        </h5>
+                        <div th:if="${#maps.containsKey(transcript.semesterGpas, semNum)}" th:with="sg=${#maps.get(transcript.semesterGpas, semNum)}">
+                            <span class="badge bg-info me-1">
+                                GPA: <span th:text="${sg.semesterGpa}">3.5</span>
+                            </span>
+                            <span class="badge bg-secondary">
+                                Credits: <span th:text="${sg.totalCreditsEarned + '/' + sg.totalCreditsAttempted}">15/15</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Credit Hours</th>
+                                    <th>Total %</th>
+                                    <th>Grade</th>
+                                    <th>GPA Points</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="sub, stat : ${subjects}">
+                                    <td th:text="${stat.index + 1}">1</td>
+                                    <td class="text-muted" th:text="${sub.subjectCode}">CS-101</td>
+                                    <td class="fw-bold" th:text="${sub.subjectName}">Programming</td>
+                                    <td th:text="${sub.creditHours}">3</td>
+                                    <td th:text="${sub.percentage}">85</td>
+                                    <td><span class="badge" th:classappend="${sub.letterGrade == 'F' ? 'bg-danger' : 'bg-success'}" th:text="${sub.letterGrade}">A</span></td>
+                                    <td th:text="${sub.gpaPoints}">4.0</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${sub.status == 'PASSED' ? 'bg-success' : 'bg-danger'}" th:text="${sub.status}">PASSED</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

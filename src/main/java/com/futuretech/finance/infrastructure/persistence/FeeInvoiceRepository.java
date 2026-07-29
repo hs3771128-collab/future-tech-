@@ -15,4 +15,6 @@ public interface FeeInvoiceRepository extends JpaRepository<FeeInvoice, UUID> {
     List<FeeInvoice> findByPaymentStatus(String paymentStatus);
 
     List<FeeInvoice> findByEnrollmentId(UUID enrollmentId);
+    List<FeeInvoice> findByStudentIdAndSemesterNumber(UUID studentId, Integer semesterNumber);
+    long countByInvoiceNumberStartingWith(String prefix);
 }

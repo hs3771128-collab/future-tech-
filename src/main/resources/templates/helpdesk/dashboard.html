@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Help Desk Dashboard')}"></head>
+<body>
+<div th:replace="~{layout :: helpdesk-sidebar('dashboard')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('Help Desk Dashboard')}"></div>
+    <div class="container-fluid py-3">
+        <div class="su-container">
+            <div class="su-summary-row">
+                <div class="su-summary-card su-summary-open">
+                    <div class="su-summary-icon"><i class="fas fa-inbox"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">Open</span>
+                        <span class="su-summary-value" th:text="${data.openCount}">0</span>
+                    </div>
+                </div>
+                <div class="su-summary-card su-summary-assigned">
+                    <div class="su-summary-icon"><i class="fas fa-user-check"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">Assigned</span>
+                        <span class="su-summary-value" th:text="${data.assignedCount}">0</span>
+                    </div>
+                </div>
+                <div class="su-summary-card su-summary-progress">
+                    <div class="su-summary-icon"><i class="fas fa-spinner"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">In Progress</span>
+                        <span class="su-summary-value" th:text="${data.inProgressCount}">0</span>
+                    </div>
+                </div>
+                <div class="su-summary-card su-summary-waiting">
+                    <div class="su-summary-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">Waiting</span>
+                        <span class="su-summary-value" th:text="${data.waitingCount}">0</span>
+                    </div>
+                </div>
+                <div class="su-summary-card su-summary-active">
+                    <div class="su-summary-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">Total Active</span>
+                        <span class="su-summary-value" th:text="${data.totalActive}">0</span>
+                    </div>
+                </div>
+                <div class="su-summary-card su-summary-resolved">
+                    <div class="su-summary-icon"><i class="fas fa-check-double"></i></div>
+                    <div class="su-summary-body">
+                        <span class="su-summary-label">Resolved</span>
+                        <span class="su-summary-value" th:text="${data.totalResolved}">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="su-card su-quick-links">
+                <div class="su-card-header"><i class="fas fa-link"></i> Quick Actions</div>
+                <div class="su-card-body su-quick-links-grid">
+                    <a th:href="@{/helpdesk/tickets}" class="su-quick-link">
+                        <i class="fas fa-list"></i> View All Tickets
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

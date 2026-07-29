@@ -1,0 +1,735 @@
+/* ============================================
+   PERFORMANCE REPORT — Professional student grade dashboard
+   Uses tokens from theme.css exclusively.
+   ============================================ */
+
+.pr-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* ==================== STUDENT BANNER ==================== */
+.pr-banner {
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    padding: 2rem 2.5rem;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    box-shadow: 0 8px 32px rgba(79, 70, 229, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.pr-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+}
+
+.pr-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.pr-banner-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.pr-banner-info h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.pr-banner-info p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.pr-banner-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.pr-banner-stat {
+    text-align: center;
+}
+
+.pr-banner-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pr-banner-stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+    margin-top: 0.25rem;
+}
+
+.pr-banner-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== ACTIONS BAR ==================== */
+.pr-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.pr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pr-btn-primary {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: var(--shadow-primary);
+}
+
+.pr-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary-lg);
+    color: #fff;
+}
+
+.pr-btn-outline {
+    background: var(--surface-card);
+    color: var(--gray-600);
+    border: 1.5px solid var(--gray-200);
+}
+
+.pr-btn-outline:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* ==================== SUBJECT CARD ==================== */
+.pr-subject-card {
+    background: var(--surface-card);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.pr-subject-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.pr-subject-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pr-subject-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.pr-subject-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.pr-subject-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 0;
+}
+
+.pr-subject-meta {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pr-subject-meta i {
+    font-size: 0.65rem;
+}
+
+.pr-subject-grade {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.pr-grade-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-lg);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pr-grade-badge .grade-letter {
+    font-size: 1.25rem;
+}
+
+.pr-grade-badge .grade-gpa {
+    font-size: 0.6rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.pr-grade-passed {
+    background: var(--color-success-light);
+    color: var(--color-success-dark);
+}
+
+.pr-grade-failed {
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+}
+
+.pr-grade-unknown {
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+.pr-subject-body {
+    padding: 1.25rem 1.75rem 1.75rem;
+}
+
+/* ==================== METRIC ROW ==================== */
+.pr-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.pr-metric-box {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pr-metric-box-att {
+    background: var(--gray-50);
+}
+
+.pr-metric-box-grade {
+    background: var(--gray-50);
+}
+
+.pr-metric-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.pr-metric-icon-att {
+    background: var(--color-info-light);
+    color: var(--color-info);
+}
+
+.pr-metric-icon-grade {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.pr-metric-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.pr-metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.pr-metric-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pr-metric-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+}
+
+.pr-metric-badge-ok {
+    background: var(--color-success-light);
+    color: var(--color-success-dark);
+}
+
+.pr-metric-badge-risk {
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+}
+
+.pr-metric-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.pr-metric-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--gray-800);
+}
+
+.pr-metric-sub {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+.pr-metric-bar {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--gray-200);
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.pr-metric-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.pr-metric-bar-fill-ok {
+    background: var(--color-success);
+}
+
+.pr-metric-bar-fill-warn {
+    background: var(--color-warning);
+}
+
+.pr-metric-bar-fill-risk {
+    background: var(--color-danger);
+}
+
+/* Grade detail in metric box */
+.pr-grade-detail {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.pr-grade-detail span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pr-grade-detail strong {
+    color: var(--gray-700);
+}
+
+/* ==================== COMPONENT SCORES TABLE ==================== */
+.pr-section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pr-section-title i {
+    font-size: 0.7rem;
+}
+
+.pr-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+}
+
+.pr-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.pr-table thead th {
+    padding: 0.625rem 1rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--gray-50);
+    border-bottom: 2px solid var(--gray-200);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pr-table tbody td {
+    padding: 0.625rem 1rem;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+
+.pr-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pr-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.pr-comp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.pr-comp-quiz { background: #fef3c7; color: #92400e; }
+.pr-comp-assignment { background: #dbeafe; color: #1e40af; }
+.pr-comp-mid { background: #eef2ff; color: #3730a3; }
+.pr-comp-final { background: #fef2f2; color: #991b1b; }
+
+.pr-score-pass { color: var(--color-success-dark); font-weight: 600; }
+.pr-score-fail { color: var(--color-danger-dark); }
+
+.pr-status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pr-status-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.pr-status-evaluated::before { background: var(--color-success); }
+.pr-status-submitted::before { background: var(--color-info); }
+.pr-status-progress::before { background: var(--color-warning); }
+.pr-status-na::before { background: var(--gray-300); }
+
+/* ==================== BREAKDOWN BAR ==================== */
+.pr-breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+}
+
+.pr-breakdown-passed {
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.pr-breakdown-failed {
+    background: rgba(239, 68, 68, 0.06);
+}
+
+.pr-breakdown-item {
+    text-align: center;
+}
+
+.pr-breakdown-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.pr-breakdown-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gray-800);
+}
+
+/* ==================== EMPTY STATE ==================== */
+.pr-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.pr-empty i {
+    font-size: 3.5rem;
+    color: var(--gray-300);
+    margin-bottom: 1rem;
+}
+
+.pr-empty h4 {
+    margin: 0 0 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--gray-600);
+}
+
+.pr-empty p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--gray-400);
+}
+
+/* ==================== ERROR ==================== */
+.pr-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.pr-error i {
+    font-size: 1rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+/* ==================== OVERALL GPA ==================== */
+.pr-gpa-section {
+    background: var(--surface-card);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.pr-gpa-ring {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.pr-gpa-ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.pr-gpa-ring svg circle {
+    fill: none;
+    stroke-width: 5;
+}
+
+.pr-gpa-ring-bg {
+    stroke: var(--gray-200);
+}
+
+.pr-gpa-ring-fill {
+    stroke: var(--brand-primary);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s ease;
+}
+
+.pr-gpa-ring-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--gray-800);
+    z-index: 1;
+}
+
+.pr-gpa-info {
+    flex: 1;
+}
+
+.pr-gpa-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pr-gpa-detail {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-top: 0.125rem;
+}
+
+.pr-gpa-detail strong {
+    color: var(--gray-700);
+}
+
+/* ==================== PRINT ==================== */
+@media print {
+    .sidebar, .page-header, .pr-actions, .sidebar-overlay, .sidebar-toggle {
+        display: none !important;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    .pr-banner {
+        background: #1e293b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+    }
+    .pr-subject-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    .pr-metric-box-att,
+    .pr-metric-box-grade,
+    .pr-breakdown-passed,
+    .pr-breakdown-failed,
+    .pr-table thead th,
+    .pr-comp-quiz, .pr-comp-assignment, .pr-comp-mid, .pr-comp-final,
+    .pr-metric-badge-ok, .pr-metric-badge-risk,
+    .pr-grade-passed, .pr-grade-failed {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .pr-table-wrap {
+        border: 1px solid #ddd;
+    }
+    .pr-container {
+        gap: 1.25rem;
+    }
+    .pr-gpa-section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .pr-banner { padding: 1.5rem; }
+    .pr-banner-right { gap: 1.25rem; }
+    .pr-breakdown { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .pr-banner { flex-direction: column; align-items: flex-start; padding: 1.25rem; }
+    .pr-banner-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .pr-banner-divider:not(:last-of-type) { display: none; }
+    .pr-banner-stat-value { font-size: 1.15rem; }
+    .pr-metrics { grid-template-columns: 1fr; }
+    .pr-subject-header { padding: 1.25rem 1.25rem 0.75rem; }
+    .pr-subject-body { padding: 1rem 1.25rem 1.25rem; }
+    .pr-breakdown { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .pr-gpa-section { padding: 1rem 1.25rem; }
+    .pr-actions { justify-content: stretch; }
+    .pr-actions .pr-btn { flex: 1; justify-content: center; }
+}
+
+@media (max-width: 576px) {
+    .pr-subject-grade { width: 100%; justify-content: flex-start; }
+    .pr-grade-badge { width: 44px; height: 44px; }
+    .pr-grade-badge .grade-letter { font-size: 1rem; }
+}

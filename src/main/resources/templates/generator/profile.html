@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lead Generator - Profile')}"></head>
+<body>
+    <div th:replace="~{layout :: generator-sidebar('profile')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('My Profile')}"></div>
+        <div class="page-content">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px; max-width: 600px;">
+                <div class="card-header bg-white p-4" style="border-radius: 16px 16px 0 0; border-bottom: 1px solid #f1f5f9;">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-user me-2 text-primary"></i>Account Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3"><strong>Username:</strong> <span th:text="${user.username}">Username</span></div>
+                    <div class="mb-3"><strong>Email:</strong> <span th:text="${user.email}">Email</span></div>
+                    <div class="mb-3"><strong>Role:</strong> <span class="badge bg-info">Lead Generator</span></div>
+                    <div class="mb-3"><strong>Account Active:</strong> <span th:text="${user.enabled ? 'Yes' : 'No'}">Yes</span></div>
+                    <div><strong>Member Since:</strong> <span th:text="${#temporals.format(user.createdAt, 'MMM dd, yyyy')}">Date</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

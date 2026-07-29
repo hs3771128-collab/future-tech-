@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head('My Profile - IT Support - Future Tech University')}"></head>
+<body>
+
+    <div th:replace="~{layout :: helpdesk-sidebar('profile')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('My Profile')}"></div>
+
+        <div class="page-content">
+
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <span th:text="${success}">Success message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <span th:text="${error}">Error message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="content-card text-center">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--sidebar-bg), var(--badge-admin-text)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                            <i class="fas fa-headset" style="font-size: 2.5rem; color: white;"></i>
+                        </div>
+                        <h4 th:text="${user.email}">user@futuretech.edu</h4>
+                        <p style="color: var(--text-muted);">
+                            <span th:each="role, stat : ${user.roles}">
+                                <span class="role-badge" th:text="${role.name}">HELPDESK</span>
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="content-card">
+                        <h5 class="mb-4"><i class="fas fa-user me-2"></i>Account Information</h5>
+
+                        <form id="profileForm">
+                            <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">Email Address</label>
+                                <input type="email" class="form-control-custom" id="email"
+                                       th:value="${user.email}" readonly
+                                       style="background: var(--hover-bg-light); cursor: not-allowed;">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">Username</label>
+                                <input type="text" class="form-control-custom" id="username"
+                                       th:value="${user.username}" readonly
+                                       style="background: var(--hover-bg-light); cursor: not-allowed;">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">Roles</label>
+                                <div>
+                                    <span th:each="role : ${user.roles}"
+                                          class="role-badge" style="margin-right: 0.5rem;"
+                                          th:text="${role.name}">HELPDESK</span>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3"><i class="fas fa-key me-2"></i>Change Password</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">Current Password</label>
+                                <input type="password" class="form-control-custom" id="currentPassword" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">New Password</label>
+                                <input type="password" class="form-control-custom" id="newPassword" required minlength="6">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label-custom">Confirm New Password</label>
+                                <input type="password" class="form-control-custom" id="confirmPassword" required minlength="6">
+                            </div>
+
+                            <button type="button" class="btn btn-primary-custom" onclick="changePassword()">
+                                <i class="fas fa-save me-2"></i>Update Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+
+    <style>
+        .role-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            background: var(--badge-canteen-bg);
+            color: var(--badge-canteen-text);
+        }
+    </style>
+
+    <script>
+        function showToast(message, type) {
+            type = type || 'success';
+            var container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+            var toast = document.createElement('div');
+            toast.className = 'toast-custom ' + type;
+            toast.setAttribute('role', 'alert');
+            var icon = type === 'success' ? 'check-circle' :
+                       type === 'error' ? 'exclamation-circle' : 'info-circle';
+            toast.innerHTML = '<i class="fas fa-' + icon + '" style="color: ' +
+                (type === 'success' ? 'var(--color-success)' :
+                 type === 'error' ? 'var(--color-danger)' : 'var(--brand-primary)') +
+                '"></i> ' + message;
+            container.appendChild(toast);
+            setTimeout(function() {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(function() { toast.remove(); }, 300);
+            }, 3500);
+        }
+
+        async function changePassword() {
+            var current = document.getElementById('currentPassword').value.trim();
+            var newPwd = document.getElementById('newPassword').value.trim();
+            var confirm = document.getElementById('confirmPassword').value.trim();
+
+            if (!current || !newPwd || !confirm) {
+                showToast('Please fill in all password fields', 'error');
+                return;
+            }
+            if (newPwd.length < 6) {
+                showToast('New password must be at least 6 characters', 'error');
+                return;
+            }
+            if (newPwd !== confirm) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+
+            try {
+                var response = await fetch('/api/auth/users/' + currentUserId + '/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        currentPassword: current,
+                        newPassword: newPwd
+                    })
+                });
+                var result = await response.json();
+                if (response.ok && result.success) {
+                    showToast('Password updated successfully', 'success');
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    showToast(result.message || 'Failed to update password', 'error');
+                }
+            } catch (e) {
+                showToast('Error connecting to server', 'error');
+            }
+        }
+
+        var currentUserId = [[${user.id}]];
+    </script>
+</body>
+</html>

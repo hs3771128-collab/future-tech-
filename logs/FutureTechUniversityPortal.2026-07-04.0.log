@@ -1,0 +1,93 @@
+2026-07-04 00:48:01.497 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m30s194ms135µs100ns).
+2026-07-04 02:57:38.127 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h9m54s16ms997µs800ns).
+2026-07-04 03:17:42.590 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    left join
+        role_authorities a1_0 
+            on r1_1.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        u1_0.id=?
+2026-07-04 03:17:43.819 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    left join
+        role_authorities a1_0 
+            on r1_1.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        u1_0.id=?
+2026-07-04 03:17:43.867 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-04 03:17:43.884 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Canned Responses')}"></head>
+<body>
+<div th:replace="~{layout :: helpdesk-sidebar('canned-responses')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('Canned Responses')}"></div>
+    <div class="container-fluid py-3">
+        <div class="breadcrumb-bar">
+            <a th:href="@{/student/dashboard}"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right breadcrumb-sep"></i>
+            <a th:href="@{/helpdesk/dashboard}" class="breadcrumb-link">Help Desk</a>
+            <i class="fas fa-chevron-right breadcrumb-sep"></i>
+            <span class="breadcrumb-current">Canned Responses</span>
+        </div>
+
+        <div class="su-container">
+            <div class="su-header-row">
+                <h4 class="su-page-title"><i class="fas fa-folder-open"></i> Canned Responses</h4>
+                <button class="su-btn su-btn-primary" onclick="showCreateModal()"><i class="fas fa-plus"></i> New Response</button>
+            </div>
+
+            <div class="su-card">
+                <div class="su-card-body">
+                    <table class="su-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Preview</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crTableBody">
+                            <tr><td colspan="5" class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Modal -->
+<div class="modal fade" id="crModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="crModalTitle">New Canned Response</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="crForm">
+                    <div class="mb-2">
+                        <label class="form-label">Title</label>
+                        <input type="text" id="crTitle" class="form-control" placeholder="e.g. Network Issue - Initial Reply" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Category</label>
+                        <input type="text" id="crCategory" class="form-control" placeholder="e.g. IT, Academic, General">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Body</label>
+                        <textarea id="crBody" class="form-control" rows="6" placeholder="Type the canned response text..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" onclick="saveCannedResponse()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: footer-scripts}"></div>
+<script>
+function loadCannedResponses() {
+    fetch('/api/support/canned-responses')
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+            var tbody = document.getElementById('crTableBody');
+            if (resp.success && resp.data && resp.data.length > 0) {
+                tbody.innerHTML = resp.data.map(function(cr) {
+                    return '<tr>' +
+                        '<td><strong>' + escapeHtml(cr.title) + '</strong></td>' +
+                        '<td>' + (cr.category ? escapeHtml(cr.category) : '&mdash;') + '</td>' +
+                        '<td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(cr.body.substring(0, 120)) + (cr.body.length > 120 ? '...' : '') + '</td>' +
+                        '<td>' + (cr.createdAt ? new Date(cr.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</td>' +
+                        '<td>' +
+                            '<button class="su-btn su-btn-outline" style="padding:0.2rem 0.5rem;font-size:0.8rem;" onclick="deleteCannedResponse(\'' + cr.id + '\')"><i class="fas fa-trash"></i></button>' +
+                        '</td>' +
+                    '</tr>';
+                }).join('');
+            } else {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">No canned responses yet. Create your first one!</td></tr>';
+            }
+        }).catch(function() {
+            document.getElementById('crTableBody').innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Failed to load canned responses</td></tr>';
+        });
+}
+
+function showCreateModal() {
+    document.getElementById('crModalTitle').textContent = 'New Canned Response';
+    document.getElementById('crTitle').value = '';
+    document.getElementById('crCategory').value = '';
+    document.getElementById('crBody').value = '';
+    new bootstrap.Modal(document.getElementById('crModal')).show();
+}
+
+function saveCannedResponse() {
+    var title = document.getElementById('crTitle').value.trim();
+    var body = document.getElementById('crBody').value.trim();
+    if (!title || !body) { showToast('Title and Body are required', 'error'); return; }
+    var category = document.getElementById('crCategory').value.trim();
+    var params = new URLSearchParams();
+    params.set('title', title);
+    params.set('body', body);
+    if (category) params.set('category', category);
+    fetch('/api/support/canned-responses?' + params.toString(), { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+            if (resp.success) {
+                bootstrap.Modal.getInstance(document.getElementById('crModal')).hide();
+                showToast('Canned response created', 'success');
+                loadCannedResponses();
+            } else { showToast(resp.message || 'Failed', 'error'); }
+        }).catch(function() { showToast('Error', 'error'); });
+}
+
+function deleteCannedResponse(id) {
+    if (!confirm('Delete this canned response?')) return;
+    fetch('/api/support/canned-responses/' + id, { method: 'DELETE' })
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+            if (resp.success) { showToast('Deleted', 'success'); loadCannedResponses(); }
+            else { showToast(resp.message || 'Failed', 'error'); }
+        }).catch(function() { showToast('Error', 'error'); });
+}
+
+function escapeHtml(str) { if (!str) return ''; return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+document.addEventListener('DOMContentLoaded', loadCannedResponses);
+</script>
+</body>
+</html>

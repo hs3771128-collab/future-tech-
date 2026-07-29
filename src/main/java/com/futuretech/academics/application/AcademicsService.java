@@ -1,13 +1,15 @@
 package com.futuretech.academics.application;
 
 import com.futuretech.academics.domain.AcademicProgram;
-import com.futuretech.academics.domain.Subject;
 import com.futuretech.academics.domain.Enrollment;
-import com.futuretech.academics.infrastructure.persistence.AcademicProgramRepository;
-import com.futuretech.academics.infrastructure.persistence.SubjectRepository;
-import com.futuretech.academics.infrastructure.persistence.EnrollmentRepository;
-import com.futuretech.academics.domain.enums.EnrollmentStatus;
+import com.futuretech.academics.domain.Subject;
 import com.futuretech.academics.domain.enums.AdmissionType;
+import com.futuretech.academics.domain.enums.EnrollmentStatus;
+import com.futuretech.academics.domain.TransferCreditEvaluation;
+import com.futuretech.academics.infrastructure.persistence.AcademicProgramRepository;
+import com.futuretech.academics.infrastructure.persistence.EnrollmentRepository;
+import com.futuretech.academics.infrastructure.persistence.SubjectRepository;
+import com.futuretech.academics.infrastructure.persistence.TransferCreditEvaluationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,8 +18,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
-import java.util.UUID;
 import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -26,18 +29,19 @@ public class AcademicsService {
     private final AcademicProgramRepository programRepository;
     private final SubjectRepository subjectRepository;
     private final EnrollmentRepository enrollmentRepository;
+    private final TransferCreditEvaluationRepository transferCreditEvaluationRepository;
 
     public AcademicsService(AcademicProgramRepository programRepository,
                             SubjectRepository subjectRepository,
-                            EnrollmentRepository enrollmentRepository) {
+                            EnrollmentRepository enrollmentRepository,
+                            TransferCreditEvaluationRepository transferCreditEvaluationRepository) {
         this.programRepository = programRepository;
         this.subjectRepository = subjectRepository;
         this.enrollmentRepository = enrollmentRepository;
+        this.transferCreditEvaluationRepository = transferCreditEvaluationRepository;
     }
     
-    /**
-     * Helper method to convert String ID to UUID with validation
-     */
+
     private UUID convertToUUID(String id) {
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("ID cannot be null or empty");
@@ -166,26 +170,33 @@ public class AcademicsService {
         return enrollmentRepository.save(enrollment);
     }
 
-    public Enrollment selectSubjects(UUID enrollmentId, Set<UUID> subjectIds) {
+public Enrollment selectSubjects(UUID enrollmentId, Set<UUID> subjectIds) {
         Enrollment enrollment = enrollmentRepository.findById(enrollmentId)
                 .orElseThrow(() -> new IllegalArgumentException("Enrollment not found: " + enrollmentId));
-        
+
+        AcademicProgram program = getProgramById(enrollment.getProgramId());
+        int requiredCredits = program.getCreditsPerSemester() != null ? program.getCreditsPerSemester() : 21;
+        int minCredits = requiredCredits - 3;
+        int maxCredits = requiredCredits + 3;
+
         int totalCredits = subjectIds.stream()
                 .mapToInt(subjectId -> subjectRepository.findById(subjectId)
                         .orElseThrow(() -> new IllegalArgumentException("Subject not found: " + subjectId))
                         .getCreditHours())
                 .sum();
-        
-        if (totalCredits != 21) {
-            throw new IllegalArgumentException("Total credits must be exactly 21. Current: " + totalCredits);
+
+        if (totalCredits < minCredits || totalCredits > maxCredits) {
+            throw new IllegalArgumentException(
+                "Total credits must be between " + minCredits + " and " + maxCredits +
+                ". Current: " + totalCredits + ". Please adjust your subject selection.");
         }
-        
+
         // CRITICAL: Use HashSet instead of Set.copyOf() to create a MUTABLE collection
         // Hibernate needs to modify the collection during merge operations
         Set<Subject> subjects = new HashSet<>(subjectRepository.findAllById(subjectIds));
         enrollment.setSubjects(subjects);
         enrollment.setStatus(EnrollmentStatus.SUBJECTS_CONFIRMED);
-        
+
         return enrollmentRepository.save(enrollment);
     }
 
@@ -501,5 +512,123 @@ public class AcademicsService {
         }
         
         return enrollment;
+    }
+
+    public List<UUID> getEnrolledStudentIdsBySubjectId(UUID subjectId) {
+        List<Enrollment> allEnrollments = enrollmentRepository.findAll();
+        return allEnrollments.stream()
+                .filter(e -> e.getSubjects() != null && e.getSubjects().stream().anyMatch(s -> s.getId().equals(subjectId)))
+                .map(Enrollment::getStudentId)
+                .distinct()
+                .collect(Collectors.toList());
+    }
+
+    public Enrollment createSemesterEnrollment(UUID studentId, UUID programId, int semester, BigDecimal fee, AdmissionType type) {
+        Enrollment enrollment = new Enrollment();
+        enrollment.setStudentId(studentId);
+        enrollment.setProgramId(programId);
+        enrollment.setEntrySemester(semester);
+        enrollment.setStatus(EnrollmentStatus.INITIATED);
+        enrollment.setAdmissionType(type);
+        enrollment.setPaymentStatus("PENDING");
+        enrollment.setFeeAmount(fee);
+        enrollment.setPaidAmount(BigDecimal.ZERO);
+        enrollment.setCreatedAt(LocalDateTime.now());
+        return enrollmentRepository.save(enrollment);
+    }
+
+    public void approveSemesterPayment(UUID enrollmentId, UUID approvedBy) {
+        Enrollment enrollment = enrollmentRepository.findById(enrollmentId)
+                .orElseThrow(() -> new IllegalArgumentException("Enrollment not found: " + enrollmentId));
+        enrollment.setPaymentStatus("PAID");
+        enrollment.setStatus(EnrollmentStatus.PAYMENT_VERIFIED);
+        enrollment.setVerifiedBy(approvedBy);
+        enrollment.setPaymentVerifiedAt(LocalDateTime.now());
+        enrollmentRepository.save(enrollment);
+    }
+
+    public long getEnrolledCountByProgram(UUID programId) {
+        return enrollmentRepository.countByProgramIdAndStatus(programId, EnrollmentStatus.ACTIVE);
+    }
+
+    public List<AcademicProgram> getActiveProgramsByAdmissionType(AdmissionType type) {
+        List<AcademicProgram> activePrograms = programRepository.findByActiveTrue();
+        if (type == null) {
+            return activePrograms;
+        }
+        return activePrograms.stream()
+                .filter(p -> p.getAllowedAdmissionTypes() == null
+                        || p.getAllowedAdmissionTypes().isEmpty()
+                        || p.getAllowedAdmissionTypes().contains(type))
+                .collect(Collectors.toList());
+    }
+
+    public List<Enrollment> getPendingPaymentEnrollments() {
+        return enrollmentRepository.findByStatus(EnrollmentStatus.INVOICE_GENERATED);
+    }
+
+    public List<Subject> getNextSemesterSubjects(UUID studentId) {
+        List<Enrollment> enrollments = enrollmentRepository.findByStudentIdOrderByCreatedAtDesc(studentId);
+        Enrollment activeEnrollment = enrollments.stream()
+                .filter(e -> e.getStatus() == EnrollmentStatus.ACTIVE)
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No active enrollment found for student: " + studentId));
+        AcademicProgram program = getProgramById(activeEnrollment.getProgramId());
+        int currentSemester = activeEnrollment.getEntrySemester() != null ? activeEnrollment.getEntrySemester() : 1;
+        int nextSemester = Math.min(currentSemester + 1, program.getTotalSemesters() != null ? program.getTotalSemesters() : currentSemester + 1);
+        return subjectRepository.findByProgramIdAndSemesterNumberAndActiveTrue(activeEnrollment.getProgramId(), nextSemester);
+    }
+
+    public Enrollment registerNextSemester(UUID enrollmentId, Set<UUID> subjectIds) {
+        Enrollment enrollment = getEnrollmentById(enrollmentId);
+        int totalCredits = subjectIds.stream()
+                .mapToInt(subjectId -> subjectRepository.findById(subjectId)
+                        .orElseThrow(() -> new IllegalArgumentException("Subject not found: " + subjectId))
+                        .getCreditHours())
+                .sum();
+        Set<Subject> subjects = new HashSet<>(subjectRepository.findAllById(subjectIds));
+        enrollment.setSubjects(subjects);
+        enrollment.setStatus(EnrollmentStatus.SUBJECTS_CONFIRMED);
+        enrollment = enrollmentRepository.save(enrollment);
+        enrollment.setInvoiceNumber("INV-" + System.currentTimeMillis());
+        enrollment.setStatus(EnrollmentStatus.INVOICE_GENERATED);
+        return enrollmentRepository.save(enrollment);
+    }
+
+    public TransferCreditEvaluation submitTransferCredits(UUID studentId, String priorInstitution, int totalCreditsClaimed, String transcriptFileUrl) {
+        TransferCreditEvaluation evaluation = TransferCreditEvaluation.builder()
+                .studentId(studentId)
+                .priorInstitution(priorInstitution)
+                .totalCreditsClaimed(totalCreditsClaimed)
+                .transcriptFileUrl(transcriptFileUrl)
+                .status("PENDING")
+                .creditsApproved(0)
+                .build();
+        return transferCreditEvaluationRepository.save(evaluation);
+    }
+
+    public List<TransferCreditEvaluation> getTransferCreditsByStudent(UUID studentId) {
+        return transferCreditEvaluationRepository.findByStudentId(studentId);
+    }
+
+    public List<TransferCreditEvaluation> getPendingTransferEvaluations() {
+        return transferCreditEvaluationRepository.findByStatus("PENDING");
+    }
+
+    public TransferCreditEvaluation getTransferCreditById(UUID id) {
+        return transferCreditEvaluationRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Transfer credit evaluation not found: " + id));
+    }
+
+    public TransferCreditEvaluation approveTransferCredits(UUID id, UUID adminId, int approvedCredits, String remarks) {
+        TransferCreditEvaluation evaluation = getTransferCreditById(id);
+        evaluation.approve(adminId, approvedCredits, remarks);
+        return transferCreditEvaluationRepository.save(evaluation);
+    }
+
+    public TransferCreditEvaluation rejectTransferCredits(UUID id, UUID adminId, String remarks) {
+        TransferCreditEvaluation evaluation = getTransferCreditById(id);
+        evaluation.reject(adminId, remarks);
+        return transferCreditEvaluationRepository.save(evaluation);
     }
 }

@@ -1,100 +1,455 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Future Tech University</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .university-brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .university-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .university-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .university-tagline {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-floating-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-control-custom {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-control-custom:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .form-control-custom.is-invalid {
+            border-color: #ef4444;
+        }
+
+        .invalid-feedback-custom {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .invalid-feedback-custom.show {
+            display: block;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-signup:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert-custom {
+            border-radius: 12px;
+            border: none;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .divider span {
+            background: #f8fafc;
+            padding: 0 16px;
+            position: relative;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .text-decoration-none {
+            text-decoration: none !important;
+            color: #718096;
+        }
+
+        .text-decoration-none:hover {
+            color: #667eea !important;
+            text-decoration: underline !important;
+        }
+
+        .password-checklist {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 4px;
+            padding-left: 0;
+        }
+
+        .password-checklist li {
+            list-style: none;
+            margin-bottom: 2px;
+        }
+
+        .password-checklist li.valid {
+            color: #10b981;
+        }
+
+        .password-checklist li i {
+            width: 16px;
+            margin-right: 4px;
+        }
+
+        @media (max-width: 480px) {
+            .signup-container { padding: 24px; }
+        }
+    </style>
 </head>
-<body class="bg-light">
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow">
-                    <div class="card-header bg-success text-white text-center">
-                        <h4>Sign Up - Future Tech University Portal</h4>
-                    </div>
-                    <div class="card-body">
-                        <form id="signupForm">
-                            <div class="mb-3">
-                                <label for="username" class="form-label">Username</label>
-                                <input type="text" class="form-control" id="username" name="username" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="password" class="form-label">Password</label>
-                                <input type="password" class="form-control" id="password" name="password" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="role" class="form-label">Role</label>
-                                <select class="form-select" id="role" name="role" required>
-                                    <option value="STUDENT">Student</option>
-                                    <option value="ADMIN">Admin</option>
-                                    <option value="FINANCE">Finance</option>
-                                    <option value="CANTEEN_STAFF">Canteen Staff</option>
-                                </select>
-                            </div>
-                            <button type="submit" class="btn btn-success w-100">Sign Up</button>
-                        </form>
-                        <div class="mt-3 text-center">
-                            <a th:href="@{/login}">Already have an account? Login</a>
-                        </div>
-                        <div id="errorMessage" class="alert alert-danger mt-3" style="display: none;"></div>
-                        <div id="successMessage" class="alert alert-success mt-3" style="display: none;"></div>
-                    </div>
-                </div>
+<body>
+    <div class="signup-container">
+        <div class="university-brand">
+            <div class="university-logo">
+                <i class="fas fa-graduation-cap"></i>
             </div>
+            <div class="university-name">Future Tech University</div>
+            <div class="university-tagline">Create Your Account</div>
         </div>
+
+        <div id="errorMessage" class="alert alert-danger alert-custom d-flex align-items-center" role="alert" style="display:none;">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorText"></span>
+        </div>
+
+        <div id="successMessage" class="alert alert-success alert-custom d-flex align-items-center" role="alert" style="display:none;">
+            <i class="fas fa-check-circle me-2"></i>
+            <span id="successText"></span>
+        </div>
+
+        <form id="signupForm" novalidate>
+            <div class="form-floating-custom">
+                <input type="text" class="form-control form-control-custom" id="username" placeholder="johndoe" required minlength="3" maxlength="50" autocomplete="username">
+                <label for="username" class="form-label">Username</label>
+                <div class="invalid-feedback-custom" id="usernameError">Username must be between 3 and 50 characters</div>
+            </div>
+
+            <div class="form-floating-custom">
+                <input type="email" class="form-control form-control-custom" id="email" placeholder="name@example.com" required autocomplete="email">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="invalid-feedback-custom" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-floating-custom">
+                <input type="password" class="form-control form-control-custom" id="password" placeholder="Create a password" required minlength="6" autocomplete="new-password">
+                <label for="password" class="form-label">Password</label>
+                <button type="button" class="password-toggle" onclick="togglePassword('password', 'passwordIcon')" aria-label="Toggle password visibility">
+                    <i class="fas fa-eye" id="passwordIcon"></i>
+                </button>
+                <ul class="password-checklist" id="passwordChecklist">
+                    <li id="checkLength"><i class="far fa-circle"></i> At least 6 characters</li>
+                    <li id="checkUpper"><i class="far fa-circle"></i> One uppercase letter</li>
+                    <li id="checkNumber"><i class="far fa-circle"></i> One number</li>
+                </ul>
+            </div>
+
+            <div class="form-floating-custom">
+                <input type="password" class="form-control form-control-custom" id="confirmPassword" placeholder="Confirm your password" required autocomplete="new-password">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', 'confirmPasswordIcon')" aria-label="Toggle password visibility">
+                    <i class="fas fa-eye" id="confirmPasswordIcon"></i>
+                </button>
+                <div class="invalid-feedback-custom" id="confirmError">Passwords do not match</div>
+            </div>
+
+            <div class="form-floating-custom">
+                <select class="form-control form-control-custom" id="role" required>
+                    <option value="">Select your role...</option>
+                    <option value="STUDENT">Student</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="FINANCE">Finance</option>
+                    <option value="CANTEEN_STAFF">Canteen Staff</option>
+                </select>
+                <label for="role" class="form-label">Role</label>
+                <div class="invalid-feedback-custom" id="roleError">Please select a role</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-signup" id="signupBtn">
+                <span class="loading-spinner" id="signupSpinner"></span>
+                <span id="signupBtnText">Create Account</span>
+            </button>
+
+            <div class="divider">
+                <span>Already have an account?</span>
+            </div>
+            <div class="text-center">
+                <a th:href="@{/login}" class="btn btn-outline-primary btn-sm">
+                    Sign In
+                </a>
+            </div>
+        </form>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        function togglePassword(fieldId, iconId) {
+            var input = document.getElementById(fieldId);
+            var icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showError(msg) {
+            var el = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = msg;
+            el.style.display = 'flex';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showSuccess(msg) {
+            var el = document.getElementById('successMessage');
+            document.getElementById('successText').textContent = msg;
+            el.style.display = 'flex';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function setInvalid(inputId, errorId) {
+            document.getElementById(inputId).classList.add('is-invalid');
+            document.getElementById(errorId).classList.add('show');
+        }
+
+        function clearInvalid(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('is-invalid');
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        // Real-time password strength
+        document.getElementById('password').addEventListener('input', function() {
+            var pw = this.value;
+            var len = document.getElementById('checkLength');
+            var upper = document.getElementById('checkUpper');
+            var num = document.getElementById('checkNumber');
+            len.className = pw.length >= 6 ? 'valid' : '';
+            len.innerHTML = (pw.length >= 6 ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>') + ' At least 6 characters';
+            upper.className = /[A-Z]/.test(pw) ? 'valid' : '';
+            upper.innerHTML = (/[A-Z]/.test(pw) ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>') + ' One uppercase letter';
+            num.className = /\d/.test(pw) ? 'valid' : '';
+            num.innerHTML = (/\d/.test(pw) ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>') + ' One number';
+        });
+
+        // Real-time confirm password check
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            var match = this.value === document.getElementById('password').value;
+            if (this.value.length > 0 && !match) {
+                document.getElementById('confirmPassword').classList.add('is-invalid');
+                document.getElementById('confirmError').classList.add('show');
+            } else {
+                document.getElementById('confirmPassword').classList.remove('is-invalid');
+                document.getElementById('confirmError').classList.remove('show');
+            }
+        });
+
         document.getElementById('signupForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const role = document.getElementById('role').value;
-            
-            const payload = {
-                username: username,
-                email: email,
-                password: password,
-                roles: [role]
-            };
-            
+
+            // Clear previous errors
+            ['username', 'email', 'password', 'confirmPassword', 'role'].forEach(function(id) {
+                clearInvalid(id, id + 'Error');
+            });
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+
+            var username = document.getElementById('username').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            var role = document.getElementById('role').value;
+
+            // Client-side validation
+            var valid = true;
+
+            if (!username || username.length < 3 || username.length > 50) {
+                setInvalid('username', 'usernameError');
+                valid = false;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setInvalid('email', 'emailError');
+                valid = false;
+            }
+            if (!password || password.length < 6) {
+                setInvalid('password', 'passwordError');
+                valid = false;
+            }
+            if (password !== confirmPassword) {
+                setInvalid('confirmPassword', 'confirmError');
+                valid = false;
+            }
+            if (!role) {
+                setInvalid('role', 'roleError');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            // Show loading
+            var btn = document.getElementById('signupBtn');
+            var spinner = document.getElementById('signupSpinner');
+            var btnText = document.getElementById('signupBtnText');
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = 'Creating Account...';
+
             try {
-                const response = await fetch('/api/auth/register', {
+                var resp = await fetch('/api/auth/register', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password,
+                        roles: [role]
+                    })
                 });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    document.getElementById('successMessage').textContent = data.message || 'Registration successful! Redirecting to login...';
-                    document.getElementById('successMessage').style.display = 'block';
-                    document.getElementById('errorMessage').style.display = 'none';
-                    
-                    setTimeout(() => {
+
+                var data = await resp.json();
+
+                if (resp.ok) {
+                    showSuccess(data.message || 'Registration successful! Redirecting to login...');
+                    setTimeout(function() {
                         window.location.href = '/login';
                     }, 2000);
                 } else {
-                    document.getElementById('errorMessage').textContent = data.message || 'Registration failed. Please try again.';
-                    document.getElementById('errorMessage').style.display = 'block';
-                    document.getElementById('successMessage').style.display = 'none';
+                    showError(data.message || 'Registration failed. Please try again.');
+                    btn.disabled = false;
+                    spinner.style.display = 'none';
+                    btnText.textContent = 'Create Account';
                 }
             } catch (error) {
-                document.getElementById('errorMessage').textContent = 'An error occurred. Please try again.';
-                document.getElementById('errorMessage').style.display = 'block';
-                document.getElementById('successMessage').style.display = 'none';
+                showError('An error occurred. Please try again.');
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = 'Create Account';
             }
         });
+
+        document.getElementById('username').focus();
     </script>
 </body>
 </html>

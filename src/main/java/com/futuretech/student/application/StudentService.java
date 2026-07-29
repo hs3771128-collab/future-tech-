@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -40,6 +41,10 @@ public class StudentService {
     public Student getStudentById(UUID id) {
         return studentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Student not found: " + id));
+    }
+
+    public Optional<Student> findStudentById(UUID id) {
+        return studentRepository.findById(id);
     }
 
     public java.util.Optional<Student> getStudentByUserId(UUID userId) {

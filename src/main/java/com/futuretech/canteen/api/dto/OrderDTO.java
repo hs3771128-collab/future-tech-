@@ -8,13 +8,17 @@ import java.util.UUID;
 public record OrderDTO(
     UUID id,
     UUID studentId,
+    String studentName,
+    String studentRollNumber,
     Set<UUID> menuItemIds,
     String orderType,
     String paymentMode,
     String deliveryAddress,
     BigDecimal totalAmount,
     String status,
+    String orderReference,
     String paymentReference,
+    String receiptUrl,
     LocalDateTime createdAt,
     LocalDateTime updatedAt
 ) {}

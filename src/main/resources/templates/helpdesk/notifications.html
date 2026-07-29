@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head('Notifications - IT Support - Future Tech University')}">
+</head>
+<body>
+    <div th:replace="~{layout :: helpdesk-sidebar('notifications')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Notifications')}"></div>
+
+        <style>
+            .notif-details { display: none; overflow: hidden; transition: max-height 0.3s ease; }
+            .notif-details.open { display: block; }
+            .notif-details-inner { padding: 1rem 1.5rem 1rem 4.5rem; background: var(--body-bg); border-top: 1px solid var(--table-border); }
+            .btn-details { border-radius: 8px; font-size: 0.8rem; padding: 0.25rem 0.75rem; border: 1px solid var(--table-border); background: white; color: var(--sidebar-active-border); cursor: pointer; transition: all 0.2s; }
+            .btn-details:hover { background: var(--hover-bg-light); border-color: var(--sidebar-active-border); }
+            .btn-details.open { background: var(--hover-bg-light); border-color: var(--sidebar-active-border); }
+        </style>
+        <div class="card" style="border-radius: 16px; border: none; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <div class="card-header" style="background: linear-gradient(135deg, var(--sidebar-bg) 0%, var(--badge-admin-text) 100%); color: white; border-radius: 16px 16px 0 0; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="margin: 0; font-weight: 700;"><i class="fas fa-bell me-2"></i>All Notifications</h4>
+                <button id="markAllRead" class="btn btn-sm" style="background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 8px; padding: 0.5rem 1rem;">
+                    <i class="fas fa-check-double me-1"></i>Mark All Read
+                </button>
+            </div>
+            <div class="card-body" style="padding: 0;" id="notificationsContainer">
+                <div class="text-center py-5" id="loadingSpinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Loading notifications...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+    <script>
+        function loadNotifications() {
+            var container = document.getElementById('notificationsContainer');
+            var spinner = document.getElementById('loadingSpinner');
+            if (spinner) spinner.style.display = 'block';
+
+            fetch('/api/notifications')
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    if (spinner) spinner.style.display = 'none';
+
+                    if (result.success && result.data) {
+                        if (result.data.length === 0) {
+                            container.innerHTML = '<div class="text-center py-5" style="color: var(--text-muted);">' +
+                                '<i class="fas fa-bell-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>' +
+                                '<h5>No Notifications</h5><p>You\'re all caught up!</p></div>';
+                            return;
+                        }
+
+                        var html = '';
+                        result.data.forEach(function(n) {
+                            var isUnread = n.status === 'UNREAD';
+                            var date = new Date(n.createdAt);
+                            var timeStr = date.toLocaleDateString('en-US', {
+                                month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                            });
+                            var typeName = n.relatedEntityType ? n.relatedEntityType.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, function(c) { return c.toUpperCase(); }) : '';
+                            var relatedInfo = '';
+                            if (n.relatedEntityType && n.relatedEntityId) {
+                                var displayName = n.relatedEntityName || n.relatedEntityId;
+                                relatedInfo = '<div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);"><strong>Related:</strong> ' + escapeHtml(typeName) + ' - ' + escapeHtml(displayName) + '</div>';
+                            }
+
+                            html += '<div class="notification-item" data-id="' + n.id + '" style="' + (isUnread ? 'background: var(--info-bg);' : '') + ' border-bottom: 1px solid var(--body-bg); transition: background 0.2s;">' +
+                                '<div style="display: flex; gap: 1rem; align-items: flex-start; width: 100%; padding: 1rem 1.5rem; cursor: pointer;" onclick="markAsRead(\'' + n.id + '\', this.parentElement)">' +
+                                '<div style="' + getTypeIcon(n.type) + '; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">' +
+                                '<i class="fas ' + getTypeIconClass(n.type) + '" style="color: white; font-size: 1rem;"></i></div>' +
+                                '<div style="flex: 1; min-width: 0;">' +
+                                '<div style="display: flex; justify-content: space-between; align-items: flex-start;">' +
+                                '<h6 style="margin: 0; font-weight: ' + (isUnread ? 700 : 500) + '; color: var(--sidebar-bg);">' + escapeHtml(n.title) + '</h6>' +
+                                '<small style="color: var(--text-muted); white-space: nowrap; margin-left: 1rem;">' + timeStr + '</small></div>' +
+                                '<p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.875rem;">' + escapeHtml(n.message) + '</p>' +
+                                (n.link ? '<button class="btn-details mt-2" onclick="event.stopPropagation(); toggleDetails(\'' + n.id + '\')"><i class="fas fa-info-circle me-1"></i>View Details</button>' : '') + '</div>' +
+                                (isUnread ? '<span style="background: var(--sidebar-active-border); width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px;"></span>' : '') +
+                                '</div>' +
+                                '<div class="notif-details" id="details-' + n.id + '">' +
+                                '<div class="notif-details-inner">' +
+                                '<div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">' +
+                                '<span style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; ' + getTypeIcon(n.type) + '; color: white;">' +
+                                '<i class="fas ' + getTypeIconClass(n.type) + '" style="font-size: 0.65rem;"></i> ' + escapeHtml(n.type) + '</span>' +
+                                '<span style="color: var(--text-muted); font-size: 0.75rem;"><i class="far fa-clock me-1"></i>' + new Date(n.createdAt).toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</span>' +
+                                '</div>' +
+                                '<p style="margin: 0.5rem 0; color: var(--text-heading); font-size: 0.875rem; line-height: 1.6;">' + escapeHtml(n.message) + '</p>' +
+                                relatedInfo +
+                                (n.link ? '<div style="margin-top: 0.75rem;"><a href="' + n.link + '" class="btn btn-sm btn-outline-primary" style="border-radius: 8px; font-size: 0.8rem; text-decoration: none;"><i class="fas fa-external-link-alt me-1"></i>Open ' + escapeHtml(typeName || 'Link') + '</a></div>' : '') +
+                                '</div></div></div>';
+                        });
+                        container.innerHTML = html;
+                    } else {
+                        container.innerHTML = '<div class="text-center py-5 text-danger">Failed to load notifications</div>';
+                    }
+                })
+                .catch(function(error) {
+                    if (spinner) spinner.style.display = 'none';
+                    container.innerHTML = '<div class="text-center py-5 text-danger">Error loading notifications</div>';
+                });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function getTypeIcon(type) {
+            var colors = {
+                SYSTEM: 'background: linear-gradient(135deg, var(--text-secondary), var(--text-heading))',
+                ENROLLMENT: 'background: linear-gradient(135deg, var(--sidebar-active-border), var(--sidebar-active-border))',
+                PAYMENT: 'background: linear-gradient(135deg, var(--success), var(--success))',
+                ACADEMIC: 'background: linear-gradient(135deg, var(--warning), var(--warning))',
+                CANTEEN: 'background: linear-gradient(135deg, var(--warning), var(--danger))',
+                LMS: 'background: linear-gradient(135deg, var(--info), var(--info))',
+                GENERAL: 'background: linear-gradient(135deg, var(--badge-counselor-bg), var(--header-gradient))'
+            };
+            return colors[type] || colors.GENERAL;
+        }
+
+        function getTypeIconClass(type) {
+            var icons = {
+                SYSTEM: 'fa-cog',
+                ENROLLMENT: 'fa-graduation-cap',
+                PAYMENT: 'fa-file-invoice-dollar',
+                ACADEMIC: 'fa-book',
+                CANTEEN: 'fa-utensils',
+                LMS: 'fa-chalkboard-teacher',
+                GENERAL: 'fa-bell'
+            };
+            return icons[type] || icons.GENERAL;
+        }
+
+        function markAsRead(id, element) {
+            fetch('/api/notifications/' + id + '/read', { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    if (result.success) {
+                        element.style.background = 'white';
+                        var dot = element.querySelector('span[style*="background: var(--sidebar-active-border)"]');
+                        if (dot) dot.remove();
+                        var title = element.querySelector('h6');
+                        if (title) title.style.fontWeight = '500';
+                    }
+                })
+                .catch(function(e) { console.error('Failed to mark as read', e); });
+        }
+
+        function toggleDetails(id) {
+            var el = document.getElementById('details-' + id);
+            if (!el) return;
+            var btn = el.parentElement.querySelector('.btn-details');
+            if (el.classList.contains('open')) {
+                el.classList.remove('open');
+                if (btn) btn.classList.remove('open');
+            } else {
+                document.querySelectorAll('.notif-details.open').forEach(function(p) {
+                    p.classList.remove('open');
+                    var b = p.parentElement.querySelector('.btn-details');
+                    if (b) b.classList.remove('open');
+                });
+                el.classList.add('open');
+                if (btn) btn.classList.add('open');
+            }
+        }
+
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            fetch('/api/notifications/read-all', { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    if (result.success) { loadNotifications(); }
+                })
+                .catch(function(e) { console.error('Failed to mark all as read', e); });
+        });
+
+        document.addEventListener('DOMContentLoaded', loadNotifications);
+    </script>
+</body>
+</html>

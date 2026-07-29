@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -20,12 +22,15 @@ import java.util.UUID;
 public class FeeInvoice {
     
     @Id
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
     
     @Column(name = "student_id", nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID studentId;
     
     @Column(name = "enrollment_id")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID enrollmentId;
     
     @Column(name = "invoice_number", nullable = false, unique = true)
@@ -50,6 +55,18 @@ public class FeeInvoice {
     
     private String paymentReference;
     
+    @Column(name = "receipt_url")
+    private String receiptUrl;
+
+    @Column(name = "semester_number")
+    private int semesterNumber;
+
+    @Column(name = "payment_method")
+    private String paymentMethod;
+
+    @Column(name = "transaction_id")
+    private String transactionId;
+
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
     
@@ -102,5 +119,29 @@ public class FeeInvoice {
 
     public void setPaymentReference(String paymentReference) {
         this.paymentReference = paymentReference;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
+    public void setReceiptUrl(String receiptUrl) {
+        this.receiptUrl = receiptUrl;
+    }
+
+    public void setPaidAmount(BigDecimal paidAmount) {
+        this.paidAmount = paidAmount;
+    }
+
+    public int getSemesterNumber() {
+        return this.semesterNumber;
+    }
+
+    public void setSemesterNumber(int semesterNumber) {
+        this.semesterNumber = semesterNumber;
     }
 }

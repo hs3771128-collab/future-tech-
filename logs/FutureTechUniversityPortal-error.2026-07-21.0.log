@@ -1,0 +1,58 @@
+2026-07-21 14:52:28.282 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 14:52:28.285 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 14:52:32.854 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 14:52:36.641 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 14:52:36.642 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 14:52:36.643 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 14:52:36.644 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 14:58:58.398 [http-nio-8080-exec-6] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 14:59:01.501 [http-nio-8080-exec-9] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 15:27:57.064 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 15:27:57.064 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 15:28:01.709 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 15:28:05.337 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 15:28:05.338 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 15:28:05.338 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 15:28:05.338 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 15:29:21.004 [http-nio-8080-exec-6] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:26:34.060 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 16:26:34.060 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 16:26:38.457 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 16:26:41.910 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 16:26:41.911 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 16:26:41.911 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 16:26:41.911 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 16:30:02.810 [http-nio-8080-exec-5] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:30:07.703 [http-nio-8080-exec-1] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:30:08.494 [http-nio-8080-exec-8] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:30:09.069 [http-nio-8080-exec-4] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:30:12.420 [http-nio-8080-exec-2] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-21 16:46:41.339 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 16:46:41.339 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 16:46:46.397 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 16:46:49.883 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 16:46:49.883 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 16:46:49.884 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 16:46:49.884 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 16:59:58.391 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 16:59:58.392 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 17:00:02.612 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 17:00:06.011 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 17:00:06.011 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 17:00:06.011 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 17:00:06.012 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 17:21:39.524 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 17:21:39.525 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 17:21:43.799 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 17:21:47.192 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 17:21:47.193 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 17:21:47.193 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 17:21:47.193 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 17:40:06.976 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-21 17:40:06.977 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-21 17:40:11.208 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-21 17:40:14.575 [main] WARN  c.f.s.i.config.EnvConfigValidator - DB_PASSWORD environment variable not set — using default fallback
+2026-07-21 17:40:14.576 [main] WARN  c.f.s.i.config.EnvConfigValidator - JWT_SECRET not set — JwtTokenProvider will generate a random key (dev only)
+2026-07-21 17:40:14.576 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_USERNAME not set — email sending will fail
+2026-07-21 17:40:14.576 [main] WARN  c.f.s.i.config.EnvConfigValidator - SMTP_PASSWORD not set — email sending will fail
+2026-07-21 18:37:08.621 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m31s605ms400µs800ns).

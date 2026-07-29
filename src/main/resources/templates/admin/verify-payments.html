@@ -1,402 +1,76 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verify Payment Submissions - Future Tech University</title>
-    <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css}" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css}" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-        * {
-            border-radius: 12px !important;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 260px;
-            height: 100vh;
-            background-color: #1e293b;
-            padding: 1.5rem 1rem;
-            overflow-y: auto;
-            z-index: 1000;
-        }
-
-        .sidebar-brand {
-            color: white;
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .sidebar-brand i {
-            font-size: 1.5rem;
-        }
-
-        .sidebar-nav {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .sidebar-nav li {
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.875rem 1rem;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            position: relative;
-        }
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background-color: rgba(79, 70, 229, 0.2);
-            color: white;
-        }
-
-        .sidebar-nav a.active {
-            border-left: 3px solid #4f46e5;
-        }
-
-        .sidebar-nav a i {
-            width: 20px;
-            text-align: center;
-        }
-
-        .badge-count {
-            position: absolute;
-            right: 10px;
-            background-color: #ef4444;
-            color: white;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.2rem 0.5rem;
-            border-radius: 10px;
-            min-width: 20px;
-            text-align: center;
-        }
-
-        .main-content {
-            margin-left: 260px;
-            padding: 2rem;
-        }
-
-        .page-header {
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .page-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-subtitle {
-            color: #64748b;
-            font-size: 0.95rem;
-        }
-
-        .pending-badge {
-            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
-            color: white;
-            padding: 0.5rem 1.25rem;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .content-card {
-            background: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            padding: 1.5rem;
-        }
-
-        .table {
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            background-color: #f8fafc;
-            border-bottom: 2px solid #e2e8f0;
-            font-weight: 600;
-            color: #475569;
-            padding: 0.875rem 1rem;
-            white-space: nowrap;
-        }
-
-        .table tbody td {
-            padding: 1rem;
-            vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .badge {
-            padding: 0.375rem 0.75rem;
-            font-weight: 500;
-            font-size: 0.8125rem;
-        }
-
-        .badge-payment-method {
-            background-color: rgba(59, 130, 246, 0.1);
-            color: #3b82f6;
-        }
-
-        .btn-action {
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-approve {
-            background-color: #22c55e;
-            color: white;
-        }
-
-        .btn-approve:hover {
-            background-color: #16a34a;
-            transform: scale(1.05);
-        }
-
-        .btn-reject {
-            background-color: #ef4444;
-            color: white;
-        }
-
-        .btn-reject:hover {
-            background-color: #dc2626;
-            transform: scale(1.05);
-        }
-
-        .btn-receipt {
-            background-color: rgba(139, 92, 246, 0.1);
-            color: #8b5cf6;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-receipt:hover {
-            background-color: rgba(139, 92, 246, 0.2);
-            color: #7c3aed;
-        }
-
-        .alert {
-            border-radius: 8px;
-            padding: 1rem 1.25rem;
-            margin-bottom: 1.5rem;
-            display: none;
-        }
-
-        .alert-success {
-            background-color: rgba(34, 197, 94, 0.1);
-            color: #16a34a;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        .alert-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: #64748b;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            opacity: 0.3;
-        }
-
-        .empty-state h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .loading-spinner {
-            text-align: center;
-            padding: 3rem 1rem;
-        }
-
-        .spinner-border {
-            width: 3rem;
-            height: 3rem;
-            border-width: 0.3rem;
-        }
-
-        .modal-backdrop {
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-
-        .modal-content {
-            border-radius: 12px;
-            border: none;
-        }
-
-        .modal-header {
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1.25rem 1.5rem;
-        }
-
-        .modal-body {
-            padding: 1.5rem;
-        }
-
-        .modal-footer {
-            border-top: 1px solid #e2e8f0;
-            padding: 1rem 1.5rem;
-        }
-
-        .form-label {
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-control {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.625rem 0.875rem;
-        }
-
-        .form-control:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        }
-
-        .text-muted {
-            color: #64748b !important;
-            font-size: 0.875rem;
-        }
-    </style>
-</head>
+<head th:replace="~{layout :: head('Verify Payment Submissions')}">
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-graduation-cap"></i>
-            <span>Future Tech</span>
-        </div>
-        <ul class="sidebar-nav">
-            <li>
-                <a th:href="@{/admin/dashboard}">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/students}">
-                    <i class="fas fa-user-check"></i>
-                    <span>Student Verification</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/verify-payments}" class="active">
-                    <i class="fas fa-money-check-alt"></i>
-                    <span>Verify Payments</span>
-                    <span class="badge-count" id="sidebar-pending-count">0</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/programs}">
-                    <i class="fas fa-book-open"></i>
-                    <span>Academic Programs</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/subjects}">
-                    <i class="fas fa-book"></i>
-                    <span>Subjects</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/fees}">
-                    <i class="fas fa-file-invoice-dollar"></i>
-                    <span>Finance & Fees</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/canteen/menu}">
-                    <i class="fas fa-utensils"></i>
-                    <span>Canteen Management</span>
-                </a>
-            </li>
-            <li>
-                <a th:href="@{/admin/reports}">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>System Reports</span>
-                </a>
-            </li>
-            <li style="margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1rem;">
-                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Logout</span>
-                </a>
-            </li>
-        </ul>
-    </div>
+<style>
+.pending-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.content-card {
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+.table { margin-bottom: 0; }
+.table thead th {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+    font-weight: 600;
+    color: #475569;
+    padding: 0.875rem 1rem;
+    white-space: nowrap;
+}
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+.badge { padding: 0.375rem 0.75rem; font-weight: 500; font-size: 0.8125rem; }
+.badge-payment-method { background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.btn-action { padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; border: none; cursor: pointer; transition: all 0.2s ease; }
+.btn-approve { background-color: #22c55e; color: white; }
+.btn-approve:hover { background-color: #16a34a; transform: scale(1.05); }
+.btn-reject { background-color: #ef4444; color: white; }
+.btn-reject:hover { background-color: #dc2626; transform: scale(1.05); }
+.btn-receipt { background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; text-decoration: none; display: inline-block; }
+.btn-receipt:hover { background-color: rgba(139, 92, 246, 0.2); color: #7c3aed; }
+.alert { border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: none; }
+.alert-success { background-color: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.3); }
+.alert-danger { background-color: rgba(239, 68, 68, 0.1); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
+.empty-state { text-align: center; padding: 3rem 1rem; color: #64748b; }
+.empty-state i { font-size: 4rem; margin-bottom: 1rem; opacity: 0.3; }
+.empty-state h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.loading-spinner { text-align: center; padding: 3rem 1rem; }
+.spinner-border { width: 3rem; height: 3rem; border-width: 0.3rem; }
+.modal-content { border-radius: 12px; border: none; }
+.modal-header { border-bottom: 1px solid #e2e8f0; padding: 1.25rem 1.5rem; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { border-top: 1px solid #e2e8f0; padding: 1rem 1.5rem; }
+.form-label { font-weight: 600; color: #475569; margin-bottom: 0.5rem; }
+.form-control { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.625rem 0.875rem; }
+.form-control:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+.text-muted { color: #64748b !important; }
+</style>
+<div th:replace="~{layout :: admin-sidebar('verify-payments')}"></div>
+<div class="main-content" id="main-content">
+    <div th:replace="~{layout :: header('Verify Payment Submissions')}"></div>
+    <div class="container-fluid py-3">
+        <p style="color:#64748b;font-size:0.95rem;margin-bottom:1.5rem;">Review and approve student payment proofs</p>
 
-    <!-- Hidden Logout Form -->
-    <form th:action="@{/logout}" method="post" id="logout-form" style="display: none;"></form>
-
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="page-header">
-            <div>
-                <h1 class="page-title">Verify Payment Submissions</h1>
-                <p class="page-subtitle">Review and approve student payment proofs</p>
-            </div>
-            <div class="pending-badge">
-                <i class="fas fa-clock"></i>
-                <span id="pending-count">0</span> Pending
-            </div>
-        </div>
-
-        <!-- Alert Messages -->
         <div id="success-alert" class="alert alert-success">
-            <i class="fas fa-check-circle"></i>
-            <span id="success-message"></span>
+            <i class="fas fa-check-circle"></i> <span id="success-message"></span>
         </div>
         <div id="error-alert" class="alert alert-danger">
-            <i class="fas fa-exclamation-circle"></i>
-            <span id="error-message"></span>
+            <i class="fas fa-exclamation-circle"></i> <span id="error-message"></span>
         </div>
 
-        <!-- Loading State -->
         <div id="loading-state" class="loading-spinner">
             <div class="spinner-border text-primary" role="status">
                 <span class="visually-hidden">Loading...</span>
@@ -404,7 +78,6 @@
             <p class="mt-3 text-muted">Loading payment submissions...</p>
         </div>
 
-        <!-- Empty State -->
         <div id="empty-state" class="content-card" style="display: none;">
             <div class="empty-state">
                 <i class="fas fa-check-double"></i>
@@ -413,7 +86,6 @@
             </div>
         </div>
 
-        <!-- Payments Table -->
         <div id="payments-table-container" class="content-card" style="display: none;">
             <div class="table-responsive">
                 <table class="table">
@@ -429,291 +101,144 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="payments-tbody">
-                        <!-- Rows will be populated by JavaScript -->
-                    </tbody>
+                    <tbody id="payments-tbody"></tbody>
                 </table>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Approve Modal -->
-    <div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="approveModalLabel">
-                        <i class="fas fa-check-circle text-success"></i> Approve Payment
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="approveModalLabel"><i class="fas fa-check-circle text-success"></i> Approve Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to approve this payment?</p>
+                <div class="mb-3">
+                    <label for="approve-remarks" class="form-label">Remarks (Optional)</label>
+                    <textarea class="form-control" id="approve-remarks" rows="3" placeholder="Add any notes about this approval..."></textarea>
                 </div>
-                <div class="modal-body">
-                    <p>Are you sure you want to approve this payment?</p>
-                    <div class="mb-3">
-                        <label for="approve-remarks" class="form-label">Remarks (Optional)</label>
-                        <textarea class="form-control" id="approve-remarks" rows="3" placeholder="Add any notes about this approval..."></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-success" id="confirm-approve-btn">
-                        <i class="fas fa-check"></i> Approve Payment
-                    </button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" id="confirm-approve-btn"><i class="fas fa-check"></i> Approve Payment</button>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Reject Modal -->
-    <div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="rejectModalLabel">
-                        <i class="fas fa-times-circle text-danger"></i> Reject Payment
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel"><i class="fas fa-times-circle text-danger"></i> Reject Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please provide a reason for rejecting this payment.</p>
+                <div class="mb-3">
+                    <label for="reject-remarks" class="form-label">Reason for Rejection <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="reject-remarks" rows="3" placeholder="Explain why this payment is being rejected..." required></textarea>
+                    <small class="text-muted">This reason will be visible to the student.</small>
                 </div>
-                <div class="modal-body">
-                    <p>Please provide a reason for rejecting this payment.</p>
-                    <div class="mb-3">
-                        <label for="reject-remarks" class="form-label">Reason for Rejection <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="reject-remarks" rows="3" placeholder="Explain why this payment is being rejected..." required></textarea>
-                        <small class="text-muted">This reason will be visible to the student.</small>
-                    </div>
-                    <div id="reject-error" class="text-danger" style="display: none;">
-                        <i class="fas fa-exclamation-triangle"></i> Please provide a reason for rejection.
-                    </div>
+                <div id="reject-error" class="text-danger" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i> Please provide a reason for rejection.
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" id="confirm-reject-btn">
-                        <i class="fas fa-times"></i> Reject Payment
-                    </button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-reject-btn"><i class="fas fa-times"></i> Reject Payment</button>
             </div>
         </div>
     </div>
+</div>
 
-    <script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js}" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        let pendingPayments = [];
-        let currentEnrollmentId = null;
-        const approveModal = new bootstrap.Modal(document.getElementById('approveModal'));
-        const rejectModal = new bootstrap.Modal(document.getElementById('rejectModal'));
+<div th:replace="~{layout :: footer-scripts}"></div>
+<script>
+    let pendingPayments = [];
+    let currentEnrollmentId = null;
+    let approveModal, rejectModal;
 
-        // Fetch pending payment verifications
-        async function fetchPendingPayments() {
-            try {
-                showLoading();
-                const response = await fetch('/api/academics/enrollments/pending-verification');
-                const data = await response.json();
+    document.addEventListener('DOMContentLoaded', () => {
+        approveModal = new bootstrap.Modal(document.getElementById('approveModal'));
+        rejectModal = new bootstrap.Modal(document.getElementById('rejectModal'));
+        fetchPendingPayments();
+    });
 
-                if (data.success && data.data) {
-                    pendingPayments = data.data;
-                    updatePendingCount(pendingPayments.length);
-                    renderPaymentsTable();
-                } else {
-                    showError('Failed to load pending payments');
-                }
-            } catch (error) {
-                console.error('Error fetching pending payments:', error);
-                showError('Error loading payment submissions. Please try again.');
-            } finally {
-                hideLoading();
-            }
-        }
+    async function fetchPendingPayments() {
+        try { showLoading();
+            const response = await fetch('/api/academics/enrollments/pending-verification');
+            const data = await response.json();
+            if (data.success && data.data) { pendingPayments = data.data; renderPaymentsTable(); }
+            else { showError('Failed to load pending payments'); }
+        } catch (error) { showError('Error loading payment submissions. Please try again.'); }
+        finally { hideLoading(); }
+    }
 
-        // Render payments table
-        function renderPaymentsTable() {
-            const tbody = document.getElementById('payments-tbody');
-            const tableContainer = document.getElementById('payments-table-container');
-            const emptyState = document.getElementById('empty-state');
+    function renderPaymentsTable() {
+        const tbody = document.getElementById('payments-tbody');
+        const tableContainer = document.getElementById('payments-table-container');
+        const emptyState = document.getElementById('empty-state');
+        if (pendingPayments.length === 0) { tableContainer.style.display = 'none'; emptyState.style.display = 'block'; return; }
+        tableContainer.style.display = 'block'; emptyState.style.display = 'none';
+        tbody.innerHTML = pendingPayments.map(enrollment => {
+            const submissionDate = enrollment.paymentSubmittedAt ? new Date(enrollment.paymentSubmittedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A';
+            return `<tr id="enrollment-row-${enrollment.id}">
+                <td><strong>${enrollment.studentName || 'N/A'}</strong><br><small class="text-muted">${enrollment.studentId || ''}</small></td>
+                <td>${enrollment.programName || 'N/A'}</td>
+                <td>${enrollment.semester || 'N/A'}</td>
+                <td><span class="badge badge-payment-method">${enrollment.paymentMethod || 'N/A'}</span></td>
+                <td><code>${enrollment.transactionId || 'N/A'}</code></td>
+                <td>${submissionDate}</td>
+                <td>${enrollment.receiptUrl ? `<a href="${enrollment.receiptUrl}" target="_blank" class="btn btn-sm btn-receipt btn-action"><i class="fas fa-file-pdf"></i> View Receipt</a>` : '<span class="text-muted">No receipt</span>'}</td>
+                <td>
+                    <button class="btn btn-sm btn-approve btn-action me-2" onclick="openApproveModal('${enrollment.id}')"><i class="fas fa-check"></i> Approve</button>
+                    <button class="btn btn-sm btn-reject btn-action" onclick="openRejectModal('${enrollment.id}')"><i class="fas fa-times"></i> Reject</button>
+                </td>
+            </tr>`;
+        }).join('');
+    }
 
-            if (pendingPayments.length === 0) {
-                tableContainer.style.display = 'none';
-                emptyState.style.display = 'block';
-                return;
-            }
+    function openApproveModal(enrollmentId) { currentEnrollmentId = enrollmentId; document.getElementById('approve-remarks').value = ''; approveModal.show(); }
+    function openRejectModal(enrollmentId) { currentEnrollmentId = enrollmentId; document.getElementById('reject-remarks').value = ''; document.getElementById('reject-error').style.display = 'none'; rejectModal.show(); }
 
-            tableContainer.style.display = 'block';
-            emptyState.style.display = 'none';
+    document.getElementById('confirm-approve-btn').addEventListener('click', async () => {
+        const remarks = document.getElementById('approve-remarks').value.trim();
+        await verifyPayment(currentEnrollmentId, true, remarks);
+        approveModal.hide();
+    });
 
-            tbody.innerHTML = pendingPayments.map(enrollment => {
-                const submissionDate = enrollment.paymentSubmittedAt 
-                    ? new Date(enrollment.paymentSubmittedAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    })
-                    : 'N/A';
+    document.getElementById('confirm-reject-btn').addEventListener('click', async () => {
+        const remarks = document.getElementById('reject-remarks').value.trim();
+        if (!remarks) { document.getElementById('reject-error').style.display = 'block'; return; }
+        document.getElementById('reject-error').style.display = 'none';
+        await verifyPayment(currentEnrollmentId, false, remarks);
+        rejectModal.hide();
+    });
 
-                return `
-                    <tr id="enrollment-row-${enrollment.id}">
-                        <td>
-                            <strong>${enrollment.studentName || 'N/A'}</strong>
-                            <br>
-                            <small class="text-muted">${enrollment.studentId || ''}</small>
-                        </td>
-                        <td>${enrollment.programName || 'N/A'}</td>
-                        <td>${enrollment.semester || 'N/A'}</td>
-                        <td>
-                            <span class="badge badge-payment-method">
-                                ${enrollment.paymentMethod || 'N/A'}
-                            </span>
-                        </td>
-                        <td>
-                            <code>${enrollment.transactionId || 'N/A'}</code>
-                        </td>
-                        <td>${submissionDate}</td>
-                        <td>
-                            ${enrollment.receiptUrl 
-                                ? `<a href="${enrollment.receiptUrl}" target="_blank" class="btn btn-sm btn-receipt btn-action">
-                                    <i class="fas fa-file-pdf"></i> View Receipt
-                                   </a>`
-                                : '<span class="text-muted">No receipt</span>'
-                            }
-                        </td>
-                        <td>
-                            <button class="btn btn-sm btn-approve btn-action me-2" onclick="openApproveModal('${enrollment.id}')">
-                                <i class="fas fa-check"></i> Approve
-                            </button>
-                            <button class="btn btn-sm btn-reject btn-action" onclick="openRejectModal('${enrollment.id}')">
-                                <i class="fas fa-times"></i> Reject
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
+    async function verifyPayment(enrollmentId, approved, remarks) {
+        try {
+            const response = await fetch(`/api/academics/enrollments/${enrollmentId}/verify-payment`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ approved, remarks: remarks || null })
+            });
+            const data = await response.json();
+            if (data.success) {
+                showSuccess(data.message || (approved ? 'Payment approved successfully!' : 'Payment rejected successfully!'));
+                pendingPayments = pendingPayments.filter(p => p.id !== enrollmentId);
+                const row = document.getElementById(`enrollment-row-${enrollmentId}`);
+                if (row) { row.style.transition = 'opacity 0.3s ease'; row.style.opacity = '0'; setTimeout(() => renderPaymentsTable(), 300); }
+            } else { showError(data.message || 'Failed to verify payment'); }
+        } catch (error) { showError('Error processing payment verification. Please try again.'); }
+    }
 
-        // Open approve modal
-        function openApproveModal(enrollmentId) {
-            currentEnrollmentId = enrollmentId;
-            document.getElementById('approve-remarks').value = '';
-            approveModal.show();
-        }
-
-        // Open reject modal
-        function openRejectModal(enrollmentId) {
-            currentEnrollmentId = enrollmentId;
-            document.getElementById('reject-remarks').value = '';
-            document.getElementById('reject-error').style.display = 'none';
-            rejectModal.show();
-        }
-
-        // Confirm approve
-        document.getElementById('confirm-approve-btn').addEventListener('click', async () => {
-            const remarks = document.getElementById('approve-remarks').value.trim();
-            await verifyPayment(currentEnrollmentId, true, remarks);
-            approveModal.hide();
-        });
-
-        // Confirm reject
-        document.getElementById('confirm-reject-btn').addEventListener('click', async () => {
-            const remarks = document.getElementById('reject-remarks').value.trim();
-            const errorDiv = document.getElementById('reject-error');
-
-            if (!remarks) {
-                errorDiv.style.display = 'block';
-                return;
-            }
-
-            errorDiv.style.display = 'none';
-            await verifyPayment(currentEnrollmentId, false, remarks);
-            rejectModal.hide();
-        });
-
-        // Verify payment (approve or reject)
-        async function verifyPayment(enrollmentId, approved, remarks) {
-            try {
-                const response = await fetch(`/api/academics/enrollments/${enrollmentId}/verify-payment`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        approved: approved,
-                        remarks: remarks || null
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    showSuccess(data.message || (approved ? 'Payment approved successfully!' : 'Payment rejected successfully!'));
-                    
-                    // Remove from list
-                    pendingPayments = pendingPayments.filter(p => p.id !== enrollmentId);
-                    updatePendingCount(pendingPayments.length);
-                    
-                    // Remove row with animation
-                    const row = document.getElementById(`enrollment-row-${enrollmentId}`);
-                    if (row) {
-                        row.style.transition = 'opacity 0.3s ease';
-                        row.style.opacity = '0';
-                        setTimeout(() => {
-                            renderPaymentsTable();
-                        }, 300);
-                    }
-                } else {
-                    showError(data.message || 'Failed to verify payment');
-                }
-            } catch (error) {
-                console.error('Error verifying payment:', error);
-                showError('Error processing payment verification. Please try again.');
-            }
-        }
-
-        // Update pending count
-        function updatePendingCount(count) {
-            document.getElementById('pending-count').textContent = count;
-            document.getElementById('sidebar-pending-count').textContent = count;
-            
-            if (count === 0) {
-                document.getElementById('sidebar-pending-count').style.display = 'none';
-            } else {
-                document.getElementById('sidebar-pending-count').style.display = 'block';
-            }
-        }
-
-        // Show/hide loading
-        function showLoading() {
-            document.getElementById('loading-state').style.display = 'block';
-            document.getElementById('payments-table-container').style.display = 'none';
-            document.getElementById('empty-state').style.display = 'none';
-        }
-
-        function hideLoading() {
-            document.getElementById('loading-state').style.display = 'none';
-        }
-
-        // Show success message
-        function showSuccess(message) {
-            const alert = document.getElementById('success-alert');
-            document.getElementById('success-message').textContent = message;
-            alert.style.display = 'block';
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
-
-        // Show error message
-        function showError(message) {
-            const alert = document.getElementById('error-alert');
-            document.getElementById('error-message').textContent = message;
-            alert.style.display = 'block';
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchPendingPayments();
-        });
-    </script>
+    function showLoading() { document.getElementById('loading-state').style.display = 'block'; document.getElementById('payments-table-container').style.display = 'none'; document.getElementById('empty-state').style.display = 'none'; }
+    function hideLoading() { document.getElementById('loading-state').style.display = 'none'; }
+    function showSuccess(message) { document.getElementById('success-message').textContent = message; document.getElementById('success-alert').style.display = 'block'; setTimeout(() => { document.getElementById('success-alert').style.display = 'none'; }, 5000); }
+    function showError(message) { document.getElementById('error-message').textContent = message; document.getElementById('error-alert').style.display = 'block'; setTimeout(() => { document.getElementById('error-alert').style.display = 'none'; }, 5000); }
+</script>
 </body>
 </html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Admission Counselor - Lead Details')}"></head>
+<body>
+    <div th:replace="~{layout :: counselor-sidebar('my-leads')}"></div>
+    <div class="main-content">
+        <div th:replace="~{layout :: header('Lead Details')}"></div>
+        <div class="page-content">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/counselor/leads/my}">My Leads</a></li>
+                    <li class="breadcrumb-item active" th:text="${lead.firstName + ' ' + lead.lastName}">Lead</li>
+                </ol>
+            </nav>
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                        <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-user me-2 text-primary"></i>Lead Information</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-3"><strong>Name:</strong> <span th:text="${lead.firstName + ' ' + lead.lastName}">Name</span></div>
+                            <div class="mb-3"><strong>Email:</strong> <a th:href="'mailto:' + ${lead.email}" th:text="${lead.email}">Email</a></div>
+                            <div class="mb-3"><strong>Phone:</strong> <span th:text="${lead.phone}">Phone</span></div>
+                            <div class="mb-3"><strong>City/State:</strong> <span th:text="${lead.city + ', ' + lead.state}">City, State</span></div>
+                            <div class="mb-3"><strong>Inquiry:</strong> <span class="badge bg-info" th:text="${lead.inquiryType.name()}">Type</span></div>
+                            <div class="mb-3"><strong>Source:</strong> <span th:text="${lead.source}">Source</span></div>
+                            <div class="mb-3"><strong>Generator:</strong> <span th:text="${lead.generatedBy?.username ?: 'Public'}">Generator</span></div>
+                            <div class="mb-3"><strong>Notes:</strong> <p class="text-muted mb-0" th:text="${lead.notes}">Notes</p></div>
+                            <div><strong>Created:</strong> <span th:text="${#temporals.format(lead.createdAt, 'MMM dd, yyyy HH:mm')}">Date</span></div>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow-sm mt-4" style="border-radius: 16px;">
+                        <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-tasks me-2 text-primary"></i>Update Status</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form th:action="@{/counselor/leads/{id}/status(id=${lead.id})}" method="post" class="d-flex gap-2">
+                                <select name="status" class="form-select">
+                                    <option th:each="s : ${statuses}" th:value="${s.name()}" th:selected="${s == lead.status}" th:text="${s.name()}">Status</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Update</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                        <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-comment-dots me-2 text-primary"></i>Follow-Up History</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form th:action="@{/counselor/leads/{id}/follow-up(id=${lead.id})}" method="post" class="mb-4 p-3" style="background: #f8fafc; border-radius: 12px;">
+                                <h6 class="fw-bold mb-3"><i class="fas fa-plus-circle me-1 text-primary"></i>Add Follow-Up</h6>
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <select name="type" class="form-select form-select-sm" required>
+                                            <option th:each="t : ${followUpTypes}" th:value="${t.name()}" th:text="${t.name()}">Type</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="datetime-local" name="nextFollowUpAt" class="form-control form-control-sm" placeholder="Next follow-up">
+                                    </div>
+                                    <div class="col-md-12 mb-2">
+                                        <textarea name="notes" class="form-control form-control-sm" rows="2" placeholder="Follow-up notes..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i>Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div th:if="${#lists.isEmpty(followUps)}" class="text-center py-4">
+                                <i class="fas fa-comments fa-2x text-muted mb-2"></i>
+                                <p class="text-muted">No follow-ups recorded yet.</p>
+                            </div>
+                            <div th:unless="${#lists.isEmpty(followUps)}">
+                                <div th:each="fu : ${followUps}" class="mb-3 pb-3" style="border-bottom: 1px solid #f1f5f9;">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-secondary" th:text="${fu.type.name()}">Type</span>
+                                        <small class="text-muted" th:text="${#temporals.format(fu.performedAt, 'MMM dd, yyyy HH:mm')}">Date</small>
+                                    </div>
+                                    <p class="mt-2 mb-1" th:text="${fu.notes}">Notes</p>
+                                    <small class="text-muted" th:if="${fu.nextFollowUpAt != null}">
+                                        <i class="far fa-clock me-1"></i>Next: <span th:text="${#temporals.format(fu.nextFollowUpAt, 'MMM dd, yyyy HH:mm')}">Date</span>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

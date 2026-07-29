@@ -37,6 +37,18 @@ public class SecurityUtils {
         return false;
     }
 
+    public static boolean hasAnyAuthority(String... authorities) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) return false;
+        var userAuthorities = auth.getAuthorities().stream()
+                .map(a -> a.getAuthority())
+                .collect(java.util.stream.Collectors.toSet());
+        for (String authority : authorities) {
+            if (userAuthorities.contains(authority)) return true;
+        }
+        return false;
+    }
+
     public static boolean isAuthenticated() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return authentication != null && authentication.isAuthenticated() 

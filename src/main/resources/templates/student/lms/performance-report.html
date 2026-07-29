@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Performance Report')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('performance')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Performance Report')}"></div>
+
+        <div class="page-content">
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}">Error</div>
+
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+                <a th:href="@{/student/dashboard}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Dashboard
+                </a>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>Print / PDF
+                </button>
+            </div>
+
+            <!-- Student Info -->
+            <div class="card border-0 shadow-sm p-4 bg-white mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h5 class="text-dark font-weight-bold mb-2" th:text="${student.name}">Student Name</h5>
+                        <p class="mb-0 text-muted small">
+                            <span class="fw-bold">ID:</span> <span th:text="${student.rollNumber}">STU-001</span>
+                            <span class="ms-3 fw-bold">Semester:</span>
+                            <span class="badge bg-primary" th:text="${student.entrySemester != null ? student.entrySemester : 'N/A'}">3</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0 text-muted small">
+                            <span class="fw-bold">Total Subjects:</span>
+                            <span class="badge bg-secondary" th:text="${#lists.size(subjects)}">5</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty state -->
+            <div th:if="${#lists.isEmpty(subjects)}" class="text-center py-5">
+                <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                <p class="text-muted">No performance data available yet.</p>
+            </div>
+
+            <!-- Per-Subject Performance Cards -->
+            <div th:each="subReport : ${subjects}" th:with="sub=${subReport.subject}">
+                <div class="card border-0 shadow-sm p-4 bg-white mb-4">
+                    <!-- Subject Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="badge bg-primary mb-1" th:text="${sub.subjectCode}">CS-101</span>
+                            <h5 class="fw-bold text-dark mb-0" th:text="${sub.subjectName}">Subject Name</h5>
+                            <small class="text-muted" th:text="${sub.creditHours + ' Credit Hours — Semester ' + sub.semesterNumber}">Credits</small>
+                        </div>
+                        <div th:if="${subReport.courseResult != null}" th:with="cr=${subReport.courseResult}">
+                            <span class="badge fs-6 me-1" th:classappend="${cr.status == 'PASSED' ? 'bg-success' : 'bg-danger'}"
+                                  th:text="${cr.letterGrade != null ? cr.letterGrade : '-'}">A</span>
+                            <span class="badge bg-dark fs-6" th:text="${cr.gpaPoints != null ? cr.gpaPoints : '-'}">4.0</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Attendance -->
+                        <div class="col-md-6" th:if="${subReport.attendance != null}" th:with="att=${subReport.attendance}">
+                            <div class="p-3 rounded-3 bg-light h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold small text-uppercase text-muted"><i class="fas fa-clipboard-check me-1"></i>Attendance</span>
+                                    <span class="badge" th:classappend="${att.eligible ? 'bg-success' : 'bg-danger'}"
+                                          th:text="${att.eligible ? 'Eligible' : 'At Risk'}">Eligible</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="h4 mb-0" th:classappend="${att.eligible ? 'text-success' : 'text-danger'}"
+                                          th:text="${att.percentage + '%'}">85%</span>
+                                    <small class="text-muted" th:text="${'(' + att.present + '/' + att.total + ' lectures)'}">(5/10)</small>
+                                </div>
+                                <div class="progress mt-2" style="height: 6px;">
+                                    <div class="progress-bar" th:classappend="${att.eligible ? 'bg-success' : 'bg-danger'}"
+                                         th:style="'width: ' + att.percentage + '%'" role="progressbar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overall Result -->
+                        <div class="col-md-6" th:if="${subReport.courseResult != null}" th:with="cr=${subReport.courseResult}">
+                            <div class="p-3 rounded-3 bg-light h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold small text-uppercase text-muted"><i class="fas fa-star me-1"></i>Overall Grade</span>
+                                    <span class="badge" th:classappend="${cr.status == 'PASSED' ? 'bg-success' : 'bg-danger'}"
+                                          th:text="${cr.status}">PASSED</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="h3 mb-0 text-dark fw-bold" th:text="${cr.percentage != null ? cr.percentage + '%' : '-'}">85%</span>
+                                    <span class="h5 mb-0 text-muted" th:text="${'Grade: ' + (cr.letterGrade != null ? cr.letterGrade : '-')}">A</span>
+                                    <span class="h5 mb-0 text-muted" th:text="${'GPA: ' + (cr.gpaPoints != null ? cr.gpaPoints : '-')}">4.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Component Scores Table -->
+                    <div class="mt-3">
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Title</th>
+                                    <th>Score</th>
+                                    <th>Max</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Quiz rows -->
+                                <tr th:if="${subReport.quizzes != null and !#lists.isEmpty(subReport.quizzes)}"
+                                    th:each="qz : ${subReport.quizzes}">
+                                    <td><span class="badge bg-warning text-dark">Quiz</span></td>
+                                    <td th:text="${qz.title}">Quiz 1</td>
+                                    <td th:text="${qz.score != null ? qz.score : '-'}">5</td>
+                                    <td th:text="${qz.maxMarks}">10</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${qz.status == 'COMPLETED' ? 'bg-success' : (qz.status == 'STARTED' ? 'bg-warning text-dark' : 'bg-secondary')}"
+                                              th:text="${qz.status == 'COMPLETED' ? 'Completed' : (qz.status == 'STARTED' ? 'In Progress' : 'Not Attempted')}">Completed</span>
+                                    </td>
+                                </tr>
+                                <!-- Assignment rows -->
+                                <tr th:if="${subReport.assignments != null and !#lists.isEmpty(subReport.assignments)}"
+                                    th:each="asm : ${subReport.assignments}">
+                                    <td><span class="badge bg-info text-white">Assignment</span></td>
+                                    <td th:text="${asm.title}">Lab 1</td>
+                                    <td th:text="${asm.marksObtained != null ? asm.marksObtained : '-'}">8</td>
+                                    <td th:text="${asm.maxMarks}">10</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${asm.status == 'GRADED' ? 'bg-success' : (asm.status == 'SUBMITTED' ? 'bg-info' : (asm.status == 'REJECTED' ? 'bg-danger' : 'bg-secondary'))}"
+                                              th:text="${asm.status == 'GRADED' ? 'Graded' : (asm.status == 'SUBMITTED' ? 'Submitted' : (asm.status == 'REJECTED' ? 'Rejected' : 'Not Submitted'))}">Graded</span>
+                                    </td>
+                                </tr>
+                                <!-- Mid Exam row -->
+                                <tr th:if="${subReport.midExam != null}" th:with="mid=${subReport.midExam}">
+                                    <td><span class="badge bg-primary">Mid Exam</span></td>
+                                    <td th:text="${mid.title}">Midterm</td>
+                                    <td th:text="${mid.score != null ? mid.score : '-'}">18</td>
+                                    <td th:text="${mid.maxMarks}">30</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${mid.status == 'EVALUATED' ? 'bg-success' : (mid.status == 'SUBMITTED' ? 'bg-info' : (mid.status == 'STARTED' ? 'bg-warning text-dark' : 'bg-secondary'))}"
+                                              th:text="${mid.status == 'EVALUATED' ? 'Evaluated' : (mid.status == 'SUBMITTED' ? 'Pending' : (mid.status == 'STARTED' ? 'In Progress' : 'Not Attempted'))}">Evaluated</span>
+                                    </td>
+                                </tr>
+                                <!-- Final Exam row -->
+                                <tr th:if="${subReport.finalExam != null}" th:with="fin=${subReport.finalExam}">
+                                    <td><span class="badge bg-danger">Final Exam</span></td>
+                                    <td th:text="${fin.title}">Final</td>
+                                    <td th:text="${fin.score != null ? fin.score : '-'}">42</td>
+                                    <td th:text="${fin.maxMarks}">50</td>
+                                    <td>
+                                        <span class="badge" th:classappend="${fin.status == 'EVALUATED' ? 'bg-success' : (fin.status == 'SUBMITTED' ? 'bg-info' : (fin.status == 'STARTED' ? 'bg-warning text-dark' : 'bg-secondary'))}"
+                                              th:text="${fin.status == 'EVALUATED' ? 'Evaluated' : (fin.status == 'SUBMITTED' ? 'Pending' : (fin.status == 'STARTED' ? 'In Progress' : 'Not Attempted'))}">Evaluated</span>
+                                    </td>
+                                </tr>
+                                <!-- No data row -->
+                                <tr th:if="${(subReport.quizzes == null or #lists.isEmpty(subReport.quizzes))
+                                    and (subReport.assignments == null or #lists.isEmpty(subReport.assignments))
+                                    and subReport.midExam == null and subReport.finalExam == null">
+                                    <td colspan="5" class="text-center text-muted py-3">No assessments published yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- CourseResult Details Box -->
+                    <div th:if="${subReport.courseResult != null}" th:with="cr=${subReport.courseResult}" class="mt-3 p-3 rounded-3" th:classappend="${cr.status == 'PASSED' ? 'bg-success bg-opacity-10' : 'bg-danger bg-opacity-10'}">
+                        <div class="row text-center">
+                            <div class="col-3">
+                                <small class="text-muted d-block">Quiz %</small>
+                                <strong th:text="${cr.quizMarks != null ? cr.quizMarks + '%' : '-'}">80%</strong>
+                            </div>
+                            <div class="col-3">
+                                <small class="text-muted d-block">Assignment %</small>
+                                <strong th:text="${cr.assignmentMarks != null ? cr.assignmentMarks + '%' : '-'}">85%</strong>
+                            </div>
+                            <div class="col-3">
+                                <small class="text-muted d-block">Mid %</small>
+                                <strong th:text="${cr.midMarks != null ? cr.midMarks + '%' : '-'}">70%</strong>
+                            </div>
+                            <div class="col-3">
+                                <small class="text-muted d-block">Final %</small>
+                                <strong th:text="${cr.finalMarks != null ? cr.finalMarks + '%' : '-'}">90%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

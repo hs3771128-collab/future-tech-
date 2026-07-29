@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Admission Counselor - Targets')}"></head>
+<body>
+    <div th:replace="~{layout :: counselor-sidebar('targets')}"></div>
+    <div class="main-content">
+        <div th:replace="~{layout :: header('My Targets')}"></div>
+        <div class="page-content">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-bullseye me-2 text-primary"></i>Monthly Targets & Progress</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div th:if="${#lists.isEmpty(targets)}" class="text-center py-5">
+                        <i class="fas fa-bullseye fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No targets assigned for this month. Contact your administrator.</p>
+                    </div>
+                    <div th:unless="${#lists.isEmpty(targets)}">
+                        <div th:each="target : ${targets}" class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0" th:text="${target.region.name}">Region Name</h6>
+                                <span class="text-muted small" th:text="${target.month + '/' + target.year}">Month/Year</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Leads Target</span>
+                                            <span th:text="${target.achievedLeads + ' / ' + (target.monthlyTarget != null ? target.monthlyTarget : 'N/A')}">0/0</span>
+                                        </div>
+                                        <div class="progress" style="height: 10px;" th:if="${target.monthlyTarget != null and target.monthlyTarget > 0}">
+                                            <div class="progress-bar" th:style="'width: ' + Math.min(target.achievedLeads * 100 / target.monthlyTarget, 100) + '%'" th:classappend="${target.achievedLeads >= target.monthlyTarget ? 'bg-success' : 'bg-primary'}"></div>
+                                        </div>
+                                        <small class="text-muted" th:if="${target.monthlyTarget != null and target.monthlyTarget > 0}" th:text="${Math.round(target.achievedLeads * 100 / target.monthlyTarget) + '% complete'}"></small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3" style="background: #f8fafc; border-radius: 12px;">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span>Conversions</span>
+                                            <span th:text="${target.achievedConversions + ' / ' + (target.quarterlyTarget != null ? target.quarterlyTarget : 'N/A')}">0/0</span>
+                                        </div>
+                                        <div class="progress" style="height: 10px;" th:if="${target.quarterlyTarget != null and target.quarterlyTarget > 0}">
+                                            <div class="progress-bar bg-success" th:style="'width: ' + Math.min(target.achievedConversions * 100 / target.quarterlyTarget, 100) + '%'"></div>
+                                        </div>
+                                        <small class="text-muted" th:if="${target.quarterlyTarget != null and target.quarterlyTarget > 0}" th:text="${Math.round(target.achievedConversions * 100 / target.quarterlyTarget) + '% complete'}"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

@@ -1,247 +1,373 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Future Tech University Portal</title>
-    <link th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css}" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <title>Future Tech University — Empowering Tomorrow's Leaders Today</title>
+    <meta name="description" content="Future Tech University offers world-class academic programs, cutting-edge research, and a vibrant campus community. Apply now for Fall 2026.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/landing.css}" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-        :root {
-            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            --bg-color: #f8fafc;
-            --card-border: #e2e8f0;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-        }
-
-        * {
-            border-radius: 12px !important;
-        }
-
-        body {
-            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            min-height: 100vh;
-        }
-
-        .hero-section {
-            background: var(--primary-gradient);
-            padding: 6rem 2rem;
-            text-align: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
-            animation: pulse 15s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(-30%, -30%); }
-            50% { transform: translate(-70%, -70%); }
-        }
-
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            margin-bottom: 2.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1.25rem 2rem;
-            border: none;
-            font-size: 1.1rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .search-input:focus {
-            outline: none;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .search-button {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--primary-gradient);
-            border: none;
-            padding: 0.75rem 1.5rem;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .search-button:hover {
-            transform: translateY(-50%) scale(1.05);
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
-        }
-
-        .role-cards {
-            max-width: 1200px;
-            margin: -3rem auto 4rem;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .role-card {
-            background: white;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            height: 100%;
-        }
-
-        .role-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-        }
-
-        .role-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--primary-gradient);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-            color: white;
-        }
-
-        .role-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .role-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .btn-role {
-            background: var(--primary-gradient);
-            border: none;
-            color: white;
-            font-weight: 600;
-            padding: 0.75rem 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-role:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
-            background: var(--primary-gradient);
-        }
-
-        .auth-actions {
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .auth-actions .btn {
-            margin: 0.5rem;
-        }
+        body { margin: 0; padding: 0; background: #fff; font-family: 'Plus Jakarta Sans', sans-serif; }
+        a.skip-link { position: absolute; top: -100px; left: 8px; z-index: 9999; background: #4f46e5; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: top 0.2s; }
+        a.skip-link:focus { top: 8px; }
     </style>
 </head>
 <body>
-    <!-- Hero Section -->
-    <div class="hero-section">
-        <h1 class="hero-title">Welcome to Future Tech</h1>
-        <p class="hero-subtitle">Your Gateway to Academic Excellence</p>
-        
-        <!-- Search Bar -->
-        <div class="search-container">
-            <input type="text" class="search-input" placeholder="Search programs, courses, or resources...">
-            <button class="search-button">
-                <i class="fas fa-search"></i>
-            </button>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-landing" role="navigation" aria-label="Main navigation">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/index}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> FTU</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="#inquiry">Contact</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a th:href="@{/login}" class="btn-nav-login"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login</a>
+                <a th:href="@{/signup}" class="btn-nav-signup">Get Started <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
         </div>
     </div>
+</nav>
 
-    <!-- Role Selection Cards -->
+<!-- ===== HERO ===== -->
+<section class="hero" id="main-content" aria-label="Welcome to Future Tech University">
+    <div class="hero-shapes" aria-hidden="true">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+    </div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-content reveal">
+        <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span> Fall 2026 Admissions Now Open</div>
+        <h1 class="hero-title">Shape Your Future at <span>Future Tech</span></h1>
+        <p class="hero-subtitle">Where innovation meets education. Join a global community of 10,000+ students and 500+ faculty across 50+ cutting-edge programs designed for tomorrow's leaders.</p>
+        <div class="hero-cta">
+            <a th:href="@{/signup}" class="btn-hero-primary">Apply Now <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#programs" class="btn-hero-secondary">Explore Programs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator" aria-hidden="true">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- ===== STATISTICS ===== -->
+<section class="stats-section" aria-label="University statistics">
     <div class="container">
-        <div class="role-cards">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="role-card">
-                        <div class="role-icon">
-                            <i class="fas fa-user-graduate"></i>
-                        </div>
-                        <h3 class="role-title">Student</h3>
-                        <p class="role-description">Access your dashboard, view grades, manage enrollment, and track academic progress.</p>
-                        <a th:href="@{/login}" class="btn btn-role">Student Portal</a>
+        <div class="row justify-content-center" th:if="${programs != null}">
+            <div class="col-6 col-md-3 stat-item reveal-stagger visible">
+                <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="stat-number" th:text="${#lists.size(programs)} + '+'">50+</div>
+                <div class="stat-label">Programs</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item reveal-stagger visible">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Students</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item reveal-stagger visible">
+                <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Faculty</div>
+            </div>
+            <div class="col-6 col-md-3 stat-item reveal-stagger visible">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Employability</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="programs-section" id="programs" aria-label="Academic programs">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-number">Our Programs</div>
+            <h2>Explore <span>Academic Programs</span></h2>
+            <p>Choose from a wide range of undergraduate, graduate, and doctoral programs designed to launch your career.</p>
+        </div>
+        <div class="row g-4" th:if="${programs != null and !#lists.isEmpty(programs)}">
+            <div class="col-lg-4 col-md-6" th:each="p : ${programs}">
+                <div class="program-card">
+                    <span class="program-card-badge" th:text="${p.active} ? 'Active' : 'Inactive'">Active</span>
+                    <div class="program-code" th:text="'Code: ' + ${p.programCode}">Code: CS</div>
+                    <h3 th:text="${p.programName}">Computer Science</h3>
+                    <p class="program-desc" th:text="${p.description} ?: 'A comprehensive program designed to equip students with cutting-edge knowledge and practical skills.'">Program description</p>
+                    <div class="program-meta">
+                        <div class="program-meta-item"><i class="fas fa-clock" aria-hidden="true"></i> <span><strong th:text="${p.durationYears}">4</strong> Years</span></div>
+                        <div class="program-meta-item"><i class="fas fa-book" aria-hidden="true"></i> <span><strong th:text="${p.totalCredits}">130</strong> Credits</span></div>
+                        <div class="program-meta-item"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> <span>PKR <strong th:text="${#numbers.formatDecimal(p.programFee, 0, 0)}">500,000</strong></span></div>
+                        <div class="program-meta-item"><i class="fas fa-users" aria-hidden="true"></i> <span><strong th:text="${p.maxSeats} ?: 'Unlimited'}">100</strong> Seats</span></div>
                     </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="role-card">
-                        <div class="role-icon">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-                        <h3 class="role-title">Staff</h3>
-                        <p class="role-description">Manage courses, track student attendance, and handle administrative tasks efficiently.</p>
-                        <a th:href="@{/login}" class="btn btn-role">Staff Portal</a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="role-card">
-                        <div class="role-icon">
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                        <h3 class="role-title">Admin</h3>
-                        <p class="role-description">Full system access to manage users, programs, finance, and university operations.</p>
-                        <a th:href="@{/admin/dashboard}" class="btn btn-role">Admin Panel</a>
+                    <div class="program-card-actions">
+                        <button class="btn btn-view-details" th:onclick="'viewProgram(\'' + ${p.id} + '\')'" th:aria-label="'View details for ' + ${p.programName}"><i class="fas fa-info-circle" aria-hidden="true"></i> Details</button>
+                        <a th:href="@{/signup}" class="btn btn-apply">Apply Now <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Quick Auth Actions -->
-        <div class="auth-actions">
-            <a th:href="@{/login}" class="btn btn-primary btn-lg">Login</a>
-            <a th:href="@{/signup}" class="btn btn-secondary btn-lg">Sign Up</a>
+        <div class="programs-empty" th:if="${programs == null or #lists.isEmpty(programs)}">
+            <i class="fas fa-book-open"></i>
+            <h4>Programs Coming Soon</h4>
+            <p>Our academic programs are being updated. Please check back later.</p>
         </div>
     </div>
+</section>
+
+<!-- ===== PROGRAM DETAIL MODAL ===== -->
+<div class="modal fade" id="programModal" tabindex="-1" aria-labelledby="programModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="programModalLabel">Program Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="programModalBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a th:href="@{/signup}" class="btn btn-apply">Apply Now <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section" id="features" aria-label="University features">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-number">Why Choose Us</div>
+            <h2>Everything You Need to <span>Succeed</span></h2>
+            <p>World-class infrastructure, dedicated faculty, and a vibrant campus life — all designed to help you reach your full potential.</p>
+        </div>
+        <div class="row g-4" th:if="${features != null and !#lists.isEmpty(features)}">
+            <div class="col-lg-4 col-md-6" th:each="f : ${features}">
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true"><i class="fas" th:class="${f.icon}"></i></div>
+                    <h4 th:text="${f.title}">Feature Title</h4>
+                    <p th:text="${f.description}">Feature description goes here.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center py-5 text-muted" th:if="${features == null or #lists.isEmpty(features)}">
+            <i class="fas fa-star fa-3x mb-3" style="opacity:0.3" aria-hidden="true"></i>
+            <p>Features are being updated.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section" id="testimonials" aria-label="Student testimonials">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-number">Testimonials</div>
+            <h2>What Our <span>Students Say</span></h2>
+            <p>Hear from our alumni and current students about their journey at Future Tech University.</p>
+        </div>
+        <div class="row g-4" th:if="${testimonials != null and !#lists.isEmpty(testimonials)}">
+            <div class="col-lg-4 col-md-6" th:each="t : ${testimonials}">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars" th:title="'Rating: ' + ${t.starRating} + ' out of 5'" th:aria-label="'Rated ' + ${t.starRating} + ' out of 5 stars'">
+                        <span th:each="i : ${#numbers.sequence(1, t.starRating)}">★</span><span th:each="i : ${#numbers.sequence(1, 5 - t.starRating)}" style="color:#e2e8f0;">★</span>
+                    </div>
+                    <p class="testimonial-text" th:text="${t.quote}">Testimonial quote</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" th:text="${t.initials} ?: ${#strings.substring(t.studentName, 0, 1)}" aria-hidden="true">JD</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name" th:text="${t.studentName}">John Doe</div>
+                            <div class="testimonial-role" th:text="${t.role}">Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center py-5 text-muted" th:if="${testimonials == null or #lists.isEmpty(testimonials)}">
+            <i class="fas fa-comment-dots fa-3x mb-3" style="opacity:0.3" aria-hidden="true"></i>
+            <p>Student testimonials coming soon.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== INQUIRY / CONTACT ===== -->
+<section class="inquiry-section" id="inquiry" aria-label="Contact us">
+    <div class="container" style="position:relative;z-index:2;">
+        <div class="section-header reveal">
+            <div class="section-number" style="color:rgba(255,255,255,0.6)">Get In Touch</div>
+            <h2 style="color:white">Have Questions? <span>We're Here to Help</span></h2>
+            <p style="color:rgba(255,255,255,0.65)">Our admissions team is ready to assist you with any questions about programs, applications, or campus life.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="inquiry-card">
+                    <form id="inquiryForm" novalidate>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="inqName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="inqName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="inqEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="inqEmail" placeholder="name@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="inqPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="inqPhone" placeholder="+92 300 0000000">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="inqInterest" class="form-label">Program of Interest</label>
+                                <select class="form-select" id="inqInterest">
+                                    <option value="">Select a program...</option>
+                                    <option th:each="p : ${programs ?: {}}" th:value="${p.programName}" th:text="${p.programName}">Computer Science</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="inqMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="inqMessage" rows="3" placeholder="Tell us how we can help..." required></textarea>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="submit" class="btn-hero-primary" id="inquiryBtn">Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="footer-brand"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Future Tech University</div>
+                <p style="color:rgba(255,255,255,0.5);font-size:0.875rem;line-height:1.625;">Empowering tomorrow's leaders today through innovative education, cutting-edge research, and a commitment to excellence since 2010.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <h5>Quick Links</h5>
+                <a th:href="@{/index}">Home</a>
+                <a href="#programs">Programs</a>
+                <a href="#features">Features</a>
+                <a href="#testimonials">Testimonials</a>
+                <a th:href="@{/login}">Student Portal</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6">
+                <h5>Academics</h5>
+                <a href="#programs">Undergraduate</a>
+                <a href="#programs">Graduate</a>
+                <a href="#programs">Doctoral</a>
+                <a href="#programs">Online Learning</a>
+                <a href="#">Research</a>
+            </div>
+            <div class="col-lg-3 col-md-4">
+                <h5>Contact Us</h5>
+                <div class="contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 42 Innovation Drive, Tech Valley, Pakistan</div>
+                <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i> +92 300 111 2222</div>
+                <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i> admissions@futuretech.edu</div>
+                <div class="contact-item"><i class="fas fa-clock" aria-hidden="true"></i> Mon-Fri: 8:00 AM - 5:00 PM</div>
+                <div class="footer-map-placeholder">
+                    <i class="fas fa-map-marked-alt fa-2x" aria-hidden="true"></i>
+                    <span>Campus Map</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Future Tech University. All rights reserved. | <a th:href="@{/login}">Privacy Policy</a> | <a th:href="@{/login}">Terms of Service</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Back to top
+    var backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) backBtn.classList.add('visible');
+        else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Scroll reveal
+    var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                if (e.target.classList.contains('reveal-stagger')) e.target.classList.add('visible');
+                else e.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-stagger').forEach(function(el) {
+        revealObserver.observe(el);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        document.querySelector('.navbar-landing').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Inquiry form
+    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = document.getElementById('inquiryBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+        btn.disabled = true;
+        setTimeout(function() {
+            btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Message Sent!';
+            setTimeout(function() {
+                btn.innerHTML = 'Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i>';
+                btn.disabled = false;
+                document.getElementById('inquiryForm').reset();
+            }, 2000);
+        }, 1500);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Program detail modal
+    function viewProgram(id) {
+        var p = programs.find(function(x) { return x.id === id; });
+        if (!p) return;
+        var body = document.getElementById('programModalBody');
+        var fee = p.programFee ? 'PKR ' + Number(p.programFee).toLocaleString() : 'N/A';
+        body.innerHTML = '<div class="row"><div class="col-md-6"><div class="detail-row"><span class="detail-label">Program Code</span><span class="detail-value">' + (p.programCode || 'N/A') + '</span></div></div><div class="col-md-6"><div class="detail-row"><span class="detail-label">Duration</span><span class="detail-value">' + (p.durationYears || 0) + ' Years</span></div></div></div><div class="row"><div class="col-md-6"><div class="detail-row"><span class="detail-label">Total Credits</span><span class="detail-value">' + (p.totalCredits || 0) + '</span></div></div><div class="col-md-6"><div class="detail-row"><span class="detail-label">Program Fee</span><span class="detail-value">' + fee + '</span></div></div></div><div class="row"><div class="col-md-6"><div class="detail-row"><span class="detail-label">Max Seats</span><span class="detail-value">' + (p.maxSeats || 'Unlimited') + '</span></div></div><div class="col-md-6"><div class="detail-row"><span class="detail-label">Status</span><span class="detail-value ' + (p.active ? 'text-success' : 'text-warning') + '">' + (p.active ? 'Active' : 'Inactive') + '</span></div></div></div><hr><h5>Description</h5><p>' + (p.description || 'No description available.') + '</p>';
+        new bootstrap.Modal(document.getElementById('programModal')).show();
+    }
+</script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var programs = /*[[${programs}]]*/ [];
+    /*]]>*/
+</script>
 </body>
 </html>

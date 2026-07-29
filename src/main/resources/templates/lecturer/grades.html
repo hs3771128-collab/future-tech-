@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Entry - Future Tech University</title>
+    <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css}" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css}" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/common-styles.css}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        * { border-radius: 16px !important; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            margin: 0; padding: 0; min-height: 100vh;
+        }
+        .main-content {
+            margin-left: 260px; padding: 2rem;
+        }
+        .page-title { font-size: 1.75rem; font-weight: 700; color: #0f172a; }
+        .page-subtitle { color: #64748b; font-size: 0.95rem; }
+        .grade-card {
+            background: white; border-radius: 16px; padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: all 0.25s ease; height: 100%;
+            border: 1px solid #e2e8f0;
+        }
+        .grade-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+        .grade-card h5 { font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+        .grade-card .code-badge {
+            display: inline-block; background: #eef2ff; color: #4f46e5;
+            font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.7rem;
+            border-radius: 50px; margin-bottom: 0.75rem;
+        }
+        .stat-row { display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap; }
+        .stat-box {
+            flex: 1; text-align: center; padding: 0.75rem 0.5rem;
+            background: #f8fafc; border-radius: 12px; min-width: 80px;
+        }
+        .stat-box .num { font-size: 1.4rem; font-weight: 700; color: #0f172a; }
+        .stat-box .label { font-size: 0.7rem; color: #64748b; font-weight: 500; }
+        .stat-box.warning .num { color: #f59e0b; }
+        .stat-box.danger .num { color: #ef4444; }
+        .stat-box.success .num { color: #22c55e; }
+        .btn-grade {
+            background: #4f46e5; color: white; border: none;
+            font-weight: 600; font-size: 0.85rem; padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease; width: 100%;
+        }
+        .btn-grade:hover { background: #4338ca; color: white; transform: translateY(-1px); }
+        .btn-grade-outline {
+            background: transparent; color: #4f46e5; border: 2px solid #4f46e5;
+            font-weight: 600; font-size: 0.85rem; padding: 0.4rem 1rem;
+            transition: all 0.2s ease; width: 100%;
+        }
+        .btn-grade-outline:hover { background: #4f46e5; color: white; }
+        .empty-state { text-align: center; padding: 4rem 2rem; color: #64748b; }
+        .empty-state i { font-size: 3rem; opacity: 0.3; margin-bottom: 1rem; }
+        .semester-tag {
+            font-size: 0.75rem; color: #64748b; margin-bottom: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .main-content { margin-left: 0; padding: 1rem; }
+            .stat-row { flex-direction: column; }
+            .stat-box { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{layout :: lecturer-sidebar('grades')}"></div>
+    <div class="main-content" id="main-content">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h1 class="page-title">Grade Entry</h1>
+                <p class="page-subtitle">Review and grade student submissions across your courses</p>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(courses)}" class="empty-state">
+            <i class="fas fa-tasks"></i>
+            <h4>No Courses Assigned</h4>
+            <p>You don't have any courses assigned yet. Contact the admin to get course assignments.</p>
+        </div>
+
+        <div class="row g-4" th:if="${not #lists.isEmpty(courses)}">
+            <div class="col-lg-4 col-md-6" th:each="course : ${courses}">
+                <div class="grade-card">
+                    <span class="code-badge" th:text="${course.subjectCode}">CODE</span>
+                    <h5 th:text="${course.subjectName}">Subject Name</h5>
+                    <div class="semester-tag">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        <span th:text="${course.semesterCode}">Semester</span>
+                    </div>
+
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <div class="num" th:text="${course.assignmentCount}">0</div>
+                            <div class="label">Assignments</div>
+                        </div>
+                        <div class="stat-box" th:classappend="${course.pendingSubmissions > 0 ? 'warning' : 'success'}">
+                            <div class="num" th:text="${course.pendingSubmissions}">0</div>
+                            <div class="label">Pending</div>
+                        </div>
+                        <div class="stat-box" th:classappend="${course.pendingExams > 0 ? 'warning' : 'success'}">
+                            <div class="num" th:text="${course.pendingExams}">0</div>
+                            <div class="label">Exams Pending</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <a th:href="@{/lecturer/course/{id}(id=${course.id})}" class="btn btn-grade-outline btn-sm">
+                            <i class="fas fa-eye me-1"></i> View Course
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form th:action="@{/logout}" method="post" id="logout-form" style="display: none;"></form>
+    <script th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js}"
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -19,6 +19,8 @@ public record StudentUpdateRequest(
     
     String priorQualification,
     
+    String priorInstitution,
+    
     @Min(value = 16, message = "Age must be at least 16")
     Integer age,
     

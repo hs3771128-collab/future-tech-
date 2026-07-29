@@ -1,0 +1,5 @@
+2026-07-12 01:36:30.422 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1d11h38m43s408ms431µs300ns).
+2026-07-12 01:37:01.560 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-12 02:23:16.195 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-12 02:23:16.287 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-12 02:23:16.324 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

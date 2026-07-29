@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Reset Code - Future Tech University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 50%, #7c3aed 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            margin: 0; padding: 20px; overflow: hidden; position: relative;
+        }
+        .orb { position: fixed; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0; }
+        .orb-1 { width: 500px; height: 500px; background: rgba(124,58,237,0.5); top: -180px; right: -80px; animation: floatOrb 14s ease-in-out infinite; }
+        .orb-2 { width: 420px; height: 420px; background: rgba(79,70,229,0.45); bottom: -120px; left: -120px; animation: floatOrb 18s ease-in-out infinite reverse; }
+        .orb-3 { width: 280px; height: 280px; background: rgba(99,102,241,0.35); top: 40%; left: 60%; animation: floatOrb 12s ease-in-out infinite 2s; }
+        @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1)} 25%{transform:translate(40px,-60px) scale(1.1)} 50%{transform:translate(-30px,40px) scale(0.95)} 75%{transform:translate(50px,30px) scale(1.05)} }
+        .pin-container { position: relative; z-index: 1; background: rgba(255,255,255,0.92); backdrop-filter: blur(24px); border-radius: 28px; box-shadow: 0 32px 64px rgba(0,0,0,0.15); padding: clamp(28px,5vw,44px); width: 100%; max-width: 420px; border: 1px solid rgba(255,255,255,0.3); animation: cardIn 0.6s ease both; }
+        @keyframes cardIn { from{opacity:0;transform:translateY(24px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+        .university-brand { text-align: center; margin-bottom: 24px; }
+        .university-logo { width: 72px; height: 72px; background: linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; color: white; font-weight: 700; box-shadow: 0 8px 24px rgba(79,70,229,0.25); }
+        .university-name { font-size: clamp(18px,4vw,22px); font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+        .page-title { font-size: clamp(17px,3.5vw,20px); font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+        .page-subtitle { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+        .pin-inputs { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; }
+        .pin-input { width: 60px; height: 68px; text-align: center; font-size: 24px; font-weight: 700; border: 2px solid #e2e8f0; border-radius: 14px; background: #f8fafc; color: #1e293b; transition: all 0.25s ease; font-family: inherit; outline: none; }
+        .pin-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79,70,229,0.1); background: white; }
+        .btn-submit { background: linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%); border: none; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 700; color: white; width: 100%; transition: all 0.3s ease; cursor: pointer; font-family: inherit; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(79,70,229,0.35); color: white; }
+        .btn-submit:disabled { opacity: 0.5; transform: none; box-shadow: none; cursor: not-allowed; }
+        .loading-spinner { display: none; width: 20px; height: 20px; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 8px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .alert-custom { border-radius: 14px; border: none; padding: 12px 16px; margin-bottom: 16px; display: none; font-size: 14px; }
+        .alert-custom.show { display: flex; align-items: center; gap: 8px; }
+        .alert-custom.success { background: #f0fdf4; color: #166534; border-left: 4px solid #22c55e; }
+        .alert-custom.error { background: #fef2f2; color: #991b1b; border-left: 4px solid #ef4444; }
+        .back-link { text-align: center; margin-top: 16px; }
+        .back-link a { color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+        .back-link a:hover { color: #4f46e5; text-decoration: underline; }
+        @media (max-width: 480px) { body{padding:12px} .pin-container{padding:24px 20px;border-radius:20px} .pin-input{width:52px;height:60px;font-size:20px} }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="pin-container">
+        <div class="university-brand">
+            <div class="university-logo"><i class="fas fa-graduation-cap"></i></div>
+            <div class="university-name">Future Tech University</div>
+        </div>
+        <div class="text-center mb-3">
+            <div class="page-title">Enter Reset Code</div>
+            <div class="page-subtitle">Enter the 4-digit code sent to your email</div>
+        </div>
+        <div id="message" class="alert-custom"><i class="fas"></i><span id="messageText"></span></div>
+        <form id="pinForm">
+            <div class="pin-inputs">
+                <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" id="pin1" autocomplete="off">
+                <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" id="pin2" autocomplete="off">
+                <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" id="pin3" autocomplete="off">
+                <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" id="pin4" autocomplete="off">
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="loading-spinner" id="submitSpinner"></span>
+                <span id="submitBtnText">Verify Code</span>
+            </button>
+        </form>
+        <div class="back-link">
+            <a href="/auth/forgot-password"><i class="fas fa-arrow-left me-1"></i> Back to Forgot Password</a>
+        </div>
+    </div>
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <script>
+        function csrfHeaders() {
+            const m = document.querySelector('meta[name="_csrf"]');
+            const h = document.querySelector('meta[name="_csrf_header"]');
+            if (m && h) { const o = {}; o[h.content] = m.content; return o; }
+            return {};
+        }
+        function showMessage(text, type) {
+            const el = document.getElementById('message');
+            const icon = el.querySelector('.fas');
+            document.getElementById('messageText').textContent = text;
+            el.className = 'alert-custom show ' + type;
+            icon.className = 'fas ' + (type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle');
+        }
+
+        const inputs = document.querySelectorAll('.pin-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+            input.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+                for (let i = 0; i < Math.min(paste.length, 4); i++) {
+                    inputs[i].value = paste[i];
+                }
+                if (paste.length >= 4) inputs[3].focus();
+                else inputs[Math.min(paste.length, 3)].focus();
+            });
+        });
+
+        document.getElementById('pinForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const pin = Array.from(inputs).map(i => i.value).join('');
+            if (pin.length !== 4) { showMessage('Please enter the full 4-digit code.', 'error'); return; }
+            const btn = document.getElementById('submitBtn');
+            const sp = document.getElementById('submitSpinner');
+            const bt = document.getElementById('submitBtnText');
+            btn.disabled = true; sp.style.display = 'inline-block'; bt.textContent = 'Verifying...';
+            try {
+                const r = await fetch('/api/auth/verify-pin', {
+                    method: 'POST',
+                    headers: Object.assign({ 'Content-Type': 'application/json' }, csrfHeaders()),
+                    body: JSON.stringify({ pinCode: pin })
+                });
+                const d = await r.json();
+                if (r.ok) {
+                    showMessage('Code verified! Redirecting...', 'success');
+                    setTimeout(() => { window.location.href = '/auth/reset-password?token=' + d.data.token; }, 1000);
+                } else {
+                    showMessage(d.error || 'Invalid code', 'error');
+                    inputs.forEach(i => { i.value = ''; });
+                    inputs[0].focus();
+                }
+            } catch (_) {
+                showMessage('An error occurred. Please try again.', 'error');
+            } finally {
+                btn.disabled = false; sp.style.display = 'none'; bt.textContent = 'Verify Code';
+            }
+        });
+        inputs[0].focus();
+    </script>
+</body>
+</html>

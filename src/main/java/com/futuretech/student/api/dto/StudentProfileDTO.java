@@ -7,10 +7,12 @@ import java.util.UUID;
 public class StudentProfileDTO {
     private UUID id;
     private UUID userId;
+    private String rollNumber;
     private String name;
     private String email;
     private Double intermediateMarks;
     private String priorQualification;
+    private String priorInstitution;
     private Integer age;
     private LocalDate dateOfBirth;
     private AdmissionType admissionType;
@@ -26,17 +28,19 @@ public class StudentProfileDTO {
         // Default constructor
     }
 
-    public StudentProfileDTO(UUID id, UUID userId, String name, String email, Double intermediateMarks, 
-                           String priorQualification, Integer age, LocalDate dateOfBirth, 
+    public StudentProfileDTO(UUID id, UUID userId, String rollNumber, String name, String email, Double intermediateMarks, 
+                           String priorQualification, String priorInstitution, Integer age, LocalDate dateOfBirth, 
                            AdmissionType admissionType, Integer entrySemester, Integer transferCredits,
                            UUID admittedProgramId, Double gpa, Integer completedCredits, 
                            String enrollmentStatus, Boolean profileCompleted) {
         this.id = id;
         this.userId = userId;
+        this.rollNumber = rollNumber;
         this.name = name;
         this.email = email;
         this.intermediateMarks = intermediateMarks;
         this.priorQualification = priorQualification;
+        this.priorInstitution = priorInstitution;
         this.age = age;
         this.dateOfBirth = dateOfBirth;
         this.admissionType = admissionType;
@@ -50,6 +54,22 @@ public class StudentProfileDTO {
     }
 
     // Getters and Setters
+    public String getRollNumber() {
+        return rollNumber;
+    }
+
+    public void setRollNumber(String rollNumber) {
+        this.rollNumber = rollNumber;
+    }
+
+    public String getPriorInstitution() {
+        return priorInstitution;
+    }
+
+    public void setPriorInstitution(String priorInstitution) {
+        this.priorInstitution = priorInstitution;
+    }
+
     public UUID getId() {
         return id;
     }

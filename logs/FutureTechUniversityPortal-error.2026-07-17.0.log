@@ -1,0 +1,4 @@
+2026-07-17 09:43:47.951 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10h57m54s205ms253µs800ns).
+2026-07-17 12:42:30.609 [http-nio-8080-exec-4] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-17 14:04:02.829 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9m11s772ms982µs500ns).
+2026-07-17 15:06:33.049 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m29s723ms295µs500ns).

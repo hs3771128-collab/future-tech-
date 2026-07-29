@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lead Generator - Lead Details')}"></head>
+<body>
+    <div th:replace="~{layout :: generator-sidebar('my-leads')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Lead Details')}"></div>
+        <div class="page-content">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/generator/leads}">My Leads</a></li>
+                    <li class="breadcrumb-item active" th:text="${lead.firstName + ' ' + lead.lastName}">Lead</li>
+                </ol>
+            </nav>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                        <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-user me-2 text-primary"></i>Lead Information</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="mb-3"><strong>Name:</strong> <span th:text="${lead.firstName + ' ' + lead.lastName}">Name</span></div>
+                            <div class="mb-3"><strong>Email:</strong> <a th:href="'mailto:' + ${lead.email}" th:text="${lead.email}">Email</a></div>
+                            <div class="mb-3"><strong>Phone:</strong> <span th:text="${lead.phone}">Phone</span></div>
+                            <div class="mb-3"><strong>City:</strong> <span th:text="${lead.city}">City</span></div>
+                            <div class="mb-3"><strong>State:</strong> <span th:text="${lead.state}">State</span></div>
+                            <div class="mb-3"><strong>Inquiry Type:</strong> <span class="badge bg-info" th:text="${lead.inquiryType.name()}">Type</span></div>
+                            <div class="mb-3"><strong>Status:</strong> <span class="badge" th:classappend="${lead.status.name() == 'NEW' ? 'bg-primary' : lead.status.name() == 'CONTACTED' ? 'bg-warning' : lead.status.name() == 'QUALIFIED' ? 'bg-info' : lead.status.name() == 'CONVERTED' ? 'bg-success' : 'bg-secondary'}" th:text="${lead.status.name()}">Status</span></div>
+                            <div class="mb-3"><strong>Source:</strong> <span th:text="${lead.source}">Source</span></div>
+                            <div class="mb-3"><strong>Notes:</strong> <p class="text-muted mb-0" th:text="${lead.notes}">Notes</p></div>
+                            <div><strong>Created:</strong> <span th:text="${#temporals.format(lead.createdAt, 'MMM dd, yyyy HH:mm')}">Date</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                        <div class="card-header bg-white p-4" style="border-bottom: 1px solid #f1f5f9;">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-history me-2 text-primary"></i>Follow-Up History</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div th:if="${#lists.isEmpty(followUps)}" class="text-center py-4">
+                                <i class="fas fa-comments fa-2x text-muted mb-2"></i>
+                                <p class="text-muted">No follow-ups recorded yet.</p>
+                            </div>
+                            <div th:unless="${#lists.isEmpty(followUps)}">
+                                <div th:each="fu : ${followUps}" class="mb-3 pb-3" style="border-bottom: 1px solid #f1f5f9;">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-secondary" th:text="${fu.type.name()}">Type</span>
+                                        <small class="text-muted" th:text="${#temporals.format(fu.performedAt, 'MMM dd, yyyy HH:mm')}">Date</small>
+                                    </div>
+                                    <p class="mt-2 mb-0" th:text="${fu.notes}">Notes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

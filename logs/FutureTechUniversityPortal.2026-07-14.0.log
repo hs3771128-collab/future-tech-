@@ -1,0 +1,4048 @@
+2026-07-14 10:41:33.818 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15h21m25s327ms329µs600ns).
+2026-07-14 12:02:28.515 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=52s202ms91µs100ns).
+2026-07-14 15:46:46.187 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 15:46:46.294 [http-nio-8080-exec-6] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 15:46:46.907 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 15:46:47.642 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 15:46:47.728 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 15:46:47.745 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 15:46:57.213 [http-nio-8080-exec-9] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 9420 ms
+2026-07-14 16:17:39.738 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-14 16:19:38.546 [http-nio-8080-exec-8] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:20:11.150 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.username)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 16:20:11.172 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.email)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 16:20:11.218 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_0.name 
+    from
+        roles r1_0 
+    left join
+        role_authorities a1_0 
+            on r1_0.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        upper(r1_0.name)=upper(?)
+2026-07-14 16:20:11.432 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        users
+        (created_at, email, email_verified, enabled, failed_login_attempts, lock_reason, locked_until, password_hash, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-07-14 16:20:11.486 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+2026-07-14 16:20:36.210 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:20:36.214 [http-nio-8080-exec-6] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 16:20:36.345 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:20:36.345 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:20:36.362 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:20:36.362 [http-nio-8080-exec-6] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: afridi@futuretech.edu
+2026-07-14 16:20:36.383 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:20:36.389 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:20:36.393 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:20:36.395 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:20:36.395 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:20:36.412 [http-nio-8080-exec-4] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 16:21:21.870 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:21.873 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:21.881 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:25.206 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:25.215 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:25.220 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:25.247 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:25.255 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:25.255 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:25.255 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:25.255 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:21:25.270 [http-nio-8080-exec-8] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 16:21:29.172 [http-nio-8080-exec-3] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:21:41.702 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:41.836 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:41.836 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:41.850 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:21:41.852 [http-nio-8080-exec-7] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: afridi@futuretech.edu
+2026-07-14 16:21:41.863 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:41.871 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:41.871 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:41.871 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:41.887 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:21:41.887 [http-nio-8080-exec-5] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 16:21:48.477 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:48.485 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:48.490 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:51.654 [http-nio-8080-exec-4] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:21:53.442 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:53.566 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:53.566 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.578 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:21:53.585 [http-nio-8080-exec-1] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: usama@futuretech.edu
+2026-07-14 16:21:53.591 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.605 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:53.605 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:53.613 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:21:53.618 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:21:53.618 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ap1_0.id,
+        ap1_0.active,
+        ap1_0.credits_per_semester,
+        ap1_0.description,
+        ap1_0.duration_years,
+        ap1_0.enrollment_end_date,
+        ap1_0.enrollment_start_date,
+        ap1_0.late_enrollment_fee,
+        ap1_0.max_seats,
+        ap1_0.min_credits_per_semester,
+        ap1_0.minimum_marks,
+        ap1_0.program_code,
+        ap1_0.program_fee,
+        ap1_0.program_name,
+        ap1_0.semester_fee,
+        ap1_0.total_credits,
+        ap1_0.total_semesters 
+    from
+        academic_programs ap1_0 
+    where
+        ap1_0.id=?
+2026-07-14 16:21:53.636 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.studentId=?
+2026-07-14 16:21:53.654 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0 
+    where
+        fi1_0.student_id=?
+2026-07-14 16:21:53.666 [http-nio-8080-exec-10] DEBUG c.f.s.a.c.StudentViewController - Could not fetch enrolled courses: failed to lazily initialize a collection of role: com.futuretech.academics.domain.Enrollment.subjects: could not initialize proxy - no Session
+2026-07-14 16:21:53.666 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:21:53.816 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.817 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.822 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.834 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.835 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:21:53.972 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:22:11.301 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:22:11.307 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:22:11.313 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:22:13.559 [http-nio-8080-exec-9] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:22:28.188 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:22:28.339 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:22:28.343 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:22:28.345 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:22:28.348 [http-nio-8080-exec-3] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: afridi@futuretech.edu
+2026-07-14 16:22:28.360 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:22:28.366 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:22:28.366 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:22:28.380 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:22:28.383 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:22:28.383 [http-nio-8080-exec-8] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 16:30:01.887 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:30:01.930 [http-nio-8080-exec-9] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 16:30:01.937 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:30:01.941 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:30:37.021 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:30:37.072 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:30:37.084 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:30:37.092 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.username)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 16:30:37.099 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.email)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 16:30:37.109 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_0.name 
+    from
+        roles r1_0 
+    left join
+        role_authorities a1_0 
+            on r1_0.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        upper(r1_0.name)=upper(?)
+2026-07-14 16:30:37.366 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        users
+        (created_at, email, email_verified, enabled, failed_login_attempts, lock_reason, locked_until, password_hash, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-07-14 16:30:37.368 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+2026-07-14 16:30:39.418 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:30:39.431 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:30:39.436 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:30:45.368 [http-nio-8080-exec-8] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:31:15.758 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:31:15.953 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:31:15.961 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:31:15.965 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:31:15.967 [http-nio-8080-exec-7] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: furqan@futuretech.edu
+2026-07-14 16:31:15.982 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:31:15.989 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:31:15.993 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:31:15.995 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:31:15.995 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 16:31:16.006 [http-nio-8080-exec-10] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 16:32:32.346 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:32:32.356 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:32.362 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:32:35.317 [http-nio-8080-exec-1] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 16:32:46.431 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:46.431 [http-nio-8080-exec-8] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 16:32:46.617 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:46.618 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 16:32:46.625 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 16:32:46.629 [http-nio-8080-exec-8] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: admin@futuretech.edu
+2026-07-14 16:32:46.648 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:32:46.653 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:46.663 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:32:46.668 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-14 16:32:46.709 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-14 16:32:46.721 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-14 16:32:47.021 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:32:47.032 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 16:32:47.049 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:47.059 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:32:47.061 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 16:32:47.068 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-14 16:32:47.068 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 16:32:47.074 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-14 17:00:40.125 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-14 17:03:40.165 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-14 18:10:24.885 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:24.908 [http-nio-8080-exec-6] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 18:10:24.926 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:24.932 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:25.249 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.249 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.371 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.372 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.393 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:25.423 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:25.426 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:25.431 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:25.435 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-14 18:10:25.478 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        al1_0.id,
+        al1_0.created_at,
+        al1_0.failed_attempts,
+        al1_0.lock_reason,
+        al1_0.locked_by,
+        al1_0.locked_until,
+        al1_0.permanently_locked,
+        al1_0.updated_at,
+        al1_0.user_id 
+    from
+        account_lockouts al1_0
+2026-07-14 18:10:25.530 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.591 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.594 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-07-14 18:10:25.597 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-07-14 18:10:34.122 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:34.130 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:34.139 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:34.145 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0
+2026-07-14 18:10:34.191 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        fi1_0.id,
+        fi1_0.createdAt,
+        fi1_0.description,
+        fi1_0.dueDate,
+        fi1_0.enrollment_id,
+        fi1_0.invoice_number,
+        fi1_0.paid_amount,
+        fi1_0.paymentDate,
+        fi1_0.payment_method,
+        fi1_0.paymentReference,
+        fi1_0.payment_status,
+        fi1_0.payment_submitted_at,
+        fi1_0.receipt_url,
+        fi1_0.semester_number,
+        fi1_0.student_id,
+        fi1_0.total_amount,
+        fi1_0.transaction_id 
+    from
+        fee_invoices fi1_0
+2026-07-14 18:10:34.205 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-14 18:10:34.416 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:34.444 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:10:34.448 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:34.475 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:10:34.477 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:34.481 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:10:34.487 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        tce1_0.id,
+        tce1_0.created_at,
+        tce1_0.credits_approved,
+        tce1_0.enrollment_id,
+        tce1_0.evaluated_at,
+        tce1_0.evaluated_by,
+        tce1_0.prior_institution,
+        tce1_0.remarks,
+        tce1_0.status,
+        tce1_0.student_id,
+        tce1_0.total_credits_claimed,
+        tce1_0.transcript_file_url 
+    from
+        transfer_credit_evaluations tce1_0 
+    where
+        tce1_0.status=?
+2026-07-14 18:10:34.528 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        e1_0.id,
+        e1_0.activated_at,
+        e1_0.admin_remarks,
+        e1_0.admissionType,
+        e1_0.createdAt,
+        e1_0.current_step,
+        e1_0.eligibility_checked_at,
+        e1_0.entrySemester,
+        e1_0.feeAmount,
+        e1_0.invoice_generated_at,
+        e1_0.invoiceNumber,
+        e1_0.paidAmount,
+        e1_0.payment_date,
+        e1_0.payment_method,
+        e1_0.paymentReference,
+        e1_0.payment_status,
+        e1_0.payment_submitted_at,
+        e1_0.payment_verified_at,
+        e1_0.programId,
+        e1_0.receipt_url,
+        e1_0.rejection_reason,
+        e1_0.semester_number,
+        e1_0.status,
+        e1_0.studentId,
+        e1_0.subjects_confirmed_at,
+        e1_0.transaction_id,
+        e1_0.verified_by 
+    from
+        enrollments e1_0 
+    where
+        e1_0.status=?
+2026-07-14 18:10:40.388 [http-nio-8080-exec-10] INFO  c.f.s.i.config.SecurityConfig - JWT cookie cleared on logout
+2026-07-14 18:11:24.549 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        uoa1_0.id,
+        uoa1_0.avatar_url,
+        uoa1_0.created_at,
+        uoa1_0.display_name,
+        uoa1_0.email,
+        uoa1_0.provider,
+        uoa1_0.provider_user_id,
+        uoa1_0.user_id 
+    from
+        user_oauth_accounts uoa1_0 
+    where
+        uoa1_0.provider=? 
+        and uoa1_0.provider_user_id=?
+2026-07-14 18:11:24.566 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:11:24.572 [http-nio-8080-exec-1] INFO  c.f.a.a.CustomOAuth2UserService - Linked GOOGLE account '107450414555378216603' to existing user (email match): hs3771128@gmail.com
+2026-07-14 18:11:24.578 [http-nio-8080-exec-1] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 18:11:24.578 [http-nio-8080-exec-1] ERROR c.f.a.a.CustomOAuth2UserService - OAuth2 login failed: Missing attribute 'id' in attributes
+java.lang.IllegalArgumentException: Missing attribute 'id' in attributes
+	at org.springframework.security.oauth2.core.user.DefaultOAuth2User.<init>(DefaultOAuth2User.java:72)
+	at com.futuretech.auth.application.CustomOAuth2UserService.doLoadUser(CustomOAuth2UserService.java:99)
+	at com.futuretech.auth.application.CustomOAuth2UserService.loadUser(CustomOAuth2UserService.java:64)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:392)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:717)
+	at com.futuretech.auth.application.CustomOAuth2UserService$$SpringCGLIB$$0.loadUser(<generated>)
+	at org.springframework.security.oauth2.client.authentication.OAuth2LoginAuthenticationProvider.authenticate(OAuth2LoginAuthenticationProvider.java:119)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter.attemptAuthentication(OAuth2LoginAuthenticationFilter.java:196)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:231)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter.doFilterInternal(OAuth2AuthorizationRequestRedirectFilter.java:181)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:117)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-07-14 18:11:24.600 [http-nio-8080-exec-1] ERROR c.f.a.a.OAuth2FailureHandler - OAuth2 error [OAuth2 login failed: Missing attribute 'id' in attributes] from 0:0:0:0:0:0:0:1: null
+2026-07-14 18:23:04.859 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        uoa1_0.id,
+        uoa1_0.avatar_url,
+        uoa1_0.created_at,
+        uoa1_0.display_name,
+        uoa1_0.email,
+        uoa1_0.provider,
+        uoa1_0.provider_user_id,
+        uoa1_0.user_id 
+    from
+        user_oauth_accounts uoa1_0 
+    where
+        uoa1_0.provider=? 
+        and uoa1_0.provider_user_id=?
+2026-07-14 18:23:04.864 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:23:04.866 [http-nio-8080-exec-7] INFO  c.f.a.a.CustomOAuth2UserService - Linked GOOGLE account '107450414555378216603' to existing user (email match): hs3771128@gmail.com
+2026-07-14 18:23:04.869 [http-nio-8080-exec-7] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 18:23:04.869 [http-nio-8080-exec-7] ERROR c.f.a.a.CustomOAuth2UserService - OAuth2 login failed: Missing attribute 'id' in attributes
+java.lang.IllegalArgumentException: Missing attribute 'id' in attributes
+	at org.springframework.security.oauth2.core.user.DefaultOAuth2User.<init>(DefaultOAuth2User.java:72)
+	at com.futuretech.auth.application.CustomOAuth2UserService.doLoadUser(CustomOAuth2UserService.java:99)
+	at com.futuretech.auth.application.CustomOAuth2UserService.loadUser(CustomOAuth2UserService.java:64)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:392)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:717)
+	at com.futuretech.auth.application.CustomOAuth2UserService$$SpringCGLIB$$0.loadUser(<generated>)
+	at org.springframework.security.oauth2.client.authentication.OAuth2LoginAuthenticationProvider.authenticate(OAuth2LoginAuthenticationProvider.java:119)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter.attemptAuthentication(OAuth2LoginAuthenticationFilter.java:196)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:231)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter.doFilterInternal(OAuth2AuthorizationRequestRedirectFilter.java:181)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:117)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-07-14 18:23:04.874 [http-nio-8080-exec-7] ERROR c.f.a.a.OAuth2FailureHandler - OAuth2 error [OAuth2 login failed: Missing attribute 'id' in attributes] from 0:0:0:0:0:0:0:1: null
+2026-07-14 18:23:08.364 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        uoa1_0.id,
+        uoa1_0.avatar_url,
+        uoa1_0.created_at,
+        uoa1_0.display_name,
+        uoa1_0.email,
+        uoa1_0.provider,
+        uoa1_0.provider_user_id,
+        uoa1_0.user_id 
+    from
+        user_oauth_accounts uoa1_0 
+    where
+        uoa1_0.provider=? 
+        and uoa1_0.provider_user_id=?
+2026-07-14 18:23:08.367 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:23:08.370 [http-nio-8080-exec-4] INFO  c.f.a.a.CustomOAuth2UserService - Linked GOOGLE account '107450414555378216603' to existing user (email match): hs3771128@gmail.com
+2026-07-14 18:23:08.371 [http-nio-8080-exec-4] ERROR c.f.a.a.CustomOAuth2UserService - OAuth2 login failed: Missing attribute 'id' in attributes
+java.lang.IllegalArgumentException: Missing attribute 'id' in attributes
+	at org.springframework.security.oauth2.core.user.DefaultOAuth2User.<init>(DefaultOAuth2User.java:72)
+	at com.futuretech.auth.application.CustomOAuth2UserService.doLoadUser(CustomOAuth2UserService.java:99)
+	at com.futuretech.auth.application.CustomOAuth2UserService.loadUser(CustomOAuth2UserService.java:64)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:392)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:765)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:717)
+	at com.futuretech.auth.application.CustomOAuth2UserService$$SpringCGLIB$$0.loadUser(<generated>)
+	at org.springframework.security.oauth2.client.authentication.OAuth2LoginAuthenticationProvider.authenticate(OAuth2LoginAuthenticationProvider.java:119)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at org.springframework.security.oauth2.client.web.OAuth2LoginAuthenticationFilter.attemptAuthentication(OAuth2LoginAuthenticationFilter.java:196)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:231)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter.doFilterInternal(OAuth2AuthorizationRequestRedirectFilter.java:181)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:117)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-07-14 18:23:08.374 [http-nio-8080-exec-4] ERROR c.f.a.a.OAuth2FailureHandler - OAuth2 error [OAuth2 login failed: Missing attribute 'id' in attributes] from 0:0:0:0:0:0:0:1: null
+2026-07-14 18:23:48.243 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.username)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 18:23:48.245 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.email)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 18:23:48.256 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_0.name 
+    from
+        roles r1_0 
+    left join
+        role_authorities a1_0 
+            on r1_0.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        upper(r1_0.name)=upper(?)
+2026-07-14 18:23:48.435 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        users
+        (created_at, email, email_verified, enabled, failed_login_attempts, lock_reason, locked_until, password_hash, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-07-14 18:23:48.437 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+2026-07-14 18:24:13.973 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:24:14.166 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:24:14.182 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:24:49.739 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:24:49.929 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:24:49.942 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:28:35.163 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:28:35.364 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:28:35.380 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:29:20.438 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.username)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 18:29:20.440 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        upper(u1_0.email)=upper(?) 
+    fetch
+        first ? rows only
+2026-07-14 18:29:20.447 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id,
+        a1_0.role_id,
+        a1_1.id,
+        a1_1.description,
+        a1_1.name,
+        r1_0.name 
+    from
+        roles r1_0 
+    left join
+        role_authorities a1_0 
+            on r1_0.id=a1_0.role_id 
+    left join
+        authorities a1_1 
+            on a1_1.id=a1_0.authority_id 
+    where
+        upper(r1_0.name)=upper(?)
+2026-07-14 18:29:20.585 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        users
+        (created_at, email, email_verified, enabled, failed_login_attempts, lock_reason, locked_until, password_hash, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-07-14 18:29:20.587 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+2026-07-14 18:30:07.359 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:30:07.365 [http-nio-8080-exec-5] DEBUG c.f.s.i.config.AuthorityMapper - Authorities mapped for 1 roles
+2026-07-14 18:30:07.521 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:30:07.521 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        oa1_0.user_id,
+        oa1_0.id,
+        oa1_0.avatar_url,
+        oa1_0.created_at,
+        oa1_0.display_name,
+        oa1_0.email,
+        oa1_0.provider,
+        oa1_0.provider_user_id,
+        u1_0.password_hash,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_oauth_accounts oa1_0 
+            on u1_0.id=oa1_0.user_id 
+    where
+        u1_0.id=?
+2026-07-14 18:30:07.521 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-14 18:30:07.529 [http-nio-8080-exec-5] INFO  c.f.s.i.config.SecurityConfig - JWT cookie set for user: wazir@futuretech.edu
+2026-07-14 18:30:07.544 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        u1_0.id=?
+2026-07-14 18:30:07.544 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:30:07.555 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and n1_0.status=?
+2026-07-14 18:30:07.555 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified,
+        u1_0.enabled,
+        u1_0.failed_login_attempts,
+        u1_0.lock_reason,
+        u1_0.locked_until,
+        u1_0.password_hash,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.email)=upper(?)
+2026-07-14 18:30:07.562 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.admission_type,
+        s1_0.admitted_program_id,
+        s1_0.age,
+        s1_0.completed_credits,
+        s1_0.current_semester,
+        s1_0.dateOfBirth,
+        s1_0.email,
+        s1_0.emergency_contact_name,
+        s1_0.emergency_contact_phone,
+        s1_0.emergency_contact_relation,
+        s1_0.entry_semester,
+        s1_0.gpa,
+        s1_0.guardian_name,
+        s1_0.guardian_phone,
+        s1_0.intermediate_marks,
+        s1_0.name,
+        s1_0.phone,
+        s1_0.photo_url,
+        s1_0.prior_institution,
+        s1_0.prior_qualification,
+        s1_0.profile_completed,
+        s1_0.roll_number,
+        s1_0.transfer_credits,
+        s1_0.user_id 
+    from
+        students s1_0 
+    where
+        s1_0.user_id=?
+2026-07-14 18:30:07.565 [http-nio-8080-exec-10] WARN  c.f.s.i.e.GlobalExceptionHandler - Access denied: Access Denied: Student profile not found
+2026-07-14 18:59:41.190 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-14 19:00:41.197 [scheduling-1] DEBUG c.f.s.i.ratelimit.RateLimitingFilter - Evicted 1 stale rate-limit entries (0 remaining)
+2026-07-14 19:39:05.296 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m30s354ms818µs100ns).

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lead Generator - Add Lead')}"></head>
+<body>
+    <div th:replace="~{layout :: generator-sidebar('add-lead')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Add New Lead')}"></div>
+        <div class="page-content">
+            <div class="card border-0 shadow-sm" style="border-radius: 16px; max-width: 800px;">
+                <div class="card-header bg-white p-4" style="border-radius: 16px 16px 0 0;">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-user-plus me-2 text-primary"></i>New Lead Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/generator/leads/add}" method="post">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">First Name <span class="text-danger">*</span></label>
+                                <input type="text" name="firstName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" name="lastName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone</label>
+                                <input type="text" name="phone" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">City</label>
+                                <input type="text" name="city" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">State</label>
+                                <input type="text" name="state" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Inquiry Type <span class="text-danger">*</span></label>
+                                <select name="inquiryType" class="form-select" required>
+                                    <option th:each="type : ${inquiryTypes}" th:value="${type.name()}" th:text="${type.name()}">Type</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Source</label>
+                                <input type="text" name="source" class="form-control" placeholder="e.g., Walk-in, Referral, Social Media">
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Notes</label>
+                                <textarea name="notes" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Save Lead</button>
+                            <a th:href="@{/generator/leads}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

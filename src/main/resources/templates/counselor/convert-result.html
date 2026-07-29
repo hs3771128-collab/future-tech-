@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Admission Counselor - Conversion Result')}"></head>
+<body>
+<div th:replace="~{layout :: counselor-sidebar('my-leads')}"></div>
+<div class="main-content">
+    <div th:replace="~{layout :: header('Conversion Result')}"></div>
+    <div class="page-content">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card border-0 shadow-sm" style="border-radius:16px;">
+                    <div class="card-body p-4 p-md-5 text-center" style="background: linear-gradient(135deg, #064e3b 0%, #047857 100%);border-radius:16px;color:#fff;">
+                        <div class="mb-3" style="font-size:4rem;">🎉</div>
+                        <h3 class="fw-bold mb-1">Lead Converted Successfully!</h3>
+                        <p class="mb-0 opacity-75" th:text="'Student: ' + ${conversionResult.studentName()}">Student Name</p>
+                        <p class="mb-0 opacity-75" th:text="'Roll Number: ' + ${conversionResult.rollNumber()}">Roll Number</p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mt-3" style="border-radius:16px;">
+                    <div class="card-header bg-white p-3 p-md-4" style="border-bottom:1px solid var(--body-bg);">
+                        <h5 class="mb-0 fw-bold fs-6"><i class="fas fa-key me-2 text-warning"></i>Login Credentials</h5>
+                    </div>
+                    <div class="card-body p-3 p-md-4">
+                        <div class="alert alert-warning d-flex align-items-center gap-2 mb-3 py-2 small">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>These credentials will be shown only once. Please share them with the student and encourage them to change their password after first login.</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Username</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" th:value="${conversionResult.username()}" readonly id="usernameField">
+                                <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('usernameField')"><i class="fas fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Temporary Password</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" th:value="${conversionResult.temporaryPassword()}" readonly id="passwordField">
+                                <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('passwordField')"><i class="fas fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                            <a th:href="@{/counselor/leads/{id}(id=${conversionResult.leadId()})}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Lead
+                            </a>
+                            <a th:href="@{/counselor/leads/my}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-list me-1"></i>My Leads
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mt-3" style="border-radius:16px;">
+                    <div class="card-header bg-white p-3 p-md-4" style="border-bottom:1px solid var(--body-bg);">
+                        <h5 class="mb-0 fw-bold fs-6"><i class="fas fa-info-circle me-2 text-primary"></i>Next Steps for Student</h5>
+                    </div>
+                    <div class="card-body p-3 p-md-4">
+                        <ol class="small mb-0 ps-3">
+                            <li class="mb-1">Login at the university portal using the credentials above.</li>
+                            <li class="mb-1">Change your password after first login.</li>
+                            <li class="mb-1">Go to <strong>My Enrollments</strong> to complete semester registration.</li>
+                            <li class="mb-1">Select subjects and generate fee invoice.</li>
+                            <li class="mb-1">Submit payment and await admin verification.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{layout :: footer-scripts}"></div>
+<script>
+function copyToClipboard(fieldId) {
+    var field = document.getElementById(fieldId);
+    field.select();
+    field.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(field.value).then(function() {
+        var btn = field.nextElementSibling;
+        var original = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i>';
+        setTimeout(function() { btn.innerHTML = original; }, 2000);
+    });
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Set;
 
 public record AcademicProgramCreateRequest(
     @NotBlank(message = "Program name is required")
@@ -24,14 +26,23 @@ public record AcademicProgramCreateRequest(
     Integer totalCredits,
     
     BigDecimal programFee,
-    
-    boolean active
+
+    boolean active,
+
+    Integer creditsPerSemester,
+    Integer minCreditsPerSemester,
+    BigDecimal lateEnrollmentFee,
+    Integer maxSeats,
+    BigDecimal minimumMarks,
+    LocalDate enrollmentStartDate,
+    LocalDate enrollmentEndDate,
+    Set<String> allowedAdmissionTypes
 ) {
     public String programCode() {
-        return code.toUpperCase(); // Ensure program code is stored in uppercase
+        return code.toUpperCase();
     }
 
     public String programName() {
-        return name.trim(); // Trim whitespace from program name
+        return name.trim();
     }
 }

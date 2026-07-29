@@ -1,0 +1,250 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.future-tech:university-portal >------------------
+[INFO] Building Future Tech University Portal 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.4:run (default-cli) > test-compile @ university-portal >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ university-portal ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 91 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ university-portal ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ university-portal ---
+[INFO] skip non existing resourceDirectory C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ university-portal ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.2.4:run (default-cli) < test-compile @ university-portal <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.4:run (default-cli) @ university-portal ---
+[INFO] Attaching agents: []
+14:09:17,044 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
+14:09:17,052 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Here is a list of configurators discovered as a service, by rank: 
+14:09:17,052 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+14:09:17,052 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+14:09:17,052 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+14:09:17,078 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+14:09:17,078 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+14:09:17,080 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+14:09:17,088 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+14:09:17,089 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+14:09:17,089 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 10 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+14:09:17,089 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:09:17,090 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:09:17,092 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:09:17,093 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+14:09:17,093 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 3 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+14:09:17,093 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+14:09:17,097 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+14:09:17,097 |-INFO in ch.qos.logback.classic.BasicConfigurator@ab7395e - Setting up default configuration.
+14:09:17,138 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3f9342d4 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 41 milliseconds. ExecutionStatus=NEUTRAL
+14:09:18,106 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+14:09:18,106 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:09:18,117 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:09:18,146 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [FILE]
+14:09:18,146 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+14:09:18,165 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1355887174 - setting totalSizeCap to 1 GB
+14:09:18,170 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1355887174 - No compression will be used
+14:09:18,171 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1355887174 - Will use the pattern logs/FutureTechUniversityPortal.%d{yyyy-MM-dd}.%i.log for the active file
+14:09:18,209 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2bd08376 - The date pattern is 'yyyy-MM-dd' from file name pattern 'logs/FutureTechUniversityPortal.%d{yyyy-MM-dd}.%i.log'.
+14:09:18,209 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2bd08376 - Roll-over at midnight.
+14:09:18,221 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2bd08376 - Setting initial period to 2026-07-13T09:06:34.067Z
+14:09:18,222 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2bd08376 - SizeAndTimeBasedFNATP is deprecated. Use SizeAndTimeBasedRollingPolicy instead
+14:09:18,222 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@2bd08376 - For more information see http://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+14:09:18,230 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:09:18,237 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Active log file name: logs/FutureTechUniversityPortal.log
+14:09:18,238 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - File property is set to [logs/FutureTechUniversityPortal.log]
+14:09:18,240 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+14:09:18,240 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+14:09:18,243 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@242282810 - setting totalSizeCap to 500 MB
+14:09:18,243 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@242282810 - No compression will be used
+14:09:18,243 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@242282810 - Will use the pattern logs/FutureTechUniversityPortal-error.%d{yyyy-MM-dd}.%i.log for the active file
+14:09:18,244 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3d3e5463 - The date pattern is 'yyyy-MM-dd' from file name pattern 'logs/FutureTechUniversityPortal-error.%d{yyyy-MM-dd}.%i.log'.
+14:09:18,244 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3d3e5463 - Roll-over at midnight.
+14:09:18,246 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3d3e5463 - Setting initial period to 2026-07-13T09:06:34.067Z
+14:09:18,246 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3d3e5463 - SizeAndTimeBasedFNATP is deprecated. Use SizeAndTimeBasedRollingPolicy instead
+14:09:18,246 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@3d3e5463 - For more information see http://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+14:09:18,248 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:09:18,250 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/FutureTechUniversityPortal-error.log
+14:09:18,250 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/FutureTechUniversityPortal-error.log]
+14:09:18,250 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:09:18,252 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@64a40280 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+14:09:18,253 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+14:09:18,253 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[ROOT]
+14:09:18,253 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to Logger[ROOT]
+14:09:18,253 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.futuretech] to DEBUG
+14:09:18,253 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@64a40280 - Propagating DEBUG level on Logger[com.futuretech] onto the JUL framework
+14:09:18,256 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [com.futuretech] to false
+14:09:18,256 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[com.futuretech]
+14:09:18,256 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[com.futuretech]
+14:09:18,256 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to Logger[com.futuretech]
+14:09:18,256 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.SQL] to DEBUG
+14:09:18,256 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@64a40280 - Propagating DEBUG level on Logger[org.hibernate.SQL] onto the JUL framework
+14:09:18,256 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [org.hibernate.SQL] to false
+14:09:18,256 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[org.hibernate.SQL]
+14:09:18,256 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.type.descriptor.sql.BasicBinder] to TRACE
+14:09:18,256 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@64a40280 - Propagating TRACE level on Logger[org.hibernate.type.descriptor.sql.BasicBinder] onto the JUL framework
+14:09:18,257 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [org.hibernate.type.descriptor.sql.BasicBinder] to false
+14:09:18,257 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[org.hibernate.type.descriptor.sql.BasicBinder]
+14:09:18,257 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4b40f651 - End of configuration.
+14:09:18,257 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@42b02722 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-07-13 14:09:18.365 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-07-13 14:09:18.498 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 3424 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-07-13 14:09:18.501 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-13 14:09:18.503 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-13 14:09:21.193 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-13 14:09:21.657 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 448 ms. Found 43 JPA repository interfaces.
+2026-07-13 14:09:23.183 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-13 14:09:23.223 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-13 14:09:23.228 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-13 14:09:23.229 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-13 14:09:23.367 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-13 14:09:23.369 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4772 ms
+2026-07-13 14:09:23.793 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-13 14:09:24.314 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@37a67cf
+2026-07-13 14:09:24.318 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-13 14:09:24.489 [main] INFO  o.f.c.i.license.VersionPrinter - Flyway Community Edition 9.22.3 by Redgate
+2026-07-13 14:09:24.491 [main] INFO  o.f.c.i.license.VersionPrinter - See release notes here: https://rd.gt/416ObMi
+2026-07-13 14:09:24.492 [main] INFO  o.f.c.i.license.VersionPrinter - 
+2026-07-13 14:09:24.518 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:oracle:thin:@//localhost:1521/xe (Oracle 21.0)
+2026-07-13 14:09:24.928 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.054s)
+2026-07-13 14:09:24.955 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "C##PORTAL_USER": 013
+2026-07-13 14:09:24.956 [main] WARN  o.f.core.internal.command.DbMigrate - outOfOrder mode is active. Migration of schema "C##PORTAL_USER" may not be reproducible.
+2026-07-13 14:09:24.957 [main] WARN  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" has a version (013) that is newer than the latest available migration (9) !
+2026-07-13 14:09:24.965 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "C##PORTAL_USER" is up to date. No migration necessary.
+2026-07-13 14:09:25.186 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-07-13 14:09:25.335 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-13 14:09:25.439 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-07-13 14:09:25.959 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-13 14:09:30.141 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-13 14:09:32.037 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:09:32.789 [main] WARN  c.f.s.i.config.JwtTokenProvider - JWT_SECRET not set — generating a random key (dev mode, tokens invalidated on restart)
+2026-07-13 14:09:32.835 [main] DEBUG c.f.s.i.config.AuthorityMapper - AuthorityMapper initialized
+2026-07-13 14:09:33.164 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-13 14:09:34.201 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-07-13 14:09:34.203 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-07-13 14:09:37.327 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'loginViewController' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\auth\api\controller\LoginViewController.class]: Unsatisfied dependency expressed through constructor parameter 2: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+2026-07-13 14:09:37.336 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-07-13 14:09:37.339 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-07-13 14:09:37.371 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-07-13 14:09:37.375 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-07-13 14:09:37.381 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [oracle.jdbc.driver.BlockSource.ThreadedCachingBlockSource.BlockReleaser] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1672)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:258)
+ app//oracle.jdbc.internal.Monitor$WaitableMonitor.monitorWait(Monitor.java:240)
+ app//oracle.jdbc.driver.BlockSource$ThreadedCachingBlockSource$BlockReleaser.run(BlockSource.java:345)
+2026-07-13 14:09:37.383 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [InterruptTimer] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/java.lang.Object.wait(Native Method)
+ java.base@17.0.12/java.util.TimerThread.mainLoop(Timer.java:563)
+ java.base@17.0.12/java.util.TimerThread.run(Timer.java:516)
+2026-07-13 14:09:37.384 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [OJDBC-WORKER-THREAD-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.12/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.12/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue$TransferStack.transfer(SynchronousQueue.java:401)
+ java.base@17.0.12/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:903)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1061)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.12/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.12/java.lang.Thread.run(Thread.java:842)
+2026-07-13 14:09:37.411 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-13 14:09:37.446 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'loginViewController' defined in file [C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes\com\futuretech\auth\api\controller\LoginViewController.class]: Unsatisfied dependency expressed through constructor parameter 2: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795)
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1355)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1192)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.futuretech.FutureTechApplication.main(FutureTechApplication.java:12)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'clientRegistrationRepository' defined in class path resource [com/futuretech/shared/infrastructure/config/OAuth2ClientRegistrationConfig.class]: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:636)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1335)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1165)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782)
+	... 19 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.oauth2.client.registration.ClientRegistrationRepository]: Factory method 'clientRegistrationRepository' threw exception with message: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:177)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:644)
+	... 33 common frames omitted
+Caused by: java.lang.IllegalArgumentException: Circular placeholder reference 'GITHUB_CLIENT_ID:' in property definitions
+	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:147)
+	at org.springframework.util.PropertyPlaceholderHelper.parseStringValue(PropertyPlaceholderHelper.java:168)
+	at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:126)
+	at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:239)
+	at org.springframework.core.env.AbstractPropertyResolver.resolveRequiredPlaceholders(AbstractPropertyResolver.java:210)
+	at org.springframework.core.env.AbstractPropertyResolver.resolveNestedPlaceholders(AbstractPropertyResolver.java:230)
+	at org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.getProperty(ConfigurationPropertySourcesPropertyResolver.java:80)
+	at org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver.getProperty(ConfigurationPropertySourcesPropertyResolver.java:61)
+	at org.springframework.core.env.AbstractEnvironment.getProperty(AbstractEnvironment.java:552)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.hasCredentials(OAuth2ClientRegistrationConfig.java:85)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.buildGitHub(OAuth2ClientRegistrationConfig.java:91)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig.clientRegistrationRepository(OAuth2ClientRegistrationConfig.java:64)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$0.CGLIB$clientRegistrationRepository$0(<generated>)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331)
+	at com.futuretech.shared.infrastructure.config.OAuth2ClientRegistrationConfig$$SpringCGLIB$$0.clientRegistrationRepository(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:140)
+	... 34 common frames omitted
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.055 s
+[INFO] Finished at: 2026-07-13T14:09:37+05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.2.4:run (default-cli) on project university-portal: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

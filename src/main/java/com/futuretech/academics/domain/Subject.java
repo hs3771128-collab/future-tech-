@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.UUID;
 
@@ -18,9 +20,11 @@ import java.util.UUID;
 public class Subject {
     
     @Id
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID id;
     
     @Column(name = "program_id", nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     private UUID programId;
     
     @Column(name = "subject_code", nullable = false)

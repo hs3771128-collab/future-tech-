@@ -25,7 +25,6 @@ public record EnrollmentDTO(
     Set<UUID> subjectIds,
     LocalDateTime createdAt,
     LocalDateTime updatedAt,
-    // Phase 2 & 3 fields
     String paymentMethod,
     String transactionId,
     String receiptUrl,
@@ -34,5 +33,10 @@ public record EnrollmentDTO(
     LocalDateTime activatedAt,
     UUID verifiedBy,
     String rejectionReason,
-    String adminRemarks
+    String adminRemarks,
+    String studentName,
+    String studentRollNumber,
+    String programName,
+    int currentStep,
+    int semesterNumber
 ) {}

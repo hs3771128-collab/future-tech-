@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head('Notifications - Future Tech University')}">
+</head>
+<body>
+    <div th:replace="~{layout :: lecturer-sidebar('notifications')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Notifications')}"></div>
+
+        <div class="card" style="border-radius: 16px; border: none; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <div class="card-header" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; border-radius: 16px 16px 0 0; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="margin: 0; font-weight: 700;"><i class="fas fa-bell me-2"></i>All Notifications</h4>
+                <button id="markAllRead" class="btn btn-sm" style="background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 8px; padding: 0.5rem 1rem;">
+                    <i class="fas fa-check-double me-1"></i>Mark All Read
+                </button>
+            </div>
+            <div class="card-body" style="padding: 0;" id="notificationsContainer">
+                <div class="text-center py-5" id="loadingSpinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Loading notifications...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+    <script>
+        function loadNotifications() {
+            var container = document.getElementById('notificationsContainer');
+            document.getElementById('loadingSpinner').style.display = 'block';
+
+            fetch('/api/notifications')
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+
+                    if (result.success && result.data) {
+                        if (result.data.length === 0) {
+                            container.innerHTML = '<div class="text-center py-5" style="color: #94a3b8;">' +
+                                '<i class="fas fa-bell-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>' +
+                                '<h5>No Notifications</h5><p>You\'re all caught up!</p></div>';
+                            return;
+                        }
+
+                        var html = '';
+                        result.data.forEach(function(n) {
+                            var isUnread = n.status === 'UNREAD';
+                            var date = new Date(n.createdAt);
+                            var timeStr = date.toLocaleDateString('en-US', {
+                                month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                            });
+                            var linkHtml = n.link ? '<a href="' + n.link + '" class="btn btn-sm btn-outline-primary mt-2" style="border-radius: 8px; font-size: 0.8rem;">View Details</a>' : '';
+
+                            html += '<div class="notification-item" data-id="' + n.id + '" style="' + (isUnread ? 'background: #f0f9ff;' : '') + ' padding: 1rem 1.5rem; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s;" onclick="markAsRead(\'' + n.id + '\', this)">' +
+                                '<div style="display: flex; gap: 1rem; align-items: flex-start; width: 100%;">' +
+                                '<div style="' + getTypeIcon(n.type) + '; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">' +
+                                '<i class="fas ' + getTypeIconClass(n.type) + '" style="color: white; font-size: 1rem;"></i></div>' +
+                                '<div style="flex: 1; min-width: 0;">' +
+                                '<div style="display: flex; justify-content: space-between; align-items: flex-start;">' +
+                                '<h6 style="margin: 0; font-weight: ' + (isUnread ? 700 : 500) + '; color: #1e293b;">' + escapeHtml(n.title) + '</h6>' +
+                                '<small style="color: #94a3b8; white-space: nowrap; margin-left: 1rem;">' + timeStr + '</small></div>' +
+                                '<p style="margin: 0.25rem 0 0 0; color: #64748b; font-size: 0.875rem;">' + escapeHtml(n.message) + '</p>' +
+                                linkHtml + '</div>' +
+                                (isUnread ? '<span style="background: #6366f1; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px;"></span>' : '') +
+                                '</div></div>';
+                        });
+                        container.innerHTML = html;
+                    } else {
+                        container.innerHTML = '<div class="text-center py-5 text-danger">Failed to load notifications</div>';
+                    }
+                })
+                .catch(function(error) {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    container.innerHTML = '<div class="text-center py-5 text-danger">Error loading notifications</div>';
+                });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function getTypeIcon(type) {
+            var colors = {
+                SYSTEM: 'background: linear-gradient(135deg, #64748b, #475569)',
+                ENROLLMENT: 'background: linear-gradient(135deg, #6366f1, #4f46e5)',
+                PAYMENT: 'background: linear-gradient(135deg, #10b981, #059669)',
+                ACADEMIC: 'background: linear-gradient(135deg, #f59e0b, #d97706)',
+                CANTEEN: 'background: linear-gradient(135deg, #f97316, #ea580c)',
+                LMS: 'background: linear-gradient(135deg, #3b82f6, #2563eb)',
+                GENERAL: 'background: linear-gradient(135deg, #8b5cf6, #7c3aed)'
+            };
+            return colors[type] || colors.GENERAL;
+        }
+
+        function getTypeIconClass(type) {
+            var icons = {
+                SYSTEM: 'fa-cog',
+                ENROLLMENT: 'fa-graduation-cap',
+                PAYMENT: 'fa-file-invoice-dollar',
+                ACADEMIC: 'fa-book',
+                CANTEEN: 'fa-utensils',
+                LMS: 'fa-chalkboard-teacher',
+                GENERAL: 'fa-bell'
+            };
+            return icons[type] || icons.GENERAL;
+        }
+
+        function markAsRead(id, element) {
+            fetch('/api/notifications/' + id + '/read', { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    if (result.success) {
+                        element.style.background = 'white';
+                        var dot = element.querySelector('span[style*="background: #6366f1"]');
+                        if (dot) dot.remove();
+                        var title = element.querySelector('h6');
+                        if (title) title.style.fontWeight = '500';
+                    }
+                })
+                .catch(function(e) { console.error('Failed to mark as read', e); });
+        }
+
+        document.getElementById('markAllRead').addEventListener('click', function() {
+            fetch('/api/notifications/read-all', { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(result) {
+                    if (result.success) { loadNotifications(); }
+                })
+                .catch(function(e) { console.error('Failed to mark all as read', e); });
+        });
+
+        document.addEventListener('DOMContentLoaded', loadNotifications);
+    </script>
+</body>
+</html>

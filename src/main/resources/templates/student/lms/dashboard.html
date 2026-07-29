@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('LMS Classroom - Student Dashboard')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('LMS Learning Center')}"></div>
+
+        <div class="page-content">
+            <!-- Active Term Overview -->
+            <div class="card mb-4 p-4 border-0 text-white" style="background: var(--student-welcome-gradient);">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4 class="mb-1" th:text="${'Welcome to LMS, ' + student.name}">Welcome Student</h4>
+                        <p class="mb-0 text-white-50" th:text="${'Current Registered Academic Semester: Semester ' + (student.currentSemester != null ? student.currentSemester : (student.entrySemester != null ? student.entrySemester : 1))}">Active Semester</p>
+                        <p class="mb-0 text-white-50" th:text="${'Cumulative GPA: ' + (student.gpa != null ? #numbers.formatDecimal(student.gpa, 1, 2) : '0.00')}">GPA</p>
+                    </div>
+                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                        <a th:href="@{/student/lms/date-sheet}" class="btn btn-info border-0 px-4 py-2 me-2" style="background: var(--sidebar-active-border); color: white;">
+                            <i class="fas fa-calendar-alt me-2"></i>Date Sheet
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Payment Gate -->
+            <div th:if="${feeBlocked}" class="card mb-4 p-4 border-0" style="background: var(--btn-danger-bg); border-left: 4px solid var(--danger) !important;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-lock fa-2x text-danger me-3"></i>
+                    <div>
+                        <h5 class="mb-1 text-danger">Semester Fee Payment Required</h5>
+                        <p class="mb-0 text-muted">Your semester fee invoice is pending. Pay it to unlock your subject classrooms for this semester.</p>
+                        <a th:href="@{/student/fees}" class="btn btn-danger mt-2">
+                            <i class="fas fa-credit-card me-2"></i>Pay Semester Fee
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrolled Active Class List -->
+            <h5 class="mb-4 text-dark font-weight-bold" th:unless="${feeBlocked}">My Registered Subject Classrooms</h5>
+            
+            <div th:unless="${feeBlocked}" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <!-- If no courses -->
+                <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(courses)}">
+                    <div class="card p-5 border-0 bg-white">
+                        <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                        <h5>No Enrolled Subjects Active</h5>
+                        <p class="text-muted">You do not have any confirmed subjects for this term yet. Please complete subject selection or pay pending invoices to activate your courses.</p>
+                    </div>
+                </div>
+
+                <!-- Subject Portal Card -->
+                <div class="col" th:each="course : ${courses}">
+                    <div class="card h-100 border-0 shadow-sm bg-white overflow-hidden">
+                        <div class="p-4" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%); border-bottom: 1px solid var(--body-bg);">
+                            <span class="badge bg-secondary mb-2" th:text="${course.subjectCode}">CS-101</span>
+                            <h5 class="card-title text-dark mb-1" th:text="${course.subjectName}">Subject Name</h5>
+                            <small class="text-muted" th:text="${course.creditHours + ' Credit Hours'}">3 Credits</small>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <p class="text-secondary small mb-4">Access course handouts, watch lecture slides, complete online quizzes, upload lab assignments, and attend mid/final exams.</p>
+                            <a th:href="@{/student/lms/course/{id}(id=${course.id})}" class="btn btn-primary w-100">
+                                <i class="fas fa-sign-in-alt me-2"></i>Enter Classroom
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

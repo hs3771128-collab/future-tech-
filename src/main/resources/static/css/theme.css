@@ -1,0 +1,84 @@
+/* ============================================
+   THEME CSS — Central color control
+   Edit this file to change colors across ALL admin pages
+   ============================================ */
+:root {
+    /* --- Sidebar --- */
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #cbd5e1;
+    --sidebar-hover-bg: rgba(79, 70, 229, 0.2);
+    --sidebar-active-border: #4f46e5;
+    --sidebar-divider: rgba(255, 255, 255, 0.1);
+
+    /* --- Header Gradient --- */
+    --header-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #8b5cf6 100%);
+
+    /* --- Buttons --- */
+    --btn-primary-gradient: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    --btn-primary-hover: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+    --btn-danger-bg: #fef2f2;
+    --btn-danger-border: #fecaca;
+    --btn-danger-text: #dc2626;
+    --btn-danger-hover-bg: #fee2e2;
+
+    /* --- Page --- */
+    --body-bg: #f3f1f9;
+    --card-bg: #ffffff;
+    --card-radius: 16px;
+    --content-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    /* --- Table --- */
+    --table-header-color: #475569;
+    --table-border: #e2e8f0;
+
+    /* --- Text --- */
+    --text-dark: #1e293b;
+    --text-heading: #475569;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    /* --- Status Colors --- */
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --success-text: #065f46;
+    --warning: #f59e0b;
+    --warning-bg: #fef3c7;
+    --warning-text: #92400e;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+    --danger-text: #dc2626;
+    --info: #3b82f6;
+    --info-bg: #dbeafe;
+    --info-text: #1e40af;
+
+    /* --- Badges --- */
+    --badge-admin-bg: #e0e7ff;
+    --badge-admin-text: #4338ca;
+    --badge-finance-bg: #d1fae5;
+    --badge-finance-text: #065f46;
+    --badge-canteen-bg: #fef3c7;
+    --badge-canteen-text: #92400e;
+    --badge-lecturer-bg: #fce7f3;
+    --badge-lecturer-text: #9d174d;
+    --badge-staff-bg: #f1f5f9;
+    --badge-staff-text: #475569;
+    --badge-counselor-bg: #ede9fe;
+    --badge-counselor-text: #5b21b6;
+    --badge-generator-bg: #dbeafe;
+    --badge-generator-text: #1e40af;
+    --badge-default-bg: #f1f5f9;
+    --badge-default-text: #475569;
+
+    /* --- KPI Cards --- */
+    --kpi-icon-indigo-bg: #e0e7ff;
+    --kpi-icon-green-bg: #d1fae5;
+    --kpi-icon-yellow-bg: #fef3c7;
+    --kpi-icon-pink-bg: #fce7f3;
+    --kpi-icon-blue-bg: #dbeafe;
+    --kpi-icon-purple-bg: #ede9fe;
+
+    /* --- Misc --- */
+    --empty-state-icon: #cbd5e1;
+    --skeleton-from: #f1f5f9;
+    --skeleton-to: #e2e8f0;
+}

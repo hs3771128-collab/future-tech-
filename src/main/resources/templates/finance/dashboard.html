@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - Future Tech University</title>
+    <link th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css}" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css}" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link th:href="@{https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap}" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-font: 'Plus Jakarta Sans', sans-serif;
+            --sidebar-width: 260px;
+            --primary-color: var(--success);
+            --primary-light: var(--success-bg);
+            --text-dark: var(--sidebar-bg);
+            --text-muted: var(--text-secondary);
+            --bg-light: var(--body-bg);
+            --border-color: var(--table-border);
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: var(--primary-font);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            color: var(--card-bg);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-brand i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--success), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-brand span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, var(--card-bg), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--card-bg);
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        .sidebar-nav a.active {
+            color: var(--card-bg);
+            background: linear-gradient(135deg, var(--success), var(--success-text));
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-title h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .header-title p {
+            margin: 4px 0 0 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .kpi-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .kpi-card.border-emerald::before { background: linear-gradient(to bottom, var(--success), var(--success-text)); }
+        .kpi-card.border-amber::before { background: linear-gradient(to bottom, var(--warning), var(--warning)); }
+        .kpi-card.border-red::before { background: linear-gradient(to bottom, var(--danger), var(--danger)); }
+        .kpi-card.border-blue::before { background: linear-gradient(to bottom, var(--info), var(--badge-generator-text)); }
+        .kpi-card.border-purple::before { background: linear-gradient(to bottom, var(--badge-counselor-bg), var(--btn-primary-gradient)); }
+        .kpi-card.border-teal::before { background: linear-gradient(to bottom, #14b8a6, #0d9488); }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .icon-emerald { background-color: var(--success-bg); color: var(--success); }
+        .icon-amber { background-color: var(--warning-bg); color: var(--warning); }
+        .icon-red { background-color: var(--btn-danger-bg); color: var(--danger); }
+        .icon-blue { background-color: var(--hover-bg-blue); color: var(--info); }
+        .icon-purple { background-color: var(--badge-counselor-bg); color: var(--badge-counselor-bg); }
+        .icon-teal { background-color: #f0fdfa; color: #0d9488; }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .custom-table {
+            width: 100%;
+            vertical-align: middle;
+        }
+
+        .custom-table th {
+            background-color: var(--body-bg);
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .custom-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .custom-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: var(--body-bg);
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            text-transform: uppercase;
+        }
+
+        .status-paid { background-color: var(--success-bg); color: var(--success); }
+        .status-pending { background-color: var(--warning-bg); color: var(--warning); }
+        .status-overdue { background-color: var(--btn-danger-hover-bg); color: var(--danger); }
+
+        .quick-action-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: var(--text-dark);
+        }
+
+        .quick-action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            color: var(--text-dark);
+        }
+
+        .quick-action-card .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .action-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, var(--body-bg), var(--card-bg));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-title {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            background-color: var(--body-bg);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            color: var(--sidebar-text);
+            margin-bottom: 1rem;
+        }
+    </style>
+
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-coins"></i>
+            <span>Finance Portal</span>
+        </div>
+        <ul class="sidebar-nav">
+            <li>
+                <a th:href="@{/finance/dashboard}" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/fees}">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>All Invoices</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/verify-payments}">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Verify Payments</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/enrollments}">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Enrollments</span>
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/reports}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li style="margin-top: 2rem; border-top: 1px solid var(--sidebar-divider); padding-top: 1rem;">
+                <a th:href="@{/logout}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <div class="header-title">
+                <h1><i class="fas fa-coins text-emerald me-2"></i>Finance Dashboard</h1>
+                <p>Monitor revenue, track pending payments, and manage invoices.</p>
+            </div>
+            <div class="header-actions">
+                <a th:href="@{/admin/fees}" class="btn btn-success btn-sm" style="border-radius: 8px; font-weight: 600; padding: 0.5rem 1rem;">
+                    <i class="fas fa-plus me-1"></i> Manage Invoices
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-emerald">
+                    <div class="icon-wrapper icon-emerald">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="kpi-label">Total Revenue</div>
+                    <div class="kpi-value" th:text="${#numbers.formatDecimal(metrics.totalRevenue, 0, 2)}">0</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-amber">
+                    <div class="icon-wrapper icon-amber">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="kpi-label">Pending Payments</div>
+                    <div class="kpi-value" th:text="${metrics.pendingCount}">0</div>
+                    <small class="text-muted" th:text="|PKR ${#numbers.formatDecimal(metrics.pendingAmount, 0, 2)} outstanding|">outstanding</small>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-red">
+                    <div class="icon-wrapper icon-red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="kpi-label">Overdue</div>
+                    <div class="kpi-value" th:text="${metrics.overdueCount}">0</div>
+                    <small class="text-muted">invoices past due date</small>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-blue">
+                    <div class="icon-wrapper icon-blue">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="kpi-label">Total Invoices</div>
+                    <div class="kpi-value" th:text="${metrics.totalInvoices}">0</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-purple">
+                    <div class="icon-wrapper icon-purple">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="kpi-label">Paid Invoices</div>
+                    <div class="kpi-value" th:text="${metrics.paidCount}">0</div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="kpi-card border-teal">
+                    <div class="icon-wrapper icon-teal">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="kpi-label">Collection Rate</div>
+                    <div class="kpi-value" th:text="${metrics.totalInvoices gt 0 ? #numbers.formatDecimal((metrics.paidCount * 100) / metrics.totalInvoices, 0, 0) : '0'} + '%'">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-md-3">
+                <a th:href="@{/admin/fees}" class="quick-action-card">
+                    <div class="action-icon" style="background-color: var(--hover-bg-blue); color: var(--info);">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="action-title">All Invoices</div>
+                    <p class="action-desc">View and manage all fee invoices</p>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a th:href="@{/admin/verify-payments}" class="quick-action-card">
+                    <div class="action-icon" style="background-color: var(--warning-bg); color: var(--warning);">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <div class="action-title">Verify Payments</div>
+                    <p class="action-desc">Approve or reject payment submissions</p>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a th:href="@{/admin/enrollments}" class="quick-action-card">
+                    <div class="action-icon" style="background-color: #f0fdfa; color: #0d9488;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="action-title">Enrollments</div>
+                    <p class="action-desc">Review enrollment payment statuses</p>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a th:href="@{/admin/reports}" class="quick-action-card">
+                    <div class="action-icon" style="background-color: var(--badge-counselor-bg); color: var(--badge-counselor-bg);">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="action-title">Reports</div>
+                    <p class="action-desc">Revenue reports and financial analytics</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="m-0" style="font-weight: 700; letter-spacing: -0.5px;">
+                    <i class="fas fa-receipt me-2 text-muted"></i>Recent Invoices
+                </h5>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Student ID</th>
+                            <th>Description</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(recentInvoices)}">
+                            <td colspan="7">
+                                <div class="no-data">
+                                    <i class="fas fa-receipt"></i>
+                                    <h6>No Invoices Found</h6>
+                                    <p class="text-muted mb-0">No invoices have been created yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:each="inv : ${recentInvoices}">
+                            <td><span class="badge" style="background: var(--body-bg); color: var(--text-heading);" th:text="${inv.invoiceNumber}">INV-123</span></td>
+                            <td><span style="font-weight: 600;" th:text="${inv.studentId}">student-id</span></td>
+                            <td th:text="${inv.description}">Fee description</td>
+                            <td><span style="font-weight: 700; color: var(--sidebar-active-border);" th:text="|PKR ${#numbers.formatDecimal(inv.totalAmount, 0, 2)}|">0</span></td>
+                            <td th:text="|PKR ${#numbers.formatDecimal(inv.paidAmount, 0, 2)}|">0</td>
+                            <td th:text="${inv.dueDate}">2026-01-01</td>
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${inv.paymentStatus == 'PAID'} ? 'status-paid' : (${inv.dueDate != null and inv.dueDate.isBefore(java.time.LocalDate.now())} ? 'status-overdue' : 'status-pending')"
+                                      th:text="${inv.paymentStatus == 'PAID'} ? 'PAID' : (${inv.dueDate != null and inv.dueDate.isBefore(java.time.LocalDate.now())} ? 'OVERDUE' : 'PENDING')">
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

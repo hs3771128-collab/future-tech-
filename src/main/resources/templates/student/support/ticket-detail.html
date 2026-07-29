@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Ticket Detail')}"></head>
+<body>
+    <div th:replace="~{layout :: student-sidebar('helpdesk')}"></div>
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Ticket Detail')}"></div>
+        <div class="container-fluid py-3">
+            <div class="breadcrumb-bar">
+                <a th:href="@{/student/dashboard}"><i class="fas fa-home"></i></a>
+                <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                <a th:href="@{/student/support/tickets}" class="breadcrumb-link">Help Desk</a>
+                <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                <span class="breadcrumb-current" th:text="${ticket.subject()}"></span>
+            </div>
+
+            <th:block th:if="${success}">
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </th:block>
+
+            <div class="su-container">
+                <div class="su-ticket-detail-header">
+                    <div class="su-ticket-detail-title-row">
+                        <h3 class="su-ticket-title" th:text="${ticket.subject()}"></h3>
+                        <span class="su-badge su-badge-lg" th:classappend="'su-badge-' + ${#strings.toLowerCase(ticket.status())}" th:text="${ticket.status()}"></span>
+                    </div>
+                    <div class="su-ticket-meta">
+                        <span><i class="fas fa-folder"></i> <span th:text="${ticket.category()}"></span></span>
+                        <span><i class="fas fa-flag"></i> <span th:text="${ticket.priority()}"></span></span>
+                        <span><i class="fas fa-user"></i> Assigned to: <span th:text="${ticket.assignedToName() != null ? ticket.assignedToName() : 'Not assigned yet'}"></span></span>
+                        <span><i class="fas fa-clock"></i> Created: <span th:text="${#temporals.format(ticket.createdAt(), 'MMM dd, yyyy HH:mm')}"></span></span>
+                        <th:block th:if="${ticket.closedAt() != null}">
+                            <span><i class="fas fa-check-circle"></i> Closed: <span th:text="${#temporals.format(ticket.closedAt(), 'MMM dd, yyyy HH:mm')}"></span></span>
+                        </th:block>
+                        <th:block th:if="${ticket.department() != null or ticket.campus() != null or ticket.building() != null or ticket.room() != null or ticket.deviceType() != null}">
+                            <span style="width:100%;margin-top:0.5rem;">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <th:block th:if="${ticket.department() != null}"><span th:text="${ticket.department()}"></span> &middot; </th:block>
+                                <th:block th:if="${ticket.campus() != null}"><span th:text="${ticket.campus()}"></span> &middot; </th:block>
+                                <th:block th:if="${ticket.building() != null}"><span th:text="${ticket.building()}"></span> &middot; </th:block>
+                                <th:block th:if="${ticket.room() != null}"><span th:text="${ticket.room()}"></span></th:block>
+                                <th:block th:if="${ticket.deviceType() != null}"> &middot; Device: <span th:text="${ticket.deviceType()}"></span></th:block>
+                            </span>
+                        </th:block>
+                    </div>
+                </div>
+
+                <div class="su-card su-ticket-description">
+                    <div class="su-card-header">
+                        <i class="fas fa-comment-alt"></i> Description
+                        <small class="su-header-sub" th:text="${ticket.reportedByName()}"></small>
+                    </div>
+                    <div class="su-card-body">
+                        <p class="su-description-text" th:text="${ticket.description()}"></p>
+                    </div>
+                </div>
+
+                <div class="su-card su-ticket-description">
+                    <div class="su-card-header">
+                        <i class="fas fa-paperclip"></i> Attachments
+                        <small class="su-header-sub" id="attachmentCount">0 files</small>
+                    </div>
+                    <div class="su-card-body">
+                        <div id="attachmentList">
+                            <p class="text-muted" style="font-size:0.9rem;">Loading...</p>
+                        </div>
+                        <div th:unless="${ticket.status() == 'CLOSED' or ticket.status() == 'RESOLVED'}" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--table-border);">
+                            <label class="su-btn su-btn-outline" style="cursor:pointer;">
+                                <i class="fas fa-upload"></i> Upload File
+                                <input type="file" id="fileInput" style="display:none;" onchange="uploadAttachment(event)">
+                            </label>
+                            <small class="text-muted" style="margin-left:0.5rem;">PDF, JPG, PNG, DOC, XLS, ZIP up to 10MB</small>
+                            <div id="uploadProgress" class="d-none" style="margin-top:0.5rem;"><small class="text-info"><i class="fas fa-spinner fa-spin"></i> Uploading...</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="su-comments-section">
+                    <h4 class="su-section-title"><i class="fas fa-comments"></i> Comments & Activity</h4>
+                    <th:block th:if="${#lists.size(comments) > 0}">
+                        <div th:each="c : ${comments}" class="su-comment" th:classappend="${c.authorId().equals(ticket.reportedBy()) ? 'su-comment-reporter' : 'su-comment-support'}">
+                            <div class="su-comment-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="su-comment-body">
+                                <div class="su-comment-header">
+                                    <strong th:text="${c.authorName()}"></strong>
+                                    <th:block th:if="${c.isInternal()}">
+                                        <span class="su-badge su-badge-internal">Internal</span>
+                                    </th:block>
+                                    <small th:text="${#temporals.format(c.createdAt(), 'MMM dd, HH:mm')}"></small>
+                                </div>
+                                <p class="su-comment-text" th:text="${c.message()}"></p>
+                            </div>
+                        </div>
+                    </th:block>
+                    <div class="su-empty-state su-comments-empty" th:unless="${#lists.size(comments) > 0}">
+                        <p>No comments yet.</p>
+                    </div>
+                </div>
+
+                <!-- CSAT Star Rating (shown when ticket is closed) -->
+                <div class="su-card" id="csatSection" th:if="${ticket.status() == 'CLOSED' or ticket.status() == 'RESOLVED'}" style="display:none;">
+                    <div class="su-card-header"><i class="fas fa-star"></i> Rate This Support Experience</div>
+                    <div class="su-card-body">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;">How satisfied are you with the support you received?</p>
+                        <div id="csatStars" class="csat-stars" style="font-size:1.75rem;cursor:pointer;">
+                            <span data-value="1" style="padding:0 0.15rem;" onclick="submitFeedback(1)" title="Very Dissatisfied">&#9734;</span>
+                            <span data-value="2" style="padding:0 0.15rem;" onclick="submitFeedback(2)" title="Dissatisfied">&#9734;</span>
+                            <span data-value="3" style="padding:0 0.15rem;" onclick="submitFeedback(3)" title="Neutral">&#9734;</span>
+                            <span data-value="4" style="padding:0 0.15rem;" onclick="submitFeedback(4)" title="Satisfied">&#9734;</span>
+                            <span data-value="5" style="padding:0 0.15rem;" onclick="submitFeedback(5)" title="Very Satisfied">&#9734;</span>
+                        </div>
+                        <div id="csatThankYou" class="d-none" style="margin-top:0.5rem;padding:0.5rem 1rem;background:#ecfdf5;border-radius:6px;color:#059669;font-size:0.9rem;">
+                            <i class="fas fa-check-circle"></i> Thank you for your feedback!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Timeline -->
+                <div class="su-card" style="margin-top:1.5rem;">
+                    <div class="su-card-header"><i class="fas fa-history"></i> Activity Timeline</div>
+                    <div class="su-card-body">
+                        <div id="auditTimeline" style="max-height:250px;overflow-y:auto;">
+                            <p class="text-muted" style="font-size:0.9rem;">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="su-card su-reply-card" th:if="${canReply}">
+                    <div class="su-card-header"><i class="fas fa-reply"></i> Add Reply</div>
+                    <div class="su-card-body">
+                        <form th:action="@{/student/support/tickets/{id}/reply(id=${ticket.id()})}" method="post">
+                            <textarea name="message" class="su-textarea" rows="3" required
+                                      placeholder="Type your reply here..."></textarea>
+                            <div class="su-form-actions su-form-actions-right">
+                                <button type="submit" class="su-btn su-btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Reply
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: footer-scripts}"></div>
+    <script>
+    var ticketId = '[[${ticket.id()}]]';
+    function loadAttachments() {
+        fetch('/api/support/tickets/' + ticketId + '/attachments')
+            .then(function(r) { return r.json(); })
+            .then(function(resp) {
+                var list = document.getElementById('attachmentList');
+                var countEl = document.getElementById('attachmentCount');
+                if (resp.success && resp.data && resp.data.length > 0) {
+                    countEl.textContent = resp.data.length + ' file(s)';
+                    list.innerHTML = '<div class="su-attachment-list">' + resp.data.map(function(a) {
+                        var icon = 'fa-file';
+                        if (a.contentType) {
+                            if (a.contentType.includes('pdf')) icon = 'fa-file-pdf';
+                            else if (a.contentType.includes('image')) icon = 'fa-file-image';
+                            else if (a.contentType.includes('word') || a.contentType.includes('document')) icon = 'fa-file-word';
+                            else if (a.contentType.includes('excel') || a.contentType.includes('sheet')) icon = 'fa-file-excel';
+                            else if (a.contentType.includes('zip') || a.contentType.includes('rar') || a.contentType.includes('7z')) icon = 'fa-file-archive';
+                            else if (a.contentType.includes('text')) icon = 'fa-file-alt';
+                        }
+                        var size = a.fileSize > 1048576 ? (a.fileSize / 1048576).toFixed(1) + ' MB' : (a.fileSize / 1024).toFixed(0) + ' KB';
+                        return '<div class="su-attachment-item" style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--table-border);">' +
+                            '<i class="fas ' + icon + '" style="font-size:1.5rem;color:var(--brand-primary);"></i>' +
+                            '<div style="flex:1;"><div style="font-weight:500;font-size:0.9rem;">' + escapeHtml(a.fileName) + '</div>' +
+                            '<small style="color:var(--text-muted);">' + size + ' &middot; ' + escapeHtml(a.uploadedByName || 'Unknown') + '</small></div>' +
+                            '<a href="' + a.downloadUrl + '" class="su-btn su-btn-outline" style="padding:0.25rem 0.75rem;font-size:0.8rem;" target="_blank"><i class="fas fa-download"></i></a></div>';
+                    }).join('') + '</div>';
+                } else {
+                    countEl.textContent = '0 files';
+                    list.innerHTML = '<p class="text-muted" style="font-size:0.9rem;margin:0;">No attachments yet.</p>';
+                }
+            }).catch(function() {
+                document.getElementById('attachmentList').innerHTML = '<p class="text-muted">Could not load attachments.</p>';
+            });
+    }
+    function uploadAttachment(event) {
+        var file = event.target.files[0];
+        if (!file) return;
+        var progress = document.getElementById('uploadProgress');
+        progress.classList.remove('d-none');
+        var formData = new FormData();
+        formData.append('file', file);
+        fetch('/api/support/tickets/' + ticketId + '/attachments', { method: 'POST', body: formData })
+            .then(function(r) { return r.json(); })
+            .then(function(resp) {
+                progress.classList.add('d-none');
+                if (resp.success) { showToast('File uploaded', 'success'); loadAttachments(); }
+                else { showToast(resp.message || 'Upload failed', 'error'); }
+            }).catch(function() { progress.classList.add('d-none'); showToast('Upload error', 'error'); });
+        event.target.value = '';
+    }
+    function escapeHtml(str) { if (!str) return ''; return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function showToast(msg, type) {
+        type = type || 'success';
+        var container = document.getElementById('toastContainer');
+        if (!container) { container = document.createElement('div'); container.id = 'toastContainer'; container.className = 'toast-container'; document.body.appendChild(container); }
+        var toast = document.createElement('div'); toast.className = 'toast-custom ' + type;
+        var icon = type === 'success' ? 'check-circle' : 'exclamation-circle';
+        toast.innerHTML = '<i class="fas fa-' + icon + '"></i> ' + msg;
+        container.appendChild(toast); setTimeout(function() { toast.remove(); }, 3500);
+    }
+    function submitFeedback(rating) {
+        fetch('/api/support/tickets/' + ticketId + '/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rating: rating })
+        }).then(function(r) { return r.json(); })
+          .then(function(resp) {
+              if (resp.success) {
+                  var stars = document.querySelectorAll('#csatStars span');
+                  stars.forEach(function(s) {
+                      var val = parseInt(s.getAttribute('data-value'));
+                      s.innerHTML = val <= rating ? '&#9733;' : '&#9734;';
+                      s.style.color = val <= rating ? '#f59e0b' : '#ccc';
+                      s.style.pointerEvents = 'none';
+                  });
+                  document.getElementById('csatThankYou').classList.remove('d-none');
+              }
+          }).catch(function() {});
+    }
+    function loadAuditTrail() {
+        fetch('/api/support/tickets/' + ticketId + '/audit')
+            .then(function(r) { return r.json(); })
+            .then(function(resp) {
+                var container = document.getElementById('auditTimeline');
+                if (resp.success && resp.data && resp.data.length > 0) {
+                    container.innerHTML = '<div style="position:relative;padding-left:1.5rem;border-left:2px solid var(--brand-primary);">' +
+                        resp.data.map(function(a) {
+                            var icon = 'fa-circle';
+                            var color = 'var(--brand-primary)';
+                            if (a.action === 'AUTO_ASSIGNED' || a.action === 'MANUALLY_ASSIGNED') { icon = 'fa-user-check'; color = '#2563eb'; }
+                            else if (a.action === 'RESOLVED') { icon = 'fa-check-circle'; color = '#059669'; }
+                            else if (a.action === 'REOPENED') { icon = 'fa-redo'; color = '#d97706'; }
+                            else if (a.action === 'STARTED_PROGRESS') { icon = 'fa-play'; color = '#7c3aed'; }
+                            else if (a.action === 'WAITING') { icon = 'fa-hourglass'; color = '#dc2626'; }
+                            else if (a.action === 'CREATED') { icon = 'fa-plus-circle'; color = '#059669'; }
+                            return '<div style="margin-bottom:0.75rem;position:relative;">' +
+                                '<i class="fas ' + icon + '" style="position:absolute;left:-1.85rem;top:0.15rem;color:' + color + ';background:var(--card-bg);padding:0 0.25rem;"></i>' +
+                                '<div style="font-size:0.8rem;font-weight:600;">' + a.action.replace(/_/g, ' ') + '</div>' +
+                                '<small style="color:var(--text-muted);">' + formatDate(a.createdAt) + (a.performedByName ? ' by ' + escapeHtml(a.performedByName) : '') + '</small>' +
+                            '</div>';
+                        }).join('') + '</div>';
+                } else {
+                    container.innerHTML = '<p class="text-muted" style="font-size:0.9rem;margin:0;">No audit records yet.</p>';
+                }
+            }).catch(function() {
+                document.getElementById('auditTimeline').innerHTML = '<p class="text-muted" style="font-size:0.9rem;">Could not load audit trail.</p>';
+            });
+    }
+    function formatDate(d) {
+        if (!d) return '';
+        return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    document.addEventListener('DOMContentLoaded', function() { loadAttachments(); loadAuditTrail(); });
+    </script>
+</body>
+</html>

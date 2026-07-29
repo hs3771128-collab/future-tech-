@@ -1,0 +1,136 @@
+15:04:44,305 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.4.14
+15:04:44,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Here is a list of configurators discovered as a service, by rank: 
+15:04:44,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+15:04:44,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+15:04:44,311 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+15:04:44,334 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+15:04:44,334 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+15:04:44,335 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+15:04:44,340 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+15:04:44,341 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+15:04:44,341 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 6 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+15:04:44,341 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+15:04:44,342 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+15:04:44,343 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+15:04:44,344 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+15:04:44,344 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 2 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+15:04:44,344 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+15:04:44,346 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+15:04:44,346 |-INFO in ch.qos.logback.classic.BasicConfigurator@4c1f22f3 - Setting up default configuration.
+15:04:44,376 |-INFO in ch.qos.logback.classic.util.ContextInitializer@764faa6 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 30 milliseconds. ExecutionStatus=NEUTRAL
+15:04:45,049 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+15:04:45,049 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+15:04:45,055 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+15:04:45,075 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [FILE]
+15:04:45,075 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+15:04:45,091 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1502335674 - setting totalSizeCap to 1 GB
+15:04:45,094 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1502335674 - No compression will be used
+15:04:45,095 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1502335674 - Will use the pattern logs/FutureTechUniversityPortal.%d{yyyy-MM-dd}.%i.log for the active file
+15:04:45,124 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@5a755cc1 - The date pattern is 'yyyy-MM-dd' from file name pattern 'logs/FutureTechUniversityPortal.%d{yyyy-MM-dd}.%i.log'.
+15:04:45,124 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@5a755cc1 - Roll-over at midnight.
+15:04:45,131 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@5a755cc1 - Setting initial period to 2026-06-18T10:02:54.954Z
+15:04:45,131 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@5a755cc1 - SizeAndTimeBasedFNATP is deprecated. Use SizeAndTimeBasedRollingPolicy instead
+15:04:45,131 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@5a755cc1 - For more information see http://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+15:04:45,135 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+15:04:45,141 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Active log file name: logs/FutureTechUniversityPortal.log
+15:04:45,141 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - File property is set to [logs/FutureTechUniversityPortal.log]
+15:04:45,143 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+15:04:45,143 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+15:04:45,145 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@2061774051 - setting totalSizeCap to 500 MB
+15:04:45,146 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@2061774051 - No compression will be used
+15:04:45,146 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@2061774051 - Will use the pattern logs/FutureTechUniversityPortal-error.%d{yyyy-MM-dd}.%i.log for the active file
+15:04:45,146 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4f5991f6 - The date pattern is 'yyyy-MM-dd' from file name pattern 'logs/FutureTechUniversityPortal-error.%d{yyyy-MM-dd}.%i.log'.
+15:04:45,146 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4f5991f6 - Roll-over at midnight.
+15:04:45,147 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4f5991f6 - Setting initial period to 2026-06-18T10:02:54.954Z
+15:04:45,147 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4f5991f6 - SizeAndTimeBasedFNATP is deprecated. Use SizeAndTimeBasedRollingPolicy instead
+15:04:45,147 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@4f5991f6 - For more information see http://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+15:04:45,148 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+15:04:45,149 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: logs/FutureTechUniversityPortal-error.log
+15:04:45,149 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [logs/FutureTechUniversityPortal-error.log]
+15:04:45,149 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+15:04:45,150 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@484094a5 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+15:04:45,152 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+15:04:45,152 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[ROOT]
+15:04:45,152 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to Logger[ROOT]
+15:04:45,152 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.futuretech] to DEBUG
+15:04:45,152 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@484094a5 - Propagating DEBUG level on Logger[com.futuretech] onto the JUL framework
+15:04:45,155 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [com.futuretech] to false
+15:04:45,155 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[com.futuretech]
+15:04:45,155 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[com.futuretech]
+15:04:45,155 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to Logger[com.futuretech]
+15:04:45,155 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.SQL] to DEBUG
+15:04:45,155 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@484094a5 - Propagating DEBUG level on Logger[org.hibernate.SQL] onto the JUL framework
+15:04:45,155 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [org.hibernate.SQL] to false
+15:04:45,155 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[org.hibernate.SQL]
+15:04:45,155 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.type.descriptor.sql.BasicBinder] to TRACE
+15:04:45,155 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@484094a5 - Propagating TRACE level on Logger[org.hibernate.type.descriptor.sql.BasicBinder] onto the JUL framework
+15:04:45,155 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting additivity of logger [org.hibernate.type.descriptor.sql.BasicBinder] to false
+15:04:45,155 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[org.hibernate.type.descriptor.sql.BasicBinder]
+15:04:45,156 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@38234a38 - End of configuration.
+15:04:45,156 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@63fbfaeb - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-06-18 15:04:45.244 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-18 15:04:45.339 [main] INFO  c.futuretech.FutureTechApplication - Starting FutureTechApplication using Java 17.0.12 with PID 13120 (C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech\target\classes started by ibne.ali in C:\Users\ibne.ali.APPINSNAP\Desktop\future-tech university portal\future-tech)
+2026-06-18 15:04:45.340 [main] DEBUG c.futuretech.FutureTechApplication - Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-06-18 15:04:45.342 [main] INFO  c.futuretech.FutureTechApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-18 15:04:46.943 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-18 15:04:47.215 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 260 ms. Found 34 JPA repository interfaces.
+2026-06-18 15:04:48.106 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-06-18 15:04:48.118 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-06-18 15:04:48.122 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-18 15:04:48.123 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-06-18 15:04:48.213 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-18 15:04:48.216 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2800 ms
+2026-06-18 15:04:48.501 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-18 15:04:48.595 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-06-18 15:04:48.656 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-18 15:04:48.954 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-18 15:04:48.991 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-18 15:04:49.325 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@131c0b6f
+2026-06-18 15:04:49.328 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-18 15:04:49.558 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-18 15:04:52.005 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-18 15:04:52.668 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-18 15:04:53.138 [main] DEBUG c.f.s.i.config.JwtAuthFilter - Filter 'jwtAuthFilter' configured for use
+2026-06-18 15:04:53.140 [main] DEBUG c.f.s.i.config.JwtCookieFilter - Filter 'jwtCookieFilter' configured for use
+2026-06-18 15:04:53.261 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-18 15:04:55.688 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-18 15:04:55.827 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-06-18 15:04:56.262 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2ea0e29d, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5c31eb42, org.springframework.security.web.context.SecurityContextHolderFilter@44c66c7b, org.springframework.security.web.header.HeaderWriterFilter@749a3925, org.springframework.web.filter.CorsFilter@58d103a4, org.springframework.security.web.csrf.CsrfFilter@39783d83, org.springframework.security.web.authentication.logout.LogoutFilter@69ca48bf, com.futuretech.shared.infrastructure.config.JwtCookieFilter@5cb6fac3, com.futuretech.shared.infrastructure.config.JwtAuthFilter@9fe1e14, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@37d6a6b6, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@582679fd, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6a6129a6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7ca16621, org.springframework.security.web.session.SessionManagementFilter@4cbeae45, org.springframework.security.web.access.ExceptionTranslationFilter@afcfc63, org.springframework.security.web.access.intercept.AuthorizationFilter@7fe5dd5c]
+2026-06-18 15:04:56.785 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-06-18 15:04:56.811 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-06-18 15:04:56.829 [main] INFO  c.futuretech.FutureTechApplication - Started FutureTechApplication in 12.308 seconds (process running for 12.876)
+2026-06-18 15:04:56.835 [main] INFO  c.f.s.config.RoleAndUserInitializer - Checking roles initialization...
+2026-06-18 15:04:57.032 [main] INFO  c.f.s.config.RoleAndUserInitializer - Roles initialization completed!
+2026-06-18 15:04:57.052 [main] INFO  c.f.s.config.RoleAndUserInitializer - Admin user already exists, skipping creation.
+2026-06-18 15:04:57.055 [main] INFO  c.f.s.config.RoleAndUserInitializer - Student user already exists, skipping creation.
+2026-06-18 15:04:57.058 [main] INFO  c.f.s.config.RoleAndUserInitializer - Lecturer user already exists, skipping creation.
+2026-06-18 15:04:57.115 [main] INFO  c.f.s.config.RoleAndUserInitializer - Checking existing user passwords...
+2026-06-18 15:04:57.223 [main] INFO  c.f.s.config.RoleAndUserInitializer - Password encoding check completed.
+2026-06-18 15:04:57.225 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking and correcting academic program spelling errors...
+2026-06-18 15:04:57.239 [main] INFO  c.f.s.c.AcademicsDataInitializer - Checking program subjects initialization...
+2026-06-18 15:04:57.271 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program ADP  already has 24 subjects, skipping.
+2026-06-18 15:04:57.287 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BSCS already has 53 subjects, skipping.
+2026-06-18 15:04:57.292 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program BBA already has 6 subjects, skipping.
+2026-06-18 15:04:57.293 [main] INFO  c.f.s.c.AcademicsDataInitializer - Program subjects initialization completed!
+2026-06-18 15:04:57.294 [main] INFO  c.f.s.config.CanteenDataInitializer - Checking canteen data initialization...
+2026-06-18 15:04:57.323 [main] INFO  c.f.s.config.CanteenDataInitializer - Canteen data initialization completed!
+2026-06-18 15:04:57.324 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Checking notification preferences initialization...
+2026-06-18 15:04:57.504 [main] INFO  c.f.s.c.NotificationPreferenceInitializer - Notification preferences initialization completed!
+2026-06-18 15:22:49.294 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m59s660ms606µs).
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.2.4:run (default-cli) on project university-portal: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

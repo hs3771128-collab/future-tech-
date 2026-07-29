@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('LMS Classroom - Assignment Portal')}"></head>
+<body>
+
+    <div th:replace="~{layout :: student-sidebar('lms')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Assignment Portal')}"></div>
+
+        <div class="page-content">
+            <div class="mb-4">
+                <a th:href="@{/student/lms/course/{id}(id=${subject.id})}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Classroom
+                </a>
+            </div>
+
+            <!-- Messages Section -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${successMessage}">Success message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${errorMessage}">Error message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="row g-4">
+                <!-- Assignment Description Card -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h4 class="text-dark font-weight-bold mb-3" th:text="${assignment.title}">Assignment Title</h4>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <small class="text-secondary d-block">Max Marks</small>
+                                <span class="font-weight-bold text-dark h5" th:text="${assignment.maxMarks + ' Marks'}">10 Marks</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-secondary d-block">Due Date</small>
+                                <span class="font-weight-bold text-danger" th:text="${#temporals.format(assignment.dueDate, 'dd-MMM-yyyy HH:mm')}">Date</span>
+                            </div>
+                        </div>
+
+                        <h6 class="text-dark font-weight-bold mb-2">Instructions & Problem Statement</h6>
+                        <p class="text-secondary" th:text="${assignment.description}">Problem statement text.</p>
+
+                        <div class="mt-4 p-3 rounded" style="background-color: var(--body-bg);" th:if="${assignment.attachmentUrl != null and !#strings.isEmpty(assignment.attachmentUrl)}">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-file-pdf text-danger fa-lg"></i>
+                                    <span class="text-dark small font-weight-bold">Assignment Sheet</span>
+                                </div>
+                                <a th:href="${assignment.attachmentUrl}" target="_blank" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-download me-1"></i>Download PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submission Form / Status Card -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">My Submission</h5>
+
+                        <!-- If already submitted -->
+                        <div th:if="${submission != null}">
+                            <div class="alert alert-info py-3 mb-4">
+                                <i class="fas fa-check-circle me-2"></i>You have already uploaded a solution for this assignment.
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="text-secondary small d-block">Submitted Document URL</label>
+                                <a th:href="${submission.submissionUrl}" target="_blank" class="btn btn-outline-secondary btn-sm mt-1">
+                                    <i class="fas fa-external-link-alt me-1"></i>View Uploaded PDF/Zip
+                                </a>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="text-secondary small d-block">My Comments</label>
+                                <p class="text-dark font-weight-bold" th:text="${submission.studentComments != null ? submission.studentComments : 'No comments added.'}"></p>
+                            </div>
+
+                            <hr>
+
+                            <div class="mb-3">
+                                <label class="text-secondary small d-block">Submission Status</label>
+                                <span class="badge" th:classappend="${submission.status == 'GRADED' ? 'badge-active' : 'badge-pending'}" th:text="${submission.status}">SUBMITTED</span>
+                            </div>
+
+                            <div th:if="${submission.status == 'GRADED'}">
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="text-secondary small d-block">Obtained Marks</label>
+                                        <span class="font-weight-bold text-success h4" th:text="${submission.marksObtained + ' / ' + assignment.maxMarks}">8 / 10</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="text-secondary small d-block">Graded At</label>
+                                        <span class="text-dark font-weight-bold" th:text="${#temporals.format(submission.gradedAt, 'dd-MMM-yyyy')}">Date</span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="text-secondary small d-block">Lecturer Feedback</label>
+                                    <p class="p-3 bg-light rounded text-dark italic" th:text="${submission.lecturerFeedback}">Great job!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- If not submitted, show upload form -->
+                        <div th:unless="${submission != null}">
+                            <form th:action="@{/student/lms/course/{subId}/assignment/{asmId}/submit(subId=${subject.id}, asmId=${assignment.id})}" method="post" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label font-weight-bold">Upload Solution File</label>
+                                    <input type="file" name="file" class="form-control" accept=".pdf,.doc,.docx,.zip,.rar,.7z,.png,.jpg,.jpeg,.txt" required>
+                                    <small class="text-muted">Allowed: PDF, DOC, ZIP, RAR, Images, TXT (max 5MB)</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label font-weight-bold">Additional Comments</label>
+                                    <textarea name="studentComments" class="form-control" placeholder="Optional comments for your lecturer." rows="4"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-2">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i>Upload Submission
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>

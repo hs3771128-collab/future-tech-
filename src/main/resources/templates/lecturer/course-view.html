@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lecturer Workspace - Manage Course')}"></head>
+<body>
+
+    <div th:replace="~{layout :: lecturer-sidebar('dashboard')}"></div>
+
+    <div class="main-content" id="main-content">
+        <div th:replace="~{layout :: header('Course Management Workspace')}"></div>
+
+        <div class="page-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <a th:href="@{/lecturer/dashboard}" class="btn btn-secondary">
+                    <i class="fas fa-chevron-left me-2"></i>Back to Courses
+                </a>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addLectureModal">
+                        <i class="fas fa-plus me-2"></i>Publish Lecture
+                    </button>
+                    <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%); border: none;" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+                        <i class="fas fa-tasks me-2"></i>Post Assignment
+                    </button>
+                    <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); border: none;" data-bs-toggle="modal" data-bs-target="#createExamModal">
+                        <i class="fas fa-file-signature me-2"></i>Create Exam
+                    </button>
+                    <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); border: none;" data-bs-toggle="modal" data-bs-target="#createQuizModal">
+                        <i class="fas fa-question-circle me-2"></i>Create Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${successMessage}">Success message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${errorMessage}">Error message</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Tabs Section -->
+            <ul class="nav nav-tabs mb-4" id="courseTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="lectures-tab" data-bs-toggle="tab" data-bs-target="#lectures" type="button" role="tab">
+                        <i class="fas fa-play-circle me-2"></i>Lectures & Slides
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="assignments-tab" data-bs-toggle="tab" data-bs-target="#assignments" type="button" role="tab">
+                        <i class="fas fa-file-invoice me-2"></i>Assignments
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="exams-tab" data-bs-toggle="tab" data-bs-target="#exams" type="button" role="tab">
+                        <i class="fas fa-file-signature me-2"></i>Mid / Final Exams
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="quizzes-tab" data-bs-toggle="tab" data-bs-target="#quizzes" type="button" role="tab">
+                        <i class="fas fa-question-circle me-2"></i>Quizzes (MCQs)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="attendance-tab" data-bs-toggle="tab" data-bs-target="#attendance" type="button" role="tab">
+                        <i class="fas fa-clipboard-check me-2"></i>Attendance
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="courseTabsContent">
+                <!-- Lectures Tab -->
+                <div class="tab-pane fade show active" id="lectures" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Handouts & Videos</h5>
+                        
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(lectures)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Week</th>
+                                        <th>Order</th>
+                                        <th>Lecture Title</th>
+                                        <th>Video Tutorial</th>
+                                        <th>Handout Material</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="lec : ${lectures}">
+                                        <td th:text="${'Week ' + lec.weekNumber}">Week 1</td>
+                                        <td th:text="${lec.lectureOrder}">1</td>
+                                        <td>
+                                            <div class="font-weight-bold" th:text="${lec.title}">Intro to Java</div>
+                                            <small class="text-muted" th:text="${lec.description}">Simple Intro</small>
+                                        </td>
+                                        <td>
+                                            <a th:href="${lec.videoUrl}" target="_blank" class="btn btn-sm btn-outline-danger" th:if="${lec.videoUrl != null and !#strings.isEmpty(lec.videoUrl)}">
+                                                <i class="fab fa-youtube me-1"></i>Watch Video
+                                            </a>
+                                            <span class="text-muted small" th:unless="${lec.videoUrl != null and !#strings.isEmpty(lec.videoUrl)}">N/A</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="${lec.attachmentUrl}" target="_blank" class="btn btn-sm btn-outline-primary" th:if="${lec.attachmentUrl != null and !#strings.isEmpty(lec.attachmentUrl)}">
+                                                <i class="fas fa-file-pdf me-1"></i>Download PDF
+                                            </a>
+                                            <span class="text-muted small" th:unless="${lec.attachmentUrl != null and !#strings.isEmpty(lec.attachmentUrl)}">N/A</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editLectureModal"
+                                                        th:data-lecture-id="${lec.id}"
+                                                        th:data-lecture-title="${lec.title}"
+                                                        th:data-lecture-description="${lec.description}"
+                                                        th:data-lecture-video="${lec.videoUrl}"
+                                                        th:data-lecture-attachment="${lec.attachmentUrl}"
+                                                        th:data-lecture-week="${lec.weekNumber}"
+                                                        th:data-lecture-order="${lec.lectureOrder}">
+                                                    <i class="fas fa-edit"></i> Edit
+                                                </button>
+                                                <form th:action="@{/lecturer/lecture/{id}/delete(id=${lec.id})}" method="post" style="display:inline;"
+                                                      onsubmit="return confirm('Are you sure you want to delete this lecture? This action cannot be undone.')">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(lectures)}">
+                            <i class="fas fa-video fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No lectures published yet. Click "Publish Lecture" above to create materials.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignments Tab -->
+                <div class="tab-pane fade" id="assignments" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Class Assignments</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(assignments)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Due Date</th>
+                                        <th>Total Marks</th>
+                                        <th>Document</th>
+                                        <th>Submissions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="asm : ${assignments}">
+                                        <td>
+                                            <div class="font-weight-bold" th:text="${asm.title}">Lab 1</div>
+                                            <small class="text-muted" th:text="${asm.description}">Setup Environment</small>
+                                        </td>
+                                        <td th:text="${#temporals.format(asm.dueDate, 'dd-MMM-yyyy HH:mm')}">Date</td>
+                                        <td th:text="${asm.maxMarks + ' Marks'}">10 Marks</td>
+                                        <td>
+                                            <a th:href="${asm.attachmentUrl}" target="_blank" class="btn btn-sm btn-outline-secondary" th:if="${asm.attachmentUrl != null and !#strings.isEmpty(asm.attachmentUrl)}">
+                                                <i class="fas fa-paperclip"></i>
+                                            </a>
+                                            <span class="text-muted small" th:unless="${asm.attachmentUrl != null and !#strings.isEmpty(asm.attachmentUrl)}">No Document</span>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/lecturer/assignment/{id}/submissions(id=${asm.id})}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-user-edit me-1"></i>Grade Work
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(assignments)}">
+                            <i class="fas fa-clipboard-list fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No assignments created yet. Click "Post Assignment" above to assign work.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Tab -->
+                <div class="tab-pane fade" id="exams" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">Mid / Final Examinations</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(exams)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Title</th>
+                                        <th>Marks</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="ex : ${exams}">
+                                        <td>
+                                            <span class="badge" th:classappend="${ex.examType == 'MID' ? 'bg-primary' : 'bg-danger'}" th:text="${ex.examType}">MID</span>
+                                        </td>
+                                        <td th:text="${ex.title}">Midterm</td>
+                                        <td th:text="${ex.maxMarks}">30</td>
+                                        <td th:text="${ex.examDate != null ? #temporals.format(ex.examDate, 'dd-MMM-yyyy') : 'TBD'}">Date</td>
+                                        <td th:text="${ex.startTime != null ? #temporals.format(ex.startTime, 'HH:mm') : 'TBD'}">Time</td>
+                                        <td th:text="${ex.location != null ? ex.location : 'TBD'}">Room</td>
+                                        <td>
+                                            <span class="badge" th:classappend="${ex.active ? 'bg-success' : 'bg-warning'}" th:text="${ex.active ? 'Active' : 'Inactive'}">Inactive</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#addQuestionModal"
+                                                        th:data-exam-id="${ex.id}" th:data-exam-title="${ex.title}">
+                                                    <i class="fas fa-plus"></i> Questions
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editExamModal"
+                                                        th:data-exam-id="${ex.id}"
+                                                        th:data-exam-type="${ex.examType}"
+                                                        th:data-exam-title="${ex.title}"
+                                                        th:data-exam-description="${ex.description}"
+                                                        th:data-exam-time="${ex.timeLimitMinutes}"
+                                                        th:data-exam-marks="${ex.maxMarks}"
+                                                        th:data-exam-date="${ex.examDate}"
+                                                        th:data-exam-start="${ex.startTime}"
+                                                        th:data-exam-location="${ex.location}">
+                                                    <i class="fas fa-edit"></i> Edit
+                                                </button>
+                                                <form th:action="@{/lecturer/exam/{id}/activate(id=${ex.id})}" method="post" style="display:inline;">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button class="btn btn-sm btn-outline-success" type="submit" th:unless="${ex.active}">
+                                                        <i class="fas fa-check"></i> Activate
+                                                    </button>
+                                                </form>
+                                                <a th:href="@{/lecturer/exam/{id}/submissions(id=${ex.id})}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-user-edit"></i> Grade
+                                                </a>
+                                                <form th:action="@{/lecturer/exam/{id}/delete(id=${ex.id})}" method="post" style="display:inline;"
+                                                      onsubmit="return confirm('Are you sure you want to delete this exam? This action cannot be undone.')">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(exams)}">
+                            <i class="fas fa-file-signature fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No exams created yet. Click "Create Exam" above to schedule one.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quizzes Tab -->
+                <div class="tab-pane fade" id="quizzes" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <h5 class="mb-4 text-dark font-weight-bold">MCQ Quizzes</h5>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(quizzes)}">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Marks</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="qz : ${quizzes}">
+                                        <td>
+                                            <div class="font-weight-bold" th:text="${qz.title}">Quiz 1</div>
+                                            <small class="text-muted" th:text="${qz.description}">MCQ description</small>
+                                        </td>
+                                        <td th:text="${qz.maxMarks}">10</td>
+                                        <td th:text="${qz.timeLimitMinutes + ' Minutes'}">15 Min</td>
+                                        <td>
+                                            <span class="badge" th:classappend="${qz.active ? 'bg-success' : 'bg-warning'}" th:text="${qz.active ? 'Active' : 'Inactive'}">Inactive</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#addQuizQuestionModal"
+                                                        th:data-quiz-id="${qz.id}" th:data-quiz-title="${qz.title}">
+                                                    <i class="fas fa-plus"></i> Questions
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editQuizModal"
+                                                        th:data-quiz-id="${qz.id}"
+                                                        th:data-quiz-title="${qz.title}"
+                                                        th:data-quiz-description="${qz.description}"
+                                                        th:data-quiz-time="${qz.timeLimitMinutes}"
+                                                        th:data-quiz-marks="${qz.maxMarks}">
+                                                    <i class="fas fa-edit"></i> Edit
+                                                </button>
+                                                <form th:action="@{/lecturer/quiz/{id}/activate(id=${qz.id})}" method="post" style="display:inline;">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button class="btn btn-sm btn-outline-success" type="submit" th:unless="${qz.active}">
+                                                        <i class="fas fa-check"></i> Activate
+                                                    </button>
+                                                </form>
+                                                <form th:action="@{/lecturer/quiz/{id}/delete(id=${qz.id})}" method="post" style="display:inline;"
+                                                      onsubmit="return confirm('Are you sure you want to delete this quiz? This action cannot be undone.')">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${#lists.isEmpty(quizzes)}">
+                            <i class="fas fa-question-circle fa-2x text-muted mb-2"></i>
+                            <p class="text-muted">No quizzes created yet. Click "Create Quiz" above to create one.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Tab -->
+                <div class="tab-pane fade" id="attendance" role="tabpanel">
+                    <div class="card border-0 shadow-sm p-4 bg-white">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="text-dark font-weight-bold mb-0">
+                                <i class="fas fa-clipboard-check me-2"></i>Attendance Overview
+                            </h5>
+                            <span class="badge bg-secondary" th:text="${attendanceGrid.studentCount + ' Students'}">0 Students</span>
+                        </div>
+
+                        <div th:if="${attendanceGrid.lectureCount > 0 and attendanceGrid.studentCount > 0}">
+                            <!-- Lecture selector for bulk marking -->
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <select id="attendanceLectureSelect" class="form-select">
+                                        <option value="">-- Select Lecture to Mark --</option>
+                                        <option th:each="lec : ${attendanceGrid.lectures}"
+                                                th:value="${lec.id}"
+                                                th:text="${'Week ' + lec.weekNumber + ': ' + lec.title}">Lecture</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-success" onclick="markAllPresent()" id="markAllBtn">
+                                        <i class="fas fa-check-double me-1"></i>Mark All Present
+                                    </button>
+                                </div>
+                                <div class="col-md-5 text-end">
+                                    <span class="text-muted small">
+                                        <span class="badge bg-success">P</span> Present
+                                        <span class="badge bg-danger">A</span> Absent
+                                        <span class="badge bg-warning text-dark">L</span> Late
+                                        <span class="badge bg-info">E</span> Excused
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                                <table class="table table-bordered table-hover align-middle" id="attendanceTable">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th style="min-width: 180px; position: sticky; left: 0; background: #f8f9fa; z-index: 2;">Student</th>
+                                            <th style="width: 80px;">Action</th>
+                                            <th style="width: 90px;">%</th>
+                                            <th style="width: 70px;">Status</th>
+                                            <th th:each="lec : ${attendanceGrid.lectures}"
+                                                th:text="${'W' + lec.weekNumber}"
+                                                th:attr="data-lecture-id=${lec.id}"
+                                                style="min-width: 60px; text-align: center;"
+                                                th:title="${lec.title}">
+                                                W1
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="row : ${attendanceGrid.students}">
+                                            <td style="position: sticky; left: 0; background: white; z-index: 1;"
+                                                th:text="${row.studentName}">Student Name</td>
+                                            <td class="text-center">
+                                                <form th:action="@{/lecturer/students/{id}/promote(id=${row.studentId})}" method="post" style="display:inline;">
+                                                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Promote to Next Semester">
+                                                        <i class="fas fa-chevron-circle-up"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            <td class="text-center fw-bold"
+                                                th:text="${row.percentage + '%'}"
+                                                th:classappend="${row.eligible ? 'text-success' : 'text-danger'}">
+                                                100%
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge" th:classappend="${row.eligible ? 'bg-success' : 'bg-danger'}"
+                                                      th:text="${row.eligible ? 'Eligible' : 'Blocked'}">Eligible</span>
+                                            </td>
+                                            <td th:each="cell : ${row.lectures}"
+                                                th:attr="data-lecture-id=${cell.lectureId}, data-student-id=${row.studentId}"
+                                                class="text-center attendance-cell"
+                                                style="min-width: 100px;">
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <button type="button"
+                                                            class="btn btn-sm"
+                                                            th:classappend="${cell.status == 'PRESENT' ? 'btn-success active' : 'btn-outline-success'}"
+                                                            th:title="'Mark ' + row.studentName + ' Present'"
+                                                            onclick="markSingleAttendance(this, 'PRESENT')">P</button>
+                                                    <button type="button"
+                                                            class="btn btn-sm"
+                                                            th:classappend="${cell.status == 'ABSENT' ? 'btn-danger active' : 'btn-outline-danger'}"
+                                                            th:title="'Mark ' + row.studentName + ' Absent'"
+                                                            onclick="markSingleAttendance(this, 'ABSENT')">A</button>
+                                                    <button type="button"
+                                                            class="btn btn-sm"
+                                                            th:classappend="${cell.status == 'LATE' ? 'btn-warning active text-dark' : 'btn-outline-warning'}"
+                                                            th:title="'Mark ' + row.studentName + ' Late'"
+                                                            onclick="markSingleAttendance(this, 'LATE')">L</button>
+                                                    <button type="button"
+                                                            class="btn btn-sm"
+                                                            th:classappend="${cell.status == 'EXCUSED' ? 'btn-info active' : 'btn-outline-info'}"
+                                                            th:title="'Mark ' + row.studentName + ' Excused'"
+                                                            onclick="markSingleAttendance(this, 'EXCUSED')">E</button>
+                                                </div>
+                                                <div th:if="${cell.status == 'EXCUSED' and cell.notes != null}" class="small text-muted mt-1" style="font-size: 0.65rem;" th:text="${'Reason: ' + cell.notes}">reason</div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="text-center py-5" th:if="${attendanceGrid.lectureCount == 0 or attendanceGrid.studentCount == 0}">
+                            <i class="fas fa-clipboard-check fa-2x text-muted mb-2"></i>
+                            <p class="text-muted" th:if="${attendanceGrid.lectureCount == 0}">No lectures published yet. Publish lectures first to mark attendance.</p>
+                            <p class="text-muted" th:if="${attendanceGrid.studentCount == 0 and attendanceGrid.lectureCount > 0}">No students enrolled in this course yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Lecture -->
+    <div class="modal fade" id="editLectureModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form id="editLectureForm" method="post" class="modal-content">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                <input type="hidden" name="attachmentUrl" id="editLectureAttachmentUrl">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark font-weight-bold">Edit Lecture</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label font-weight-bold">Lecture Title</label>
+                            <input type="text" name="title" id="editLectureTitle" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold">Week Number</label>
+                            <input type="number" name="weekNumber" id="editLectureWeek" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label font-weight-bold">Description</label>
+                            <textarea name="description" id="editLectureDescription" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Video URL</label>
+                            <input type="url" name="videoUrl" id="editLectureVideo" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold">Lecture Order</label>
+                            <input type="number" name="lectureOrder" id="editLectureOrder" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label font-weight-bold">Replace Handout File</label>
+                            <input type="file" id="editLectureHandoutFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                            <div id="editLectureUploadStatus" class="mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="editLectureSubmitBtn" class="btn btn-primary">Update Lecture</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Lecture -->
+    <div class="modal fade" id="addLectureModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form id="addLectureForm" th:action="@{/lecturer/course/{id}/lecture(id=${courseAssignmentId})}" method="post" class="modal-content">
+                <input type="hidden" name="attachmentUrl" id="lectureAttachmentUrl">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark font-weight-bold">Publish New Lecture</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Lecture Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Intro to Java OOP" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Description / Handout Summary</label>
+                        <textarea name="description" class="form-control" placeholder="e.g. Overview of class syntax, attributes, and methods." rows="3" required></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Week Number</label>
+                            <input type="number" name="weekNumber" class="form-control" value="1" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Lecture Order</label>
+                            <input type="number" name="lectureOrder" class="form-control" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Video URL (YouTube/Drive Link)</label>
+                        <input type="url" name="videoUrl" class="form-control" placeholder="https://youtube.com/...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Slides / Handout PDF</label>
+                        <input type="file" id="lectureHandoutFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                        <small class="text-muted">Upload a PDF or image file (max 5MB). Files are stored securely on the server.</small>
+                        <div id="lectureUploadStatus" class="mt-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" id="lectureSubmitBtn" class="btn btn-primary">Publish Handout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Assignment -->
+    <div class="modal fade" id="addAssignmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="addAssignmentForm" th:action="@{/lecturer/course/{id}/assignment(id=${courseAssignmentId})}" method="post" class="modal-content">
+                <input type="hidden" name="attachmentUrl" id="assignmentAttachmentUrl">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark font-weight-bold">Post New Class Assignment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Assignment Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Lab Exercise 1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Detailed Description / Requirements</label>
+                        <textarea name="description" class="form-control" placeholder="Describe the assignment problem and submission rules." rows="3" required></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Max Marks</label>
+                            <input type="number" step="0.5" name="maxMarks" class="form-control" value="10.0" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Due Date & Time</label>
+                            <input type="datetime-local" name="dueDateStr" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Question Sheet PDF</label>
+                        <input type="file" id="assignmentQuestionFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                        <small class="text-muted">Upload a PDF or image file containing the question sheet (max 5MB).</small>
+                        <div id="assignmentUploadStatus" class="mt-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" id="assignmentSubmitBtn" class="btn btn-primary" style="background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%); border: none;">Post Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Create Exam -->
+    <div class="modal fade" id="createExamModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form th:action="@{/lecturer/course/{id}/exam(id=${courseAssignmentId})}" method="post" class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-file-signature me-2"></i>Schedule New Exam</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Type</label>
+                            <select name="examType" class="form-select" required>
+                                <option value="MID">Mid Term</option>
+                                <option value="FINAL">Final Term</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Title</label>
+                            <input type="text" name="title" class="form-control" placeholder="e.g. Midterm Examination 2026" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Description (optional)</label>
+                        <textarea name="description" class="form-control" placeholder="Instructions or notes about this exam." rows="2"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Time Limit (minutes)</label>
+                            <input type="number" name="timeLimitMinutes" class="form-control" value="60" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Max Marks</label>
+                            <input type="number" step="0.5" name="maxMarks" class="form-control" value="30" min="1" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6 class="text-muted mb-3">Schedule (for date sheet)</h6>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Date</label>
+                            <input type="date" name="examDateStr" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Start Time</label>
+                            <input type="time" name="startTimeStr" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Location / Room</label>
+                            <input type="text" name="location" class="form-control" placeholder="e.g. Hall A">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); border: none;">Create Exam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Question -->
+    <div class="modal fade" id="addQuestionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form method="post" class="modal-content" id="addQuestionForm" action="javascript:void(0)">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-question-circle me-2"></i>Add Question to <span id="questionExamTitle">Exam</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="examId" id="questionExamId">
+                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Question Type</label>
+                        <select name="questionType" class="form-select" id="questionTypeSelect" required>
+                            <option value="MCQ">Multiple Choice (MCQ)</option>
+                            <option value="DESCRIPTIVE">Descriptive / Written</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Question Text</label>
+                        <textarea name="questionText" class="form-control" placeholder="Write the question here..." rows="3" required></textarea>
+                    </div>
+                    <div id="mcqOptions" class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Option A</label>
+                            <input type="text" name="optionA" class="form-control" placeholder="Option A">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option B</label>
+                            <input type="text" name="optionB" class="form-control" placeholder="Option B">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option C</label>
+                            <input type="text" name="optionC" class="form-control" placeholder="Option C">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option D</label>
+                            <input type="text" name="optionD" class="form-control" placeholder="Option D">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-weight-bold text-success">Correct Option</label>
+                            <select name="correctOption" class="form-select">
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-weight-bold">Marks for this Question</label>
+                            <input type="number" step="0.5" name="marks" class="form-control" value="1.0" min="0.5" required>
+                        </div>
+                    </div>
+                    <div id="descOptions" class="row g-2 mb-3" style="display: none;">
+                        <div class="col-6">
+                            <label class="form-label font-weight-bold">Marks for this Question</label>
+                            <input type="number" step="0.5" name="marks" class="form-control" value="5.0" min="0.5" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); border: none;">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Exam -->
+    <div class="modal fade" id="editExamModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form method="post" class="modal-content" id="editExamForm" action="javascript:void(0)">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-edit me-2"></i>Edit Exam</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                    <input type="hidden" name="examId" id="editExamId">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Type</label>
+                            <select name="examType" class="form-select" id="editExamType" required>
+                                <option value="MID">Mid Term</option>
+                                <option value="FINAL">Final Term</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Title</label>
+                            <input type="text" name="title" class="form-control" id="editExamTitle" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Description (optional)</label>
+                        <textarea name="description" class="form-control" id="editExamDescription" rows="2"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Time Limit (minutes)</label>
+                            <input type="number" name="timeLimitMinutes" class="form-control" id="editExamTimeLimit" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Max Marks</label>
+                            <input type="number" step="0.5" name="maxMarks" class="form-control" id="editExamMaxMarks" min="1" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6 class="text-muted mb-3">Schedule (for date sheet)</h6>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Exam Date</label>
+                            <input type="date" name="examDateStr" class="form-control" id="editExamDate">
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Start Time</label>
+                            <input type="time" name="startTimeStr" class="form-control" id="editExamStartTime">
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Location / Room</label>
+                            <input type="text" name="location" class="form-control" id="editExamLocation" placeholder="e.g. Hall A">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--btn-primary-gradient) 0%, var(--sidebar-active-border) 100%); border: none;">Update Exam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Create Quiz -->
+    <div class="modal fade" id="createQuizModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form th:action="@{/lecturer/course/{id}/quiz(id=${courseAssignmentId})}" method="post" class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-question-circle me-2"></i>Create New Quiz</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Quiz Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Week 1 Quiz" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Description (optional)</label>
+                        <textarea name="description" class="form-control" placeholder="Topic or instructions for this quiz." rows="2"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Time Limit (minutes)</label>
+                            <input type="number" name="timeLimitMinutes" class="form-control" value="15" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Max Marks</label>
+                            <input type="number" step="0.5" name="maxMarks" class="form-control" value="10" min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); border: none;">Create Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Quiz -->
+    <div class="modal fade" id="editQuizModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="post" class="modal-content" id="editQuizForm" action="javascript:void(0)">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-edit me-2"></i>Edit Quiz</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                    <input type="hidden" name="quizId" id="editQuizId">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Quiz Title</label>
+                        <input type="text" name="title" class="form-control" id="editQuizTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Description (optional)</label>
+                        <textarea name="description" class="form-control" id="editQuizDescription" rows="2"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Time Limit (minutes)</label>
+                            <input type="number" name="timeLimitMinutes" class="form-control" id="editQuizTimeLimit" min="1" required>
+                        </div>
+                        <div class="col">
+                            <label class="form-label font-weight-bold">Max Marks</label>
+                            <input type="number" step="0.5" name="maxMarks" class="form-control" id="editQuizMaxMarks" min="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); border: none;">Update Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Quiz Question -->
+    <div class="modal fade" id="addQuizQuestionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form method="post" class="modal-content" id="addQuizQuestionForm" action="javascript:void(0)">
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); color: white;">
+                    <h5 class="modal-title font-weight-bold"><i class="fas fa-question-circle me-2"></i>Add MCQ to <span id="quizQuestionTitle">Quiz</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="quizId" id="quizQuestionId">
+                    <input type="hidden" name="courseAssignmentId" th:value="${courseAssignmentId}">
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Question Text</label>
+                        <textarea name="questionText" class="form-control" placeholder="Write your MCQ question here..." rows="3" required></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Option A</label>
+                            <input type="text" name="optionA" class="form-control" placeholder="Option A" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option B</label>
+                            <input type="text" name="optionB" class="form-control" placeholder="Option B" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option C</label>
+                            <input type="text" name="optionC" class="form-control" placeholder="Option C" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Option D</label>
+                            <input type="text" name="optionD" class="form-control" placeholder="Option D" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-weight-bold text-success">Correct Option</label>
+                            <select name="correctOption" class="form-select" required>
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-weight-bold">Marks for this Question</label>
+                            <input type="number" step="0.5" name="marks" class="form-control" value="1.0" min="0.5" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%); border: none;">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Exam question modal handler
+        document.getElementById('addQuestionModal').addEventListener('show.bs.modal', function(event) {
+            var btn = event.relatedTarget;
+            var examId = btn.getAttribute('data-exam-id');
+            var examTitle = btn.getAttribute('data-exam-title');
+            document.getElementById('questionExamId').value = examId;
+            document.getElementById('questionExamTitle').textContent = examTitle;
+            var action = '/lecturer/exam/' + examId + '/question';
+            document.getElementById('addQuestionForm').action = action;
+        });
+
+        document.getElementById('questionTypeSelect').addEventListener('change', function() {
+            if (this.value === 'MCQ') {
+                document.getElementById('mcqOptions').style.display = '';
+                document.getElementById('descOptions').style.display = 'none';
+            } else {
+                document.getElementById('mcqOptions').style.display = 'none';
+                document.getElementById('descOptions').style.display = '';
+            }
+        });
+
+        // Quiz question modal handler
+        document.getElementById('addQuizQuestionModal').addEventListener('show.bs.modal', function(event) {
+            var btn = event.relatedTarget;
+            var quizId = btn.getAttribute('data-quiz-id');
+            var quizTitle = btn.getAttribute('data-quiz-title');
+            document.getElementById('quizQuestionId').value = quizId;
+            document.getElementById('quizQuestionTitle').textContent = quizTitle;
+            var action = '/lecturer/quiz/' + quizId + '/question';
+            document.getElementById('addQuizQuestionForm').action = action;
+        });
+
+        // Edit exam modal handler
+        document.getElementById('editExamModal').addEventListener('show.bs.modal', function(event) {
+            var btn = event.relatedTarget;
+            var examId = btn.getAttribute('data-exam-id');
+            document.getElementById('editExamId').value = examId;
+            document.getElementById('editExamType').value = btn.getAttribute('data-exam-type');
+            document.getElementById('editExamTitle').value = btn.getAttribute('data-exam-title');
+            document.getElementById('editExamDescription').value = btn.getAttribute('data-exam-description') || '';
+            document.getElementById('editExamTimeLimit').value = btn.getAttribute('data-exam-time');
+            document.getElementById('editExamMaxMarks').value = btn.getAttribute('data-exam-marks');
+            var examDate = btn.getAttribute('data-exam-date');
+            document.getElementById('editExamDate').value = examDate ? examDate : '';
+            var startTime = btn.getAttribute('data-exam-start');
+            document.getElementById('editExamStartTime').value = startTime ? startTime : '';
+            document.getElementById('editExamLocation').value = btn.getAttribute('data-exam-location') || '';
+            var action = '/lecturer/exam/' + examId + '/update';
+            document.getElementById('editExamForm').action = action;
+        });
+
+        // Edit quiz modal handler
+        document.getElementById('editQuizModal').addEventListener('show.bs.modal', function(event) {
+            var btn = event.relatedTarget;
+            var quizId = btn.getAttribute('data-quiz-id');
+            document.getElementById('editQuizId').value = quizId;
+            document.getElementById('editQuizTitle').value = btn.getAttribute('data-quiz-title');
+            document.getElementById('editQuizDescription').value = btn.getAttribute('data-quiz-description') || '';
+            document.getElementById('editQuizTimeLimit').value = btn.getAttribute('data-quiz-time');
+            document.getElementById('editQuizMaxMarks').value = btn.getAttribute('data-quiz-marks');
+            var action = '/lecturer/quiz/' + quizId + '/update';
+            document.getElementById('editQuizForm').action = action;
+        });
+
+        // Attendance: mark individual student with a specific status
+        function markSingleAttendance(btn, status) {
+            var td = btn.closest('td');
+            var lectureId = td.getAttribute('data-lecture-id');
+            var studentId = td.getAttribute('data-student-id');
+            fetch('/lecturer/attendance/mark?lectureId=' + lectureId + '&studentId=' + studentId + '&status=' + status, { method: 'POST' })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        var btns = td.querySelectorAll('.btn-group .btn');
+                        btns.forEach(function(b) {
+                            b.classList.remove('active', 'btn-success', 'btn-danger', 'btn-warning', 'btn-info');
+                            b.classList.add('btn-outline-success', 'btn-outline-danger', 'btn-outline-warning', 'btn-outline-info');
+                            b.classList.remove('text-dark');
+                        });
+                        var statusMap = { PRESENT: 'btn-success', ABSENT: 'btn-danger', LATE: 'btn-warning', EXCUSED: 'btn-info' };
+                        btn.classList.remove('btn-outline-success', 'btn-outline-danger', 'btn-outline-warning', 'btn-outline-info');
+                        btn.classList.add(statusMap[status], 'active');
+                        if (status === 'LATE') btn.classList.add('text-dark');
+                        updateStudentSummary(td.closest('tr'));
+                    }
+                });
+        }
+
+        // Bulk mark all students as PRESENT for selected lecture
+        function markAllPresent() {
+            var lectureSelect = document.getElementById('attendanceLectureSelect');
+            var lectureId = lectureSelect.value;
+            if (!lectureId) { alert('Please select a lecture first.'); return; }
+            var tds = document.querySelectorAll('#attendanceTable td.attendance-cell[data-lecture-id="' + lectureId + '"]');
+            tds.forEach(function(td) {
+                var studentId = td.getAttribute('data-student-id');
+                fetch('/lecturer/attendance/mark?lectureId=' + lectureId + '&studentId=' + studentId + '&status=PRESENT', { method: 'POST' })
+                    .then(function(r) { return r.json(); })
+                    .then(function(data) {
+                        if (data.success) {
+                            var btns = td.querySelectorAll('.btn-group .btn');
+                            btns.forEach(function(b) {
+                                b.classList.remove('active', 'btn-success', 'btn-danger', 'btn-warning', 'btn-info');
+                                b.classList.add('btn-outline-success', 'btn-outline-danger', 'btn-outline-warning', 'btn-outline-info');
+                                b.classList.remove('text-dark');
+                            });
+                            var pBtn = td.querySelector('.btn-outline-success, .btn-success');
+                            if (pBtn) {
+                                pBtn.classList.remove('btn-outline-success');
+                                pBtn.classList.add('btn-success', 'active');
+                            }
+                            updateStudentSummary(td.closest('tr'));
+                        }
+                    });
+            });
+        }
+
+        // Recalculate per-student percentage after marking
+        function updateStudentSummary(row) {
+            if (!row) return;
+            var cells = row.querySelectorAll('td.attendance-cell');
+            var total = cells.length;
+            var present = 0;
+            cells.forEach(function(c) {
+                var activeBtn = c.querySelector('.btn-group .btn.active');
+                if (activeBtn) {
+                    var t = activeBtn.textContent.trim();
+                    if (t === 'P' || t === 'L' || t === 'E') present++;
+                }
+            });
+            var pct = total > 0 ? Math.round(present / total * 100) : 100;
+            var pctCell = row.cells[2];
+            var badgeCell = row.cells[3];
+            pctCell.textContent = pct + '%';
+            pctCell.className = 'text-center fw-bold ' + (pct >= 75 ? 'text-success' : 'text-danger');
+            badgeCell.innerHTML = '<span class="badge ' + (pct >= 75 ? 'bg-success' : 'bg-danger') + '">' + (pct >= 75 ? 'Eligible' : 'Blocked') + '</span>';
+        }
+
+        // Handout file upload handler
+        document.getElementById('addLectureForm').addEventListener('submit', function(e) {
+            var fileInput = document.getElementById('lectureHandoutFile');
+            var statusDiv = document.getElementById('lectureUploadStatus');
+            var submitBtn = document.getElementById('lectureSubmitBtn');
+            var file = fileInput.files[0];
+            if (!file) return;
+            e.preventDefault();
+            statusDiv.innerHTML = '<span class="text-info"><i class="fas fa-spinner fa-spin me-1"></i>Uploading handout...</span>';
+            submitBtn.disabled = true;
+            var formData = new FormData();
+            formData.append('file', file);
+            fetch('/api/uploads/handout', { method: 'POST', body: formData })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        document.getElementById('lectureAttachmentUrl').value = data.fileUrl;
+                        statusDiv.innerHTML = '<span class="text-success"><i class="fas fa-check me-1"></i>Uploaded</span>';
+                        e.target.submit();
+                    } else {
+                        statusDiv.innerHTML = '<span class="text-danger">' + (data.message || 'Upload failed') + '</span>';
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(function(err) {
+                    statusDiv.innerHTML = '<span class="text-danger">Upload error: ' + err.message + '</span>';
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Assignment file upload handler  
+        document.getElementById('addAssignmentForm').addEventListener('submit', function(e) {
+            var fileInput = document.getElementById('assignmentQuestionFile');
+            var statusDiv = document.getElementById('assignmentUploadStatus');
+            var submitBtn = document.getElementById('assignmentSubmitBtn');
+            var file = fileInput.files[0];
+            if (!file) return;
+            e.preventDefault();
+            statusDiv.innerHTML = '<span class="text-info"><i class="fas fa-spinner fa-spin me-1"></i>Uploading question sheet...</span>';
+            submitBtn.disabled = true;
+            var formData = new FormData();
+            formData.append('file', file);
+            fetch('/api/uploads/assignment', { method: 'POST', body: formData })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        document.getElementById('assignmentAttachmentUrl').value = data.fileUrl;
+                        statusDiv.innerHTML = '<span class="text-success"><i class="fas fa-check me-1"></i>Uploaded</span>';
+                        e.target.submit();
+                    } else {
+                        statusDiv.innerHTML = '<span class="text-danger">' + (data.message || 'Upload failed') + '</span>';
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(function(err) {
+                    statusDiv.innerHTML = '<span class="text-danger">Upload error: ' + err.message + '</span>';
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Edit Lecture modal — populate fields from data attributes
+        document.getElementById('editLectureModal').addEventListener('show.bs.modal', function(event) {
+            var btn = event.relatedTarget;
+            var id = btn.getAttribute('data-lecture-id');
+            document.getElementById('editLectureTitle').value = btn.getAttribute('data-lecture-title');
+            document.getElementById('editLectureDescription').value = btn.getAttribute('data-lecture-description') || '';
+            document.getElementById('editLectureVideo').value = btn.getAttribute('data-lecture-video') || '';
+            document.getElementById('editLectureWeek').value = btn.getAttribute('data-lecture-week');
+            document.getElementById('editLectureOrder').value = btn.getAttribute('data-lecture-order');
+            document.getElementById('editLectureAttachmentUrl').value = btn.getAttribute('data-lecture-attachment') || '';
+            document.getElementById('editLectureForm').action = '/lecturer/lecture/' + id + '/update';
+            document.getElementById('editLectureUploadStatus').innerHTML = '';
+        });
+
+        // Edit lecture file upload handler
+        document.getElementById('editLectureForm').addEventListener('submit', function(e) {
+            var fileInput = document.getElementById('editLectureHandoutFile');
+            var statusDiv = document.getElementById('editLectureUploadStatus');
+            var submitBtn = document.getElementById('editLectureSubmitBtn');
+            var file = fileInput.files[0];
+            if (!file) return;
+            e.preventDefault();
+            statusDiv.innerHTML = '<span class="text-info"><i class="fas fa-spinner fa-spin me-1"></i>Uploading handout...</span>';
+            submitBtn.disabled = true;
+            var formData = new FormData();
+            formData.append('file', file);
+            fetch('/api/uploads/handout', { method: 'POST', body: formData })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        document.getElementById('editLectureAttachmentUrl').value = data.fileUrl;
+                        statusDiv.innerHTML = '<span class="text-success"><i class="fas fa-check me-1"></i>Uploaded</span>';
+                        e.target.submit();
+                    } else {
+                        statusDiv.innerHTML = '<span class="text-danger">' + (data.message || 'Upload failed') + '</span>';
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(function(err) {
+                    statusDiv.innerHTML = '<span class="text-danger">Upload error: ' + err.message + '</span>';
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+
+    <div th:replace="~{layout :: footer-scripts}"></div>
+</body>
+</html>
